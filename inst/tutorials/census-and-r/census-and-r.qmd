@@ -25,6 +25,7 @@ knitr::opts_chunk$set(out.width = "90%")
 # blocks <- get_decennial(geography = "block", variables = "P1_001N",
 #                         state = "OR", county = "Benton", year = 2020,
 #                         sumfile = "pl") |>
+#   arrange(GEOID) |>
 #   mutate(tract = str_sub(GEOID, 1, 11),
 #          block_group = str_sub(GEOID, 1, 12))
 # write_rds(blocks, "data/blocks.rds", compress = "xz")
@@ -121,7 +122,7 @@ In R, functions are generally available in *packages*, which are libraries of co
 
 ### Exercise 3
 
-**tidycensus** gets its data from the Census API, which requires a key with every request. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html). The Census Bureau emails you a link. Click it to activate the key.
+**tidycensus** gets its data from the Census API, which requires a key. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html). After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly.
 
 In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
 
@@ -137,7 +138,7 @@ In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "tidycensus gets its data from the Census API, which requires a key with every request. Sign up for a free one at the Census API key signup page. The Census Bureau emails you a link. Click it to activate the key. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  "tidycensus gets its data from the Census API, which requires a key. Sign up for a free one at the Census API key signup page. After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -159,7 +160,7 @@ The Census Bureau publishes its counts for a hierarchy of places, from the whole
 
 ### Exercise 1
 
-Add a chunk, with `#| message: false`, that uses **tidycensus** to get the total population of every Census block in Benton County, Oregon, from the 2020 decennial Census. The variable ID for total population is `P1_001N`, and it comes from the redistricting summary file, `pl`. Save the result as `blocks`, and print it. Render.
+Add a chunk, with `#| message: false`, that uses **tidycensus** to get the total population of every Census block in Benton County, Oregon, from the 2020 decennial Census. The variable ID for total population is `P1_001N`, and it comes from the redistricting summary file, `pl`. The Census API can return the blocks in a different order from one day to the next, so sort the result by `GEOID`. Save it as `blocks`, and print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -167,7 +168,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: blocks-in-benton-county-1
 #| echo: false
 learnr2::question(
-  "Add a chunk, with #| message: false, that uses tidycensus to get the total population of every Census block in Benton County, Oregon, from the 2020 decennial Census. The variable ID for total population is P1_001N, and it comes from the redistricting summary file, pl. Save the result as blocks, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a chunk, with #| message: false, that uses tidycensus to get the total population of every Census block in Benton County, Oregon, from the 2020 decennial Census. The variable ID for total population is P1_001N, and it comes from the redistricting summary file, pl. The Census API can return the blocks in a different order from one day to the next, so sort the result by GEOID. Save it as blocks, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -184,7 +185,8 @@ blocks <- get_decennial(
   county = "Benton",
   year = 2020,
   sumfile = "pl"
-)
+) |>
+  arrange(GEOID)
 
 blocks
 ```
@@ -228,6 +230,7 @@ blocks <- get_decennial(
   year = 2020,
   sumfile = "pl"
 ) |>
+  arrange(GEOID) |>
   mutate(
     tract = str_sub(GEOID, 1, 11),
     block_group = str_sub(GEOID, 1, 12)
@@ -274,6 +277,7 @@ blocks <- get_decennial(
   year = 2020,
   sumfile = "pl"
 ) |>
+  arrange(GEOID) |>
   mutate(
     tract = str_sub(GEOID, 1, 11),
     block_group = str_sub(GEOID, 1, 12)

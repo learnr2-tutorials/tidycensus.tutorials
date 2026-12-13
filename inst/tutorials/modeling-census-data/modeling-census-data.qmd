@@ -211,7 +211,7 @@ learnr2::question(
 
 ###
 
-Declaring `install = TRUE` when calling `census_api_key()` will install the key for use in future R sessions, which may be convenient for many users. It is saved in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
+Each topic in this tutorial starts with a request to the Census API, so neither can begin without the key. It is saved in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
 
 ## Segregation in California
 
@@ -555,8 +555,6 @@ learnr2::question(
 ```{r}
 #| label: segregation-in-california-9-answer
 #| echo: true
-#| fig-width: 8
-#| fig-height: 4.5
 c("hispanic", "black", "asian") |>
   map(
     \(g) ca_race |>
@@ -580,7 +578,7 @@ c("hispanic", "black", "asian") |>
   theme_minimal() +
   labs(
     title = "Segregation from white residents in California's largest counties",
-    subtitle = "Los Angeles County is the most segregated for every group.\nSacramento County is last for Hispanic residents but second for Asian residents.",
+    subtitle = "Los Angeles County is the most segregated for every group.\nSacramento County is last for Hispanic residents\nbut second for Asian residents.",
     x = "Dissimilarity index with the non-Hispanic white population, by Census tract",
     y = NULL,
     color = NULL,
@@ -833,7 +831,7 @@ A common term used when preparing data for regression modeling is "feature engin
 
 ### Exercise 4
 
-Delete the line that prints `dfw_model_data`, and add `#| cache: true` to the chunk. Render.
+Delete the line that prints `dfw_model_data`, and add `#| cache: true` to the chunk. The codes are repaired, so also add `#| warning: false`, which takes the warning off your page. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -841,7 +839,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: home-values-in-dallas-fort-worth-4
 #| echo: false
 learnr2::question(
-  "Delete the line that prints dfw_model_data, and add #| cache: true to the chunk. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Delete the line that prints dfw_model_data, and add #| cache: true to the chunk. The codes are repaired, so also add #| warning: false, which takes the warning off your page. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -851,6 +849,7 @@ learnr2::question(
 
 ```{.output}
 #| message: false
+#| warning: false
 #| cache: true
 dfw_data <- get_acs(
   geography = "tract",
@@ -1003,7 +1002,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: home-values-in-dallas-fort-worth-8
 #| echo: false
 learnr2::question(
-  "A linear model assumes that its errors are independent of one another. Add to that chunk, in place of the table of coefficients: neighbors for the tracts in dfw_model_data, by queen contiguity, spatial weights made from them, and a test of Moran's *I* for the residuals of model1. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "A linear model assumes that its errors are independent of one another. Add to that chunk, in place of the table of coefficients: neighbors for the tracts in dfw_model_data, by queen contiguity, spatial weights made from them, and a test of Moran's I for the residuals of model1. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1082,7 +1081,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: home-values-in-dallas-fort-worth-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's *I*. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's I. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1095,8 +1094,6 @@ learnr2::question(
 ```{r}
 #| label: home-values-in-dallas-fort-worth-10-answer
 #| echo: true
-#| fig-width: 8
-#| fig-height: 6
 model1 <- lm(
   log(median_value) ~ median_rooms + median_income + pct_college +
     pct_foreign_born + pct_white + median_age + median_structure_age +
@@ -1116,7 +1113,7 @@ dfw_model_data |>
   theme_void() +
   labs(
     title = "Where a model of home values misses in Dallas-Fort Worth",
-    subtitle = "Neighboring tracts miss in the same direction: Moran's I of the residuals is 0.17",
+    subtitle = "Neighboring tracts miss in the same direction:\nMoran's I of the residuals is 0.17",
     fill = "Residual of\nlog home value",
     caption = "Source: 2016-2020 ACS, US Census Bureau. Linear model of the log of median\nhome value in 1,559 Census tracts. Red tracts are worth more than the model predicts."
   )

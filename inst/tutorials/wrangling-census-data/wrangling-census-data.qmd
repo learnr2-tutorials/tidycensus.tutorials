@@ -152,7 +152,7 @@ learnr2::question(
 
 ###
 
-Declaring `install = TRUE` when calling `census_api_key()` will install the key for use in future R sessions, which may be convenient for many users. It is saved in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
+Each topic in this tutorial starts with a request to the Census API, so neither can begin without the key. It is saved in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
 
 ## Race and ethnicity in Arizona
 
@@ -255,7 +255,7 @@ az_race
 
 ###
 
-Appropriate denominators for ACS tables are frequently found in the tables themselves as variables. Here the denominator is `B03002_001`, and each of Apache County's six rows now carries it in `summary_est`: 71,714 residents.
+Appropriate denominators for ACS tables are frequently found in the tables themselves as variables. Here it is `B03002_001`, which gives Apache County's six rows a `summary_est` of 71,714, and its `summary_moe` is `NA`, as is the `moe` of every Hispanic row, because the Census Bureau sets those numbers to match its official population estimates.
 
 ### Exercise 3
 
@@ -739,7 +739,7 @@ The margin of error is larger than the estimate in 1,576 of the 3,012 rows, more
 
 A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which **tidycensus** can calculate.
 
-Replace the code in that chunk so that it aggregates `salt_lake`. Label each variable `Male` (`B01001_020` through `B01001_025`) or `Female` in a column named `sex`. Then, for each tract and sex, add up the estimates as `sum_est` and calculate the margin of error around that sum as `sum_moe`. Render.
+Replace the code in that chunk so that it aggregates `salt_lake`. Label each variable `Male` (`B01001_020` through `B01001_025`) or `Female` in a column named `sex`. Then, for each tract and sex, add up the estimates as `sum_est` and calculate the margin of error around that sum as `sum_moe`, giving `moe_sum()` both the margins of error and the estimates. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -747,7 +747,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: margins-of-error-in-salt-lake-county-5
 #| echo: false
 learnr2::question(
-  "A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which tidycensus can calculate. Replace the code in that chunk so that it aggregates salt_lake. Label each variable Male (B01001_020 through B01001_025) or Female in a column named sex. Then, for each tract and sex, add up the estimates as sum_est and calculate the margin of error around that sum as sum_moe. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which tidycensus can calculate. Replace the code in that chunk so that it aggregates salt_lake. Label each variable Male (B01001_020 through B01001_025) or Female in a column named sex. Then, for each tract and sex, add up the estimates as sum_est and calculate the margin of error around that sum as sum_moe, giving moe_sum() both the margins of error and the estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -758,15 +758,14 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-in-salt-lake-county-5-answer
 #| echo: true
-#| message: false
 salt_lake |>
   mutate(sex = case_when(
     str_sub(variable, start = -2) < "26" ~ "Male",
     TRUE ~ "Female"
   )) |>
-  group_by(GEOID, sex) |>
   summarize(sum_est = sum(estimate),
-            sum_moe = moe_sum(moe, estimate))
+            sum_moe = moe_sum(moe, estimate),
+            .by = c(GEOID, sex))
 ```
 
 ###
@@ -794,16 +793,14 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-in-salt-lake-county-6-answer
 #| echo: true
-#| message: false
 salt_lake |>
   mutate(sex = case_when(
     str_sub(variable, start = -2) < "26" ~ "Male",
     TRUE ~ "Female"
   )) |>
-  group_by(GEOID, sex) |>
   summarize(sum_est = sum(estimate),
-            sum_moe = moe_sum(moe, estimate)) |>
-  ungroup() |>
+            sum_moe = moe_sum(moe, estimate),
+            .by = c(GEOID, sex)) |>
   count(sum_moe > sum_est)
 ```
 
@@ -834,15 +831,14 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-in-salt-lake-county-7-answer
 #| echo: true
-#| message: false
 salt_lake |>
   mutate(sex = case_when(
     str_sub(variable, start = -2) < "26" ~ "Male",
     TRUE ~ "Female"
   )) |>
-  group_by(GEOID, sex) |>
   summarize(sum_est = sum(estimate),
-            sum_moe = moe_sum(moe, estimate)) |>
+            sum_moe = moe_sum(moe, estimate),
+            .by = c(GEOID, sex)) |>
   ggplot(aes(x = sum_est, y = sum_moe)) +
   geom_point()
 ```
@@ -874,15 +870,14 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-in-salt-lake-county-8-answer
 #| echo: true
-#| message: false
 salt_lake |>
   mutate(sex = case_when(
     str_sub(variable, start = -2) < "26" ~ "Male",
     TRUE ~ "Female"
   )) |>
-  group_by(GEOID, sex) |>
   summarize(sum_est = sum(estimate),
-            sum_moe = moe_sum(moe, estimate)) |>
+            sum_moe = moe_sum(moe, estimate),
+            .by = c(GEOID, sex)) |>
   ggplot(aes(x = sum_est, y = sum_moe)) +
   geom_abline(linetype = "dashed") +
   geom_point(alpha = 0.4, color = "navy") +

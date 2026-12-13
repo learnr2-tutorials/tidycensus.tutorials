@@ -142,3 +142,32 @@ test_that("tutorials have default components", {
     expect_match(contents, "learnr2::download_answers_button(", fixed = TRUE, label = name)
   }
 })
+
+# A plot or map is submitted as a screenshot, which needs the image upload
+# turned on: without it the student gets a text box and cannot answer.
+test_that("screenshot questions accept an image", {
+  skip_if(length(tutorial_names()) == 0, "No tutorials yet")
+
+  for (name in tutorial_names()) {
+    text <- paste(tutorial_lines(name), collapse = "\n")
+    calls <- unlist(regmatches(
+      text, gregexpr("learnr2::question\\(\n.*?\n\\)\n", text, perl = TRUE)
+    ))
+    shots <- calls[grepl("screenshot", calls)]
+    expect_true(all(grepl("allow_image = TRUE", shots, fixed = TRUE)),
+                label = paste(name, "screenshot questions set allow_image"))
+  }
+})
+
+# Quarto does not echo `#|` lines, so a figure size on one of our answer chunks
+# gives a page the student cannot reproduce (see CLAUDE.md, "Authoring
+# conventions").
+test_that("answer chunks set no hidden figure size", {
+  skip_if(length(tutorial_names()) == 0, "No tutorials yet")
+
+  for (name in tutorial_names()) {
+    lines <- tutorial_lines(name)
+    expect_false(any(grepl("^#\\| fig-(width|height):", lines)),
+                 label = paste(name, "sets a hidden figure size"))
+  }
+})

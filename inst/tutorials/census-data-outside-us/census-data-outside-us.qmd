@@ -1,0 +1,836 @@
+---
+title: "Working with Census Data Outside the United States"
+subtitle: "The Census Bureau's International Data Base with idbr: life expectancy and fertility for every country, and the packages that reach other countries' Censuses."
+format: live-html
+engine: knitr
+toc: true
+toc-depth: 2
+learnr2:
+  ordering: 12
+---
+
+{{< include _extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(idbr)
+library(sf)
+knitr::opts_chunk$set(out.width = "90%")
+
+# Each object below was requested once from the Census Bureau's International
+# Data Base and saved, so that this tutorial renders without the web. Students
+# make the live requests in their own analysis.qmd. To refresh one, run its
+# commented request and write_rds() line.
+
+# world_lex <- get_idb(country = "all", variables = "e0", year = 2021)
+# write_rds(world_lex, "data/world_lex.rds", compress = "xz")
+world_lex <- read_rds("data/world_lex.rds")
+
+# fertility_data <- get_idb(country = "all", year = 2021, variables = "tfr",
+#                           geometry = TRUE)
+# write_rds(fertility_data, "data/fertility_data.rds", compress = "xz")
+fertility_data <- read_rds("data/fertility_data.rds")
+```
+
+## Student Information
+
+```{r}
+#| label: student-information-1
+#| echo: false
+learnr2::student_info()
+```
+
+## Introduction
+
+This tutorial covers [Chapter 12: Working with Census data outside the United States](https://walker-data.com/census-r/working-with-census-data-outside-the-united-states.html) from [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. You will learn how to request demographic indicators for every country from the US Census Bureau's International Data Base with **idbr**, check what comes back before trusting it, rank and map countries, and find the R packages that reach the Censuses of Canada, Kenya, Mexico, and Brazil.
+
+### Exercise 1
+
+You should be doing this tutorial in a repo named `census-data-outside-us`. If you are not, create one and then connect to it.
+
+Create a new file, `analysis.qmd`, with the title `"Working with Census Data Outside the United States"` and your name as the author. In a bash Terminal, render it:
+
+```bash
+quarto render analysis.qmd
+```
+
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+
+If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+
+In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+
+```{r}
+#| label: introduction-1
+#| echo: false
+learnr2::question(
+  "You should be doing this tutorial in a repo named census-data-outside-us. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Working with Census Data Outside the United States\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_files
+```
+
+###
+
+The US Census Bureau's International Database (IDB) is a repository of dozens of demographic indicators for over 200 countries around the world. The IDB includes both historical information by year for most countries as well as population projections to 2100.
+
+### Exercise 2
+
+Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[idbr](https://walker-data.com/idbr/)**, and **[sf](https://r-spatial.github.io/sf/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: introduction-2
+#| echo: false
+learnr2::question(
+  "Add a chunk to analysis.qmd that loads the tidyverse, idbr, and sf, with #| message: false so the startup messages stay out of the rendered page. Add execute: echo: false to the YAML header. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+library(tidyverse)
+library(idbr)
+library(sf)
+```
+
+###
+
+The International Data Base has its own package, by the author of **tidycensus**. The core function implemented in **idbr** is `get_idb()`, which can access all datasets available in the IDB.
+
+### Exercise 3
+
+**idbr** gets its data from the Census API, which requires a key. It is the same key that **[tidycensus](https://walker-data.com/tidycensus/)** uses. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html), and activate it from the email that the Census Bureau sends you.
+
+In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
+
+```r
+tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)
+```
+
+A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one.
+
+In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
+
+```{r}
+#| label: introduction-3
+#| echo: false
+learnr2::question(
+  "idbr gets its data from the Census API, which requires a key. It is the same key that tidycensus uses. Sign up for a free one at the Census API key signup page, and activate it from the email that the Census Bureau sends you. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+[1] TRUE
+```
+
+###
+
+To get started with **idbr**, users can install the package from CRAN and set their Census API keys with the `idb_api_key()` function. If a user's Census API key is already installed using **tidycensus**, **idbr** will pick it up making this step unnecessary.
+
+## Life expectancy by country
+
+The International Data Base holds life expectancy at birth for the countries of the world. This topic requests it for all of them in 2021, finds out why the table is far longer than a list of countries, and ranks the countries that remain.
+
+### Exercise 1
+
+Add a chunk that uses **idbr** to get life expectancy at birth in 2021 for every country in the International Data Base. The variable is `e0`. Save the result as `world_lex`, and print it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-1
+#| echo: false
+learnr2::question(
+  "Add a chunk that uses idbr to get life expectancy at birth in 2021 for every country in the International Data Base. The variable is e0. Save the result as world_lex, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+world_lex <- get_idb(
+  country = "all",
+  variables = "e0",
+  year = 2021
+)
+
+world_lex
+```
+
+```{r}
+#| label: life-expectancy-by-country-1-answer
+#| echo: false
+world_lex
+```
+
+###
+
+For worldwide analyses, users can specify the argument `country = "all"` to return all available countries in the IDB. Your table has 16,865 rows, which is far more than the world has countries.
+
+### Exercise 2
+
+In that chunk, print only the rows of `world_lex` that have no life expectancy, instead of all of it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-2
+#| echo: false
+learnr2::question(
+  "In that chunk, print only the rows of world_lex that have no life expectancy, instead of all of it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+world_lex <- get_idb(
+  country = "all",
+  variables = "e0",
+  year = 2021
+)
+
+world_lex |>
+  filter(is.na(e0))
+```
+
+```{r}
+#| label: life-expectancy-by-country-2-answer
+#| echo: false
+world_lex |>
+  filter(is.na(e0))
+```
+
+###
+
+A name with semicolons, like `Cabinda; Angola`, is a province or district, because the IDB now also holds the populations of areas inside countries, and it has no life expectancy for any of them. The first row is the one country without a value, and it is the United States.
+
+### Exercise 3
+
+The request goes to the Census Bureau again on every render. The next three exercises cache it. First, clean up: delete the lines that print, so that the chunk only creates `world_lex`. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-3
+#| echo: false
+learnr2::question(
+  "The request goes to the Census Bureau again on every render. The next three exercises cache it. First, clean up: delete the lines that print, so that the chunk only creates world_lex. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+world_lex <- get_idb(
+  country = "all",
+  variables = "e0",
+  year = 2021
+)
+```
+
+###
+
+A basic IDB query uses a country, specified as either an ISO-2 code or a country name in English, a vector of one or more variables, and a vector of one or more years. Yours asks for every country, one variable, and one year.
+
+### Exercise 4
+
+Add `#| cache: true` to the chunk. Render. Rendering creates an `analysis_cache` directory, which holds the saved table.
+
+In the bash Terminal, run `ls`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-4
+#| echo: false
+learnr2::question(
+  "Add #| cache: true to the chunk. Render. Rendering creates an analysis_cache directory, which holds the saved table. In the bash Terminal, run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_cache  analysis_files  analysis.html  analysis.qmd
+```
+
+###
+
+There are two main datasets available: the 1-year-of-age population dataset, which allows for population data by country to be downloaded broken down by age and sex; and the 5-year-of-age dataset, which gives access to population by 5-year age bands but also many other fertility, mortality, and migration indicators that are not organized by age bands. Life expectancy at birth comes from the second.
+
+### Exercise 5
+
+The Source Control count just jumped, because Git sees every file in `analysis_cache` as new work. Add `analysis_cache` to your `.gitignore` on its own line.
+
+In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-5
+#| echo: false
+learnr2::question(
+  "The Source Control count just jumped, because Git sees every file in analysis_cache as new work. Add analysis_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_files
+analysis_cache
+```
+
+###
+
+**idbr** includes functionality to help users look up variable codes for use in their function calls. The function `idb_variables()` returns a data frame with all variables available in the IDB, along with an informative label; the `idb_concepts()` function prints out a list of *concepts* that can be supplied to the `concept` parameter and will return a group of variables that belong to the same concept (e.g. mortality rates, components of population growth).
+
+### Exercise 6
+
+Add a new chunk that takes the rows of `world_lex` with no life expectancy and counts how many belong to each country, with the largest count first. The country is the part of `name` after the last semicolon. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-6
+#| echo: false
+learnr2::question(
+  "Add a new chunk that takes the rows of world_lex with no life expectancy and counts how many belong to each country, with the largest count first. The country is the part of name after the last semicolon. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: life-expectancy-by-country-6-answer
+#| echo: true
+world_lex |>
+  filter(is.na(e0)) |>
+  mutate(country = str_remove(name, ".*; ")) |>
+  count(country, sort = TRUE)
+```
+
+###
+
+Brazil has 5,597 of these rows, for its states and municipalities, and 40 other countries have some. The chapter goes below even that level in Brazil, with **[geobr](https://ipeagit.github.io/geobr/)**, a package of Brazilian boundaries that reach down to the Census tract, joined to tables downloaded from Brazil's statistics office.
+
+### Exercise 7
+
+Replace the code in that chunk so that it drops the rows with no life expectancy and shows the ten countries with the longest. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-7
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it drops the rows with no life expectancy and shows the ten countries with the longest. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: life-expectancy-by-country-7-answer
+#| echo: true
+world_lex |>
+  drop_na(e0) |>
+  slice_max(e0, n = 10)
+```
+
+###
+
+Monaco leads at 89.4 years, more than three years ahead of Singapore. Macau and San Marino are here because the IDB covers small territories and microstates as well as large countries, 226 of them once the missing rows are gone.
+
+### Exercise 8
+
+Change the code in that chunk so that it shows the ten countries with the shortest life expectancy instead. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-8
+#| echo: false
+learnr2::question(
+  "Change the code in that chunk so that it shows the ten countries with the shortest life expectancy instead. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: life-expectancy-by-country-8-answer
+#| echo: true
+world_lex |>
+  drop_na(e0) |>
+  slice_min(e0, n = 10)
+```
+
+###
+
+All ten are in Africa, and in Lesotho a newborn can expect 49.7 years. In-place demographic characteristics are derived from a wide range of international Censuses and surveys, and future projections are estimated with the cohort-component method.
+
+### Exercise 9
+
+Replace the code in that chunk so that it plots the ten longest and the ten shortest life expectancies together: one bar per country, with the longest at the top. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: life-expectancy-by-country-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it plots the ten longest and the ten shortest life expectancies together: one bar per country, with the longest at the top. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: life-expectancy-by-country-9-answer
+#| echo: true
+world_lex |>
+  drop_na(e0) |>
+  filter(min_rank(e0) <= 10 | min_rank(desc(e0)) <= 10) |>
+  ggplot(aes(x = e0, y = reorder(name, e0))) +
+  geom_col()
+```
+
+###
+
+**idbr** aims to return data from the IDB in a structure suitable for creative data visualizations. The bars fall into two blocks, with 23 years between Luxembourg, the last of the top ten, and South Sudan, the first of the bottom ten.
+
+### Exercise 10
+
+Improve the plot. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: life-expectancy-by-country-10
+#| echo: false
+learnr2::question(
+  "Improve the plot. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: life-expectancy-by-country-10-answer
+#| echo: true
+world_lex |>
+  drop_na(e0) |>
+  filter(min_rank(e0) <= 10 | min_rank(desc(e0)) <= 10) |>
+  mutate(group = if_else(e0 > 70, "Ten longest", "Ten shortest")) |>
+  ggplot(aes(x = e0, y = reorder(name, e0), fill = group)) +
+  geom_col() +
+  scale_fill_manual(values = c("navy", "darkred")) +
+  theme_minimal() +
+  labs(
+    title = "The longest and shortest life expectancies in 2021",
+    subtitle = "Monaco, at 89.4 years, is 40 years ahead of Lesotho",
+    x = "Life expectancy at birth, in years",
+    y = NULL,
+    fill = NULL,
+    caption = "Source: US Census Bureau International Data Base, via idbr"
+  )
+```
+
+###
+
+Nigeria, fourth from the bottom at 58.0 years, is the chapter's first example: a request for one country and the years 1990 to 2100 returns its historical and projected population. The result can then be visualized as a time series using **ggplot2**.
+
+### Exercise 11
+
+Commit `analysis.qmd` and `.gitignore` with the message below, and push.
+
+```default
+Plot life expectancy by country
+```
+
+In the bash Terminal, run `git log --oneline -3`. CP/CR.
+
+```{r}
+#| label: life-expectancy-by-country-11
+#| echo: false
+learnr2::question(
+  "Commit analysis.qmd and .gitignore with the message below, and push. Plot life expectancy by country In the bash Terminal, run git log --oneline -3. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+7d2c4be (HEAD -> main, origin/main) Plot life expectancy by country
+e91a6f0 Create analysis.qmd
+3b58c1a Initial commit
+```
+
+###
+
+**gganimate** extends **ggplot2** to animate sequences of plots using intuitive syntax to **ggplot2** users. The chapter uses it on IDB data for Mexico from 1990 to 2050, to show a population pyramid aging year by year.
+
+## Fertility around the world
+
+The total fertility rate is the number of children a woman would have in her lifetime at the birth rates of a given year. This topic requests it for every country in 2021, with the countries' shapes attached, and maps it.
+
+### Exercise 1
+
+Add a new chunk that uses **idbr** to get the total fertility rate in 2021 for every country, with geometry. The variable is `tfr`. Save the result as `fertility_data`, and print it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-1
+#| echo: false
+learnr2::question(
+  "Add a new chunk that uses idbr to get the total fertility rate in 2021 for every country, with geometry. The variable is tfr. Save the result as fertility_data, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+fertility_data <- get_idb(
+  country = "all",
+  year = 2021,
+  variables = "tfr",
+  geometry = TRUE
+)
+
+fertility_data
+```
+
+```{r}
+#| label: fertility-around-the-world-1-answer
+#| echo: false
+fertility_data
+```
+
+###
+
+By setting `geometry = TRUE`, `get_idb()` returns a simple features object with a `geometry` column attached to the demographic data. It has 177 rows, not 16,865, because only the areas with a shape in a low-resolution map of the world are kept.
+
+### Exercise 2
+
+Delete the line that prints `fertility_data`, and add `#| cache: true` to the chunk. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-2
+#| echo: false
+learnr2::question(
+  "Delete the line that prints fertility_data, and add #| cache: true to the chunk. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| cache: true
+fertility_data <- get_idb(
+  country = "all",
+  year = 2021,
+  variables = "tfr",
+  geometry = TRUE
+)
+```
+
+###
+
+The dataset leaves out a number of small countries that would not appear on a zoomed-out world map. To ensure that they are retained, use the argument `resolution = "high"` for a higher-resolution dataset (which you may also want for regional mapping).
+
+### Exercise 3
+
+Add a new chunk that shows the rows of `fertility_data` with no fertility rate, without their geometry. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-3
+#| echo: false
+learnr2::question(
+  "Add a new chunk that shows the rows of fertility_data with no fertility rate, without their geometry. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-3-answer
+#| echo: true
+fertility_data |>
+  st_drop_geometry() |>
+  filter(is.na(tfr))
+```
+
+###
+
+There are also rows returned as `NA` in the dataset; this is to fill in areas that should appear on the map (like Antarctica) but do not have data in the IDB. Antarctica is `AQ`, but two of the five rows with the code `-99` are France and Norway, which have rates in the IDB that found no match because the world map gives them no country code.
+
+### Exercise 4
+
+Replace the code in that chunk so that it shows the five countries with the highest fertility rates, without their geometry. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-4
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the five countries with the highest fertility rates, without their geometry. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-4-answer
+#| echo: true
+fertility_data |>
+  st_drop_geometry() |>
+  slice_max(tfr, n = 5)
+```
+
+###
+
+All five are in Africa. Niger's rate of 6.9 is more than eight times that of South Korea, which at 0.8 has the lowest on the map.
+
+### Exercise 5
+
+Replace the code in that chunk so that it maps `fertility_data`, with each country filled by its fertility rate. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: fertility-around-the-world-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it maps fertility_data, with each country filled by its fertility rate. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-5-answer
+#| echo: true
+ggplot(fertility_data, aes(fill = tfr)) +
+  geom_sf()
+```
+
+###
+
+The data returned can be mapped with `geom_sf()` from ggplot2 or any other mapping tool introduced in this book. The gray shapes are the 12 rows with no rate, and the United States, France, Norway, and Antarctica are the easiest to find.
+
+### Exercise 6
+
+Specifying a suitable map projection with `coord_sf()` for the whole world - like the Robinson projection used below - is recommended. Change the map to the Robinson projection, whose code is `ESRI:54030`. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: fertility-around-the-world-6
+#| echo: false
+learnr2::question(
+  "Specifying a suitable map projection with coord_sf() for the whole world - like the Robinson projection used below - is recommended. Change the map to the Robinson projection, whose code is ESRI:54030. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-6-answer
+#| echo: true
+ggplot(fertility_data, aes(fill = tfr)) +
+  geom_sf() +
+  coord_sf(crs = "ESRI:54030")
+```
+
+###
+
+While the same methods *can* be applied to the global data returned by `get_idb()`, the Web Mercator projection used by the Leaflet library is not ideal for world maps as it inflates the area of countries near the poles relative to countries near the Equator. In turn, it is preferable to turn to other interactive charting libraries such as **ggiraph**.
+
+### Exercise 7
+
+Improve the map. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: fertility-around-the-world-7
+#| echo: false
+learnr2::question(
+  "Improve the map. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-7-answer
+#| echo: true
+ggplot(fertility_data, aes(fill = tfr)) +
+  geom_sf(color = "white", linewidth = 0.1) +
+  coord_sf(crs = "ESRI:54030") +
+  scale_fill_viridis_c(na.value = "grey85") +
+  theme_bw() +
+  labs(
+    title = "Total fertility rate by country in 2021",
+    subtitle = "Ten of the eleven countries above five births per woman are in Africa",
+    fill = "Births per\nwoman",
+    caption = "Source: US Census Bureau International Data Base, via idbr.\nGray areas, which include the United States, France, and Norway, have no rate in this data."
+  )
+```
+
+###
+
+While Censuses are conducted by countries around the world, few countries expose their data by API in the way the US Census Bureau does. Nonetheless, there are a number of R packages that help analysts acquire and work with country-specific Census data.
+
+## Summary
+
+This tutorial covered [Chapter 12: Working with Census data outside the United States](https://walker-data.com/census-r/working-with-census-data-outside-the-united-states.html) from [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. You have learned how to request demographic indicators for every country from the US Census Bureau's International Data Base with **idbr**, check what comes back before trusting it, rank and map countries, and find the R packages that reach the Censuses of Canada, Kenya, Mexico, and Brazil.
+
+For more on **idbr**, read the [package's website](https://walker-data.com/idbr/). To explore the same data without code, use the Census Bureau's [International Database tool](https://www.census.gov/data-tools/demo/idb/), which the chapter links to.
+
+Many sentences in this tutorial come from the chapter, unaltered, used under the book's [CC BY-NC-ND 4.0 license](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+### Exercise 1
+
+Render one last time. Your page should show your plot of life expectancy and your map of fertility. Commit and push.
+
+Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below.
+
+```{r}
+#| label: summary-1
+#| echo: false
+learnr2::question(
+  "Render one last time. Your page should show your plot of life expectancy and your map of fertility. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://github.com/your-github-username/census-data-outside-us/blob/main/analysis.qmd
+```
+
+###
+
+Working with **cancensus** will feel familiar to **tidycensus** users, as **cancensus** integrates well within the tidyverse and includes an option to return feature geometry along with demographic data for a wide range of Canadian geographies. It needs a free API key from [CensusMapper](https://censusmapper.ca/), just as the chapter's packages for Mexico, **mxmaps** and **inegiR**, need a token from INEGI, Mexico's statistics office.
+
+### Exercise 2
+
+Publish your analysis to GitHub Pages. In a bash Terminal, run:
+
+```bash
+quarto publish gh-pages analysis.qmd
+```
+
+Paste the URL of your published page below.
+
+```{r}
+#| label: summary-2
+#| echo: false
+learnr2::question(
+  "Publish your analysis to GitHub Pages. In a bash Terminal, run: quarto publish gh-pages analysis.qmd. Paste the URL of your published page below.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://your-github-username.github.io/census-data-outside-us/
+```
+
+###
+
+Some Census data needs no API at all: the **[rKenyaCensus](https://github.com/Shelmith-Kariuki/rKenyaCensus)** package holds the results of the 2019 Kenya Population and Housing Census. Kenyan Census tables install directly with the package and can be accessed by name.
+
+## Your Answers
+
+```{r}
+#| label: your-answers-1
+#| echo: false
+learnr2::question(
+  "How many minutes, approximately, did it take you to complete this
+  tutorial? For example, an hour and a half would be 90 minutes.",
+  type = "reflection_editable",
+  validate = "integer"
+)
+```
+
+```{r}
+#| label: your-answers-2
+#| echo: false
+learnr2::download_answers_button(filename_prefix = "census-data-outside-us")
+```

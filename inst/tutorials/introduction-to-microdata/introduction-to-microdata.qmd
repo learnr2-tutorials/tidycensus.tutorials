@@ -139,7 +139,7 @@ American Community Survey microdata are available in **tidycensus** by using the
 
 ### Exercise 3
 
-**tidycensus** gets its data from the Census API, which requires a key. If this machine does not have yours yet, sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html), and activate it from the email the Census Bureau sends you.
+**tidycensus** gets its data from the Census API, which requires a key. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html). After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly.
 
 In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
 
@@ -155,7 +155,7 @@ In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "tidycensus gets its data from the Census API, which requires a key. If this machine does not have yours yet, sign up for a free one at the Census API key signup page, and activate it from the email the Census Bureau sends you. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  "tidycensus gets its data from the Census API, which requires a key. Sign up for a free one at the Census API key signup page. After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -534,8 +534,6 @@ learnr2::question(
 ```{r}
 #| label: one-row-many-people-11-answer
 #| echo: true
-#| fig-width: 8
-#| fig-height: 5
 wy_pums |>
   mutate(
     age_group = cut(
@@ -558,7 +556,7 @@ wy_pums |>
   ) +
   labs(
     title = "Wyoming's PUMS sample is older than Wyoming",
-    subtitle = "People aged 50 and over are 41% of the 5,967 rows but 36% of the 578,759 people",
+    subtitle = "People aged 50 and over are 41% of the 5,967 rows\nbut 36% of the 578,759 people",
     x = "Age",
     y = "Share of the total",
     fill = NULL,
@@ -884,8 +882,6 @@ learnr2::question(
 #| label: age-across-the-pumas-of-wyoming-8-answer
 #| echo: true
 #| warning: false
-#| fig-width: 8
-#| fig-height: 6
 wy_pumas |>
   left_join(
     wy_age_by_puma |>
@@ -903,7 +899,7 @@ wy_pumas |>
   theme_void() +
   labs(
     title = "Share of residents aged 65 and over in Wyoming's five PUMAs",
-    subtitle = "The PUMA along the northern and western borders is the oldest, and the southeast corner the youngest",
+    subtitle = "The PUMA along the northern and western borders is the oldest,\nand the southeast corner the youngest",
     fill = "65 and over",
     caption = "Source: 2015-2019 5-year ACS Public Use Microdata Sample, US Census Bureau"
   )

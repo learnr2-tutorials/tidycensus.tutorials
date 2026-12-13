@@ -9,21 +9,17 @@ the R Tutorials extension, checked by tests and a CI render in the student image
 built on **[learnr2](https://github.com/PPBDS/learnr2)** (development version, via
 `Remotes:`), not learnr or tutorial.helpers.
 
-## Read first: ai-rules
+## Read first: education-artifacts
 
-The rules for writing tutorials live in **[PPBDS/ai-rules](https://github.com/PPBDS/ai-rules)**
-(locally: [`../ai-rules/`](../ai-rules/)), not here. Read, in order:
-
-1. [`claude-md/CLAUDE.md`](https://github.com/PPBDS/ai-rules/blob/main/claude-md/CLAUDE.md)
-   — the map of which guide governs which package.
-2. [`claude-md/tutorials/CLAUDE.md`](https://github.com/PPBDS/ai-rules/blob/main/claude-md/tutorials/CLAUDE.md)
-   ([local](../ai-rules/claude-md/tutorials/CLAUDE.md)) — the **base tutorial guide**:
-   the AI-era philosophy, exercise rhythm, knowledge drops (at most two sentences),
-   submission evidence, and formatting. It governs every tutorial here.
+The rules for writing tutorials live in **[PPBDS/education-artifacts](https://github.com/PPBDS/education-artifacts)**
+(locally: [`../education-artifacts/`](../education-artifacts/)), not here. Start at that
+repo's README, which routes you to the **base tutorial guide**: the AI-era philosophy,
+exercise rhythm, knowledge drops (at most two sentences), submission evidence, and
+formatting. It governs every tutorial here.
 
 This file adds only what is specific to `tidycensus.tutorials`. On anything both cover,
 the base guide wins unless an override is recorded below. When a lesson learned here
-applies to every tutorial package, fix it in ai-rules rather than here. The local
+applies to every tutorial package, fix it in education-artifacts rather than here. The local
 checkout may be ahead of GitHub; prefer it when both exist.
 
 `inst/tutorials/an-introduction-to-tidycensus/` is the **reference implementation** of
@@ -365,6 +361,18 @@ through the Quarto tutorial, and the R4DS tutorials in `misc.tutorials`.
 - **The bash prompt in example answers** is the working directory's basename, a space,
   and a dollar sign: `wrangling-census-data $`.
 - **Refer to tutorials by title**, never by directory name, in prose.
+- **An answer chunk has no option the student was not told to set.** Quarto does not
+  echo `#|` lines, so a hidden `#| fig-width: 8` or `#| message: false` gives us a
+  page the student cannot get: their subtitle is clipped, or a message sits above
+  their table. If the answer needs an option, the prompt asks for it. Otherwise make
+  the code work at the defaults: wrap a long title or subtitle with `\n` (maps under
+  `theme_void()` clip first), and use `.by` in `summarize()` so no regrouping message
+  appears.
+- **A cached chunk replays its warnings on every render.** When a request warns, the
+  exercise that caches it also has the student add `#| warning: false`.
+- **Sort a request whose rows print in no fixed order** (`get_pums()`, block-level
+  `get_decennial()`), in the prompt and in the recorded request, so the student's
+  first rows match ours.
 - **Dollar signs in prose are escaped** (`\$88,985`), or Quarto reads a pair of them as
   math.
 

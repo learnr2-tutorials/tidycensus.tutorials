@@ -147,7 +147,7 @@ The **[survey](https://r-survey.r-forge.r-project.org/survey/)** package is R's 
 
 ### Exercise 3
 
-**tidycensus** gets its data from the Census API, which requires a key. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html), and activate the key from the email the Census Bureau sends you.
+**tidycensus** gets its data from the Census API, which requires a key. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html). After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly.
 
 In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
 
@@ -163,7 +163,7 @@ In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "tidycensus gets its data from the Census API, which requires a key. Sign up for a free one at the Census API key signup page, and activate the key from the email the Census Bureau sends you. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  "tidycensus gets its data from the Census API, which requires a key. Sign up for a free one at the Census API key signup page. After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -185,7 +185,7 @@ A household that spends a large share of its income on rent is called rent-burde
 
 ### Exercise 1
 
-Add a chunk, with `#| message: false`, that uses **tidycensus** to get microdata for Mississippi from the 2024 1-year ACS PUMS. Ask for the variables `PUMA`, `GRPIP`, `RAC1P`, `HISP`, and `HHT`, with recoded labels. Filter the request so that it returns only the householder (`SPORDER` of 1) of each household that rents for cash (`TEN` of 3). Save the result as `ms_hh_data`, and print it. Render.
+Add a chunk, with `#| message: false`, that uses **tidycensus** to get microdata for Mississippi from the 2024 1-year ACS PUMS. Ask for the variables `PUMA`, `GRPIP`, `RAC1P`, `HISP`, and `HHT`, with recoded labels. Filter the request so that it returns only the householder (`SPORDER` of 1) of each household that rents for cash (`TEN` of 3). The Census API returns the rows in an order that changes from one request to the next, so sort the result by `SERIALNO`. Save it as `ms_hh_data`, and print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -193,7 +193,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: rent-burden-in-mississippi-1
 #| echo: false
 learnr2::question(
-  "Add a chunk, with #| message: false, that uses tidycensus to get microdata for Mississippi from the 2024 1-year ACS PUMS. Ask for the variables PUMA, GRPIP, RAC1P, HISP, and HHT, with recoded labels. Filter the request so that it returns only the householder (SPORDER of 1) of each household that rents for cash (TEN of 3). Save the result as ms_hh_data, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a chunk, with #| message: false, that uses tidycensus to get microdata for Mississippi from the 2024 1-year ACS PUMS. Ask for the variables PUMA, GRPIP, RAC1P, HISP, and HHT, with recoded labels. Filter the request so that it returns only the householder (SPORDER of 1) of each household that rents for cash (TEN of 3). The Census API returns the rows in an order that changes from one request to the next, so sort the result by SERIALNO. Save it as ms_hh_data, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -210,7 +210,8 @@ ms_hh_data <- get_pums(
   year = 2024,
   variables_filter = list(SPORDER = 1, TEN = 3),
   recode = TRUE
-)
+) |>
+  arrange(SERIALNO)
 
 ms_hh_data
 ```
@@ -252,7 +253,8 @@ ms_hh_data <- get_pums(
   year = 2024,
   variables_filter = list(SPORDER = 1, TEN = 3),
   recode = TRUE
-)
+) |>
+  arrange(SERIALNO)
 
 ms_acs <- get_acs(
   geography = "state",
@@ -302,7 +304,8 @@ ms_hh_data <- get_pums(
   year = 2024,
   variables_filter = list(SPORDER = 1, TEN = 3),
   recode = TRUE
-)
+) |>
+  arrange(SERIALNO)
 
 ms_acs <- get_acs(
   geography = "state",
@@ -518,7 +521,6 @@ ms_pumas |>
 ```{r}
 #| label: rent-burden-in-mississippi-9-answer
 #| echo: false
-#| fig-height: 6
 ms_data_for_map <- ms_hh_data |>
   filter(HISP == "01", RAC1P == "2", HHT != "1") |>
   summarize(
@@ -574,8 +576,8 @@ ms_pumas |>
   scale_fill_distiller(palette = "Reds", direction = 1) +
   theme_void() +
   labs(
-    title = "Rent-burdened unmarried Black renter households in Mississippi",
-    subtitle = "The share is highest on the Gulf Coast: 68% around Gulfport, 60% around Biloxi",
+    title = "Rent-burdened unmarried Black renters in Mississippi",
+    subtitle = "The share is highest on the Gulf Coast:\n68% around Gulfport, 60% around Biloxi",
     fill = "% paying 40%\nor more of\nincome in rent",
     caption = "Source: 2024 1-year ACS PUMS, US Census Bureau. Areas are PUMAs."
   )
@@ -584,7 +586,6 @@ ms_pumas |>
 ```{r}
 #| label: rent-burden-in-mississippi-10-answer
 #| echo: false
-#| fig-height: 6
 ms_data_for_map <- ms_hh_data |>
   filter(HISP == "01", RAC1P == "2", HHT != "1") |>
   summarize(
@@ -599,8 +600,8 @@ ms_pumas |>
   scale_fill_distiller(palette = "Reds", direction = 1) +
   theme_void() +
   labs(
-    title = "Rent-burdened unmarried Black renter households in Mississippi",
-    subtitle = "The share is highest on the Gulf Coast: 68% around Gulfport, 60% around Biloxi",
+    title = "Rent-burdened unmarried Black renters in Mississippi",
+    subtitle = "The share is highest on the Gulf Coast:\n68% around Gulfport, 60% around Biloxi",
     fill = "% paying 40%\nor more of\nincome in rent",
     caption = "Source: 2024 1-year ACS PUMS, US Census Bureau. Areas are PUMAs."
   )
@@ -648,7 +649,7 @@ As earlier chapters have addressed, the American Community Survey is based on a 
 
 ### Exercise 1
 
-Add a new chunk, with `#| message: false`, that makes the same request as `ms_hh_data`, for the 2024 1-year ACS PUMS, and also asks for the household replicate weights. Save the result as `ms_hh_replicate`, and print it. Render.
+Add a new chunk, with `#| message: false`, that makes the same request as `ms_hh_data`, for the 2024 1-year ACS PUMS, and also asks for the household replicate weights. Sort it by `SERIALNO`, as before. Save the result as `ms_hh_replicate`, and print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -656,7 +657,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: margins-of-error-from-replicate-weights-1
 #| echo: false
 learnr2::question(
-  "Add a new chunk, with #| message: false, that makes the same request as ms_hh_data, for the 2024 1-year ACS PUMS, and also asks for the household replicate weights. Save the result as ms_hh_replicate, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk, with #| message: false, that makes the same request as ms_hh_data, for the 2024 1-year ACS PUMS, and also asks for the household replicate weights. Sort it by SERIALNO, as before. Save the result as ms_hh_replicate, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -674,7 +675,8 @@ ms_hh_replicate <- get_pums(
   variables_filter = list(SPORDER = 1, TEN = 3),
   recode = TRUE,
   rep_weights = "housing"
-)
+) |>
+  arrange(SERIALNO)
 
 ms_hh_replicate
 ```
@@ -717,7 +719,8 @@ ms_hh_replicate <- get_pums(
   variables_filter = list(SPORDER = 1, TEN = 3),
   recode = TRUE,
   rep_weights = "housing"
-)
+) |>
+  arrange(SERIALNO)
 
 ms_hh_svy <- to_survey(
   ms_hh_replicate,
@@ -767,7 +770,8 @@ ms_hh_replicate <- get_pums(
   variables_filter = list(SPORDER = 1, TEN = 3),
   recode = TRUE,
   rep_weights = "housing"
-)
+) |>
+  arrange(SERIALNO)
 
 ms_hh_svy <- to_survey(
   ms_hh_replicate,
@@ -997,7 +1001,6 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-from-replicate-weights-9-answer
 #| echo: true
-#| fig-width: 8
 ms_hh_svy |>
   mutate(
     race_ethnicity = case_when(
@@ -1021,10 +1024,10 @@ ms_hh_svy |>
                 width = 0.5) +
   geom_point(size = 3, color = "navy") +
   scale_x_continuous(labels = scales::label_percent()) +
-  theme_minimal(base_size = 12.5) +
+  theme_minimal() +
   labs(
     title = "Rent-burdened renter households in Mississippi",
-    subtitle = "Unmarried renters are burdened most; Hispanic estimates are least certain",
+    subtitle = "Unmarried renters are burdened most;\nHispanic estimates are least certain",
     x = "Households paying 40 percent or more of income in gross rent",
     y = NULL,
     caption = "Bars show 90 percent margins of error. Source: 2024 1-year ACS PUMS"

@@ -549,7 +549,7 @@ v16
 
 ###
 
-The returned data frame always has three columns: `name`, which refers to the Census variable ID; `label`, which is a descriptive data label for the variable; and `concept`, which refers to the topic of the data and often corresponds to a table of Census data. This one has 22,816 rows, one for every variable in the 2012-2016 5-year ACS.
+Each of the 22,816 rows is one variable of the 2012-2016 5-year ACS: `name` is the variable ID, `label` describes the variable, and `concept` is the topic of the table it belongs to. The fourth column, `geography`, names the smallest geography for which the variable is published.
 
 ### Exercise 2
 
@@ -818,7 +818,7 @@ Many sentences in this tutorial come from the chapter, unaltered, used under the
 
 ### Exercise 1
 
-Render one last time. Your page should show your two plots and the table of young counties. Commit and push.
+Render one last time. Your page should show your two plots. Commit and push.
 
 Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below.
 
@@ -826,7 +826,7 @@ Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page b
 #| label: summary-1
 #| echo: false
 learnr2::question(
-  "Render one last time. Your page should show your two plots and the table of young counties. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
+  "Render one last time. Your page should show your two plots. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
   type = "reflection_editable",
   show_text = FALSE
 )

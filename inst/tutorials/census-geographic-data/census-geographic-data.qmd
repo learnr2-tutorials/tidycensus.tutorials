@@ -430,8 +430,6 @@ learnr2::question(
 ```{r}
 #| label: counties-in-michigan-9-answer
 #| echo: true
-#| fig-width: 8
-#| fig-height: 5
 (ggplot(mi_counties) +
   geom_sf(fill = "grey90") +
   theme_void() +

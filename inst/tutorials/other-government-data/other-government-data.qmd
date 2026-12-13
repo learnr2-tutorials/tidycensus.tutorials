@@ -1,0 +1,1016 @@
+---
+title: "Other Census and Government Data Resources"
+subtitle: "Any Census Bureau API with censusapi, commuting flows with lehdr, and where to find historical and other government data."
+format: live-html
+engine: knitr
+toc: true
+toc-depth: 2
+learnr2:
+  ordering: 11
+---
+
+{{< include _extensions/r-wasm/live/_knitr.qmd >}}
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(tidycensus)
+library(censusapi)
+library(lehdr)
+library(tigris)
+library(sf)
+knitr::opts_chunk$set(out.width = "90%")
+
+# Each object below was requested once and saved, so that this tutorial
+# renders without the web. Students make the live requests in their own
+# analysis.qmd. To refresh one, run its commented request and write_rds() line.
+
+# us_youth_sahie <- getCensus(name = "timeseries/healthins/sahie",
+#                             vars = c("GEOID", "NAME", "STABREV", "PCTUI_PT"),
+#                             region = "county:*", regionin = "state:*",
+#                             time = 2019, AGECAT = 4) |>
+#   as_tibble() |>
+#   arrange(GEOID)
+# write_rds(us_youth_sahie, "data/us_youth_sahie.rds", compress = "xz")
+us_youth_sahie <- read_rds("data/us_youth_sahie.rds")
+
+# us_counties <- counties(cb = TRUE, resolution = "20m", year = 2019) |>
+#   shift_geometry(position = "outside")
+# write_rds(us_counties, "data/us_counties.rds", compress = "xz")
+us_counties <- read_rds("data/us_counties.rds")
+
+# microsoft_lodes8 <- grab_lodes(state = "wa", year = 2018, lodes_type = "od",
+#                                agg_geo = "tract", state_part = "main",
+#                                use_cache = TRUE) |>
+#   filter(w_tract == "53033022803")
+# write_rds(microsoft_lodes8, "data/microsoft_lodes8.rds", compress = "xz")
+microsoft_lodes8 <- read_rds("data/microsoft_lodes8.rds")
+
+# microsoft <- grab_lodes(state = "wa", year = 2018, version = "LODES7",
+#                         lodes_type = "od", agg_geo = "tract",
+#                         state_part = "main", use_cache = TRUE) |>
+#   filter(w_tract == "53033022803")
+# write_rds(microsoft, "data/microsoft.rds", compress = "xz")
+microsoft <- read_rds("data/microsoft.rds")
+
+# seattle_adults <- get_acs(geography = "tract", variables = "S0101_C01_026",
+#                           state = "WA",
+#                           county = c("King", "Kitsap", "Pierce", "Snohomish"),
+#                           year = 2018, geometry = TRUE)
+# write_rds(seattle_adults, "data/seattle_adults.rds", compress = "xz")
+seattle_adults <- read_rds("data/seattle_adults.rds")
+```
+
+## Student Information
+
+```{r}
+#| label: student-information-1
+#| echo: false
+learnr2::student_info()
+```
+
+## Introduction
+
+This tutorial covers [Chapter 11: Other Census and government data resources](https://walker-data.com/census-r/other-census-and-government-data-resources.html) from [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. You will learn how to request data from any Census Bureau API with **censusapi**, download commuting data from the LODES dataset with **lehdr**, join both to Census shapes to make maps, and where to find historical Census data and the data of other government agencies.
+
+### Exercise 1
+
+You should be doing this tutorial in a repo named `other-government-data`. If you are not, create one and then connect to it.
+
+Create a new file, `analysis.qmd`, with the title `"Other Census and Government Data Resources"` and your name as the author. In a bash Terminal, render it:
+
+```bash
+quarto render analysis.qmd
+```
+
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+
+If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+
+In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+
+```{r}
+#| label: introduction-1
+#| echo: false
+learnr2::question(
+  "You should be doing this tutorial in a repo named other-government-data. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Other Census and Government Data Resources\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_files
+```
+
+###
+
+Additionally, the US Census Bureau publishes many other surveys and datasets besides the decennial US Census and American Community Survey. While **tidycensus** focuses on these core datasets, other R packages provide support for the wide range of datasets available from the Census Bureau and other government agencies.
+
+### Exercise 2
+
+Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[tidycensus](https://walker-data.com/tidycensus/)**, **[censusapi](https://www.hrecht.com/censusapi/)**, **[lehdr](https://jamgreen.github.io/lehdr/)**, **[tigris](https://github.com/walkerke/tigris)**, and **[sf](https://r-spatial.github.io/sf/)**, with `#| message: false` so the startup messages stay out of the rendered page. After the libraries, add this line:
+
+```r
+options(tigris_use_cache = TRUE)
+```
+
+Add `execute: echo: false` to the YAML header. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: introduction-2
+#| echo: false
+learnr2::question(
+  "Add a chunk to analysis.qmd that loads the tidyverse, tidycensus, censusapi, lehdr, tigris, and sf, with #| message: false so the startup messages stay out of the rendered page. After the libraries, add this line: options(tigris_use_cache = TRUE) Add execute: echo: false to the YAML header. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+library(tidyverse)
+library(tidycensus)
+library(censusapi)
+library(lehdr)
+library(tigris)
+library(sf)
+options(tigris_use_cache = TRUE)
+```
+
+###
+
+Unlike **tidycensus**, which only focuses on a select number of datasets, **censusapi**'s `getCensus()` function can be widely applied to the hundreds of possible datasets the Census Bureau makes available. **lehdr** downloads a dataset which no Census API offers.
+
+### Exercise 3
+
+**tidycensus** and **censusapi** get their data from the Census API, which requires a key. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html). After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly.
+
+In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
+
+```r
+tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)
+```
+
+A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one.
+
+In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
+
+```{r}
+#| label: introduction-3
+#| echo: false
+learnr2::question(
+  "tidycensus and censusapi get their data from the Census API, which requires a key. Sign up for a free one at the Census API key signup page. After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+[1] TRUE
+```
+
+###
+
+**censusapi** uses the same Census API key as **tidycensus**, though references it with the R environment variable `CENSUS_KEY`. The current version of **censusapi** also reads `CENSUS_API_KEY`, the name under which **tidycensus** just saved your key, so one command serves both packages.
+
+## Children without health insurance
+
+The Census Bureau's Small Area Health Insurance Estimates, or SAHIE, give the share of people without health insurance in every county, every year. **tidycensus** cannot request them, so this topic uses **censusapi** to get the 2019 estimates for people under age 19, and **tigris** to map them.
+
+### Exercise 1
+
+Add a chunk, with `#| message: false`, that uses **censusapi** to request the 2019 Small Area Health Insurance Estimates for every county in every state. The name of the API is `timeseries/healthins/sahie`. Ask for the variables `GEOID` and `PCTUI_PT`, with `time = 2019` and `AGECAT = 4`, the age category for people under 19. Turn the result into a tibble sorted by `GEOID`, save it as `us_youth_sahie`, and print it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-1
+#| echo: false
+learnr2::question(
+  "Add a chunk, with #| message: false, that uses censusapi to request the 2019 Small Area Health Insurance Estimates for every county in every state. The name of the API is timeseries/healthins/sahie. Ask for the variables GEOID and PCTUI_PT, with time = 2019 and AGECAT = 4, the age category for people under 19. Turn the result into a tibble sorted by GEOID, save it as us_youth_sahie, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+us_youth_sahie <- getCensus(
+  name = "timeseries/healthins/sahie",
+  vars = c("GEOID", "PCTUI_PT"),
+  region = "county:*",
+  regionin = "state:*",
+  time = 2019,
+  AGECAT = 4
+) |>
+  as_tibble() |>
+  arrange(GEOID)
+
+us_youth_sahie
+```
+
+```{r}
+#| label: children-without-health-insurance-1-answer
+#| echo: false
+us_youth_sahie |>
+  select(-NAME, -STABREV)
+```
+
+###
+
+**censusapi**'s core function is `getCensus()`, which translates R code to Census API queries. The answer has 3,142 rows, one per county, and `PCTUI_PT` is the percent of the county's residents under 19 who have no health insurance.
+
+### Exercise 2
+
+The table identifies each county by a code alone. Add two more of the API's variables to the request: `NAME`, the name of the county, and `STABREV`, the abbreviation of its state. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-2
+#| echo: false
+learnr2::question(
+  "The table identifies each county by a code alone. Add two more of the API's variables to the request: NAME, the name of the county, and STABREV, the abbreviation of its state. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+us_youth_sahie <- getCensus(
+  name = "timeseries/healthins/sahie",
+  vars = c("GEOID", "NAME", "STABREV", "PCTUI_PT"),
+  region = "county:*",
+  regionin = "state:*",
+  time = 2019,
+  AGECAT = 4
+) |>
+  as_tibble() |>
+  arrange(GEOID)
+
+us_youth_sahie
+```
+
+```{r}
+#| label: children-without-health-insurance-2-answer
+#| echo: false
+us_youth_sahie
+```
+
+###
+
+The `name` argument references the API name; the [censusapi documentation](https://www.hrecht.com/censusapi/articles/example-masterlist.html) or the function `listCensusApis()` helps you understand how to format this. Each API has its own variables, and `NAME` and `STABREV` are two of the ones which SAHIE offers.
+
+### Exercise 3
+
+Add a second download to that chunk. Use **tigris** to get the Census Bureau's 2019 cartographic boundary file of every US county, at the 1:20,000,000 resolution, and shift Alaska, Hawaii, and Puerto Rico so that they sit outside the continental United States. Save the result as `us_counties`. Print it instead of `us_youth_sahie`. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-3
+#| echo: false
+learnr2::question(
+  "Add a second download to that chunk. Use tigris to get the Census Bureau's 2019 cartographic boundary file of every US county, at the 1:20,000,000 resolution, and shift Alaska, Hawaii, and Puerto Rico so that they sit outside the continental United States. Save the result as us_counties. Print it instead of us_youth_sahie. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+us_youth_sahie <- getCensus(
+  name = "timeseries/healthins/sahie",
+  vars = c("GEOID", "NAME", "STABREV", "PCTUI_PT"),
+  region = "county:*",
+  regionin = "state:*",
+  time = 2019,
+  AGECAT = 4
+) |>
+  as_tibble() |>
+  arrange(GEOID)
+
+us_counties <- counties(cb = TRUE, resolution = "20m", year = 2019) |>
+  shift_geometry(position = "outside")
+
+us_counties
+```
+
+```{r}
+#| label: children-without-health-insurance-3-answer
+#| echo: false
+us_counties
+```
+
+###
+
+**censusapi** can also be used in combination with other packages covered in this book such as **tigris** for mapping. The boundary file has 3,220 rows, 78 more than the SAHIE table, because it includes the 78 municipios of Puerto Rico, for which SAHIE makes no estimate.
+
+### Exercise 4
+
+Both downloads run again on every render. The next three exercises cache them. First, clean up: delete the line that prints, so that the chunk only creates the two objects. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-4
+#| echo: false
+learnr2::question(
+  "Both downloads run again on every render. The next three exercises cache them. First, clean up: delete the line that prints, so that the chunk only creates the two objects. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+us_youth_sahie <- getCensus(
+  name = "timeseries/healthins/sahie",
+  vars = c("GEOID", "NAME", "STABREV", "PCTUI_PT"),
+  region = "county:*",
+  regionin = "state:*",
+  time = 2019,
+  AGECAT = 4
+) |>
+  as_tibble() |>
+  arrange(GEOID)
+
+us_counties <- counties(cb = TRUE, resolution = "20m", year = 2019) |>
+  shift_geometry(position = "outside")
+```
+
+###
+
+The same function reaches every other Census Bureau API. Asked for the Economic Census of 2017, it returns the employment and annual payroll of the accommodation and food services businesses in each county of Texas.
+
+### Exercise 5
+
+Add `#| cache: true` to the chunk. Render. Rendering creates an `analysis_cache` directory, which holds the two saved objects.
+
+In the bash Terminal, run `ls`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-5
+#| echo: false
+learnr2::question(
+  "Add #| cache: true to the chunk. Render. Rendering creates an analysis_cache directory, which holds the two saved objects. In the bash Terminal, run ls. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_cache  analysis_files  analysis.html  analysis.qmd
+```
+
+###
+
+Another essential resource for data on US labor market characteristics is the [Bureau of Labor Statistics](https://www.bls.gov/), which makes their data available to users via an API. Like other government APIs, the BLS API requires an API key, obtained from <https://data.bls.gov/registrationEngine/>.
+
+### Exercise 6
+
+The Source Control count just jumped, because Git sees every file in `analysis_cache` as new work. Add `analysis_cache` to your `.gitignore` on its own line.
+
+In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-6
+#| echo: false
+learnr2::question(
+  "The Source Control count just jumped, because Git sees every file in analysis_cache as new work. Add analysis_cache to your .gitignore on its own line. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+analysis_files
+analysis_cache
+```
+
+###
+
+The US Department of Agriculture publishes its farm statistics through an API of its own, which the **tidyUSDA** package requests. Get an API key at <https://quickstats.nass.usda.gov/api> and use that to request data from the USDA QuickStats API.
+
+### Exercise 7
+
+Add a new chunk that shows the ten counties with the highest percent of uninsured people under 19, with each county's name and percent. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-7
+#| echo: false
+learnr2::question(
+  "Add a new chunk that shows the ten counties with the highest percent of uninsured people under 19, with each county's name and percent. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: children-without-health-insurance-7-answer
+#| echo: true
+us_youth_sahie |>
+  slice_max(PCTUI_PT, n = 10) |>
+  select(NAME, PCTUI_PT)
+```
+
+###
+
+Eight of the ten counties are in Texas. The other two, Lagrange County, Indiana, at 30.1%, and Holmes County, Ohio, at 23.2%, are home to two of the largest Amish settlements in the country.
+
+### Exercise 8
+
+Replace the code in that chunk so that it shows, for each state, its number of counties and the lowest, median, and highest county percent, with the highest median first. Show the first six states. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-8
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows, for each state, its number of counties and the lowest, median, and highest county percent, with the highest median first. Show the first six states. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: children-without-health-insurance-8-answer
+#| echo: true
+us_youth_sahie |>
+  group_by(STABREV) |>
+  summarize(
+    counties = n(),
+    lowest = min(PCTUI_PT, na.rm = TRUE),
+    median = median(PCTUI_PT, na.rm = TRUE),
+    highest = max(PCTUI_PT, na.rm = TRUE)
+  ) |>
+  arrange(desc(median)) |>
+  head(6)
+```
+
+###
+
+The lowest of the 254 counties in Texas is at 8.3%, which is above the median of all US counties, 5.8%. One county in the table has no estimate at all: Kalawao County, Hawaii, which has fewer than 100 residents.
+
+### Exercise 9
+
+Replace the code in that chunk so that it joins `us_youth_sahie` to `us_counties` and makes a map of the counties, each filled by its percent uninsured, with no county borders and no axes. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: children-without-health-insurance-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it joins us_youth_sahie to us_counties and makes a map of the counties, each filled by its percent uninsured, with no county borders and no axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: children-without-health-insurance-9-answer
+#| echo: true
+us_counties |>
+  inner_join(us_youth_sahie, by = "GEOID") |>
+  ggplot(aes(fill = PCTUI_PT)) +
+  geom_sf(color = NA) +
+  scale_fill_viridis_c() +
+  theme_void()
+```
+
+###
+
+As these are *modeled* estimates, state-level influences on the county-level estimates are apparent on the map. The outline of Texas can be traced from the color alone, and so can its borders with New Mexico and Louisiana.
+
+### Exercise 10
+
+Improve the map. Add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: children-without-health-insurance-10
+#| echo: false
+learnr2::question(
+  "Improve the map. Add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: children-without-health-insurance-10-answer
+#| echo: true
+us_counties |>
+  inner_join(us_youth_sahie, by = "GEOID") |>
+  ggplot(aes(fill = PCTUI_PT)) +
+  geom_sf(color = NA) +
+  scale_fill_viridis_c() +
+  theme_void() +
+  labs(
+    title = "Percent uninsured under age 19 by county, 2019",
+    subtitle = "Texas stands apart: its median county is at 14.4%,\nagainst 5.8% for the country",
+    fill = "% uninsured",
+    caption = "Source: US Census Bureau Small Area Health Insurance Estimates"
+  )
+```
+
+###
+
+Of the 490 counties above 10%, 239 are in Texas. The join kept the 3,142 counties which are in both tables, so Puerto Rico, which the boundary file includes, is not on the map.
+
+### Exercise 11
+
+Commit `analysis.qmd` and `.gitignore` with the message below, and push.
+
+```default
+Map children without health insurance
+```
+
+In the bash Terminal, run `git log --oneline -3`. CP/CR.
+
+```{r}
+#| label: children-without-health-insurance-11
+#| echo: false
+learnr2::question(
+  "Commit analysis.qmd and .gitignore with the message below, and push. Map children without health insurance In the bash Terminal, run git log --oneline -3. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+7d02c5e (HEAD -> main, origin/main) Map children without health insurance
+b81f3a4 Create analysis.qmd
+2c9e6d0 Initial commit
+```
+
+###
+
+However, analysts and historians may be interested in accessing data from much earlier - perhaps all the way back to 1790, the first US Census! Fortunately, these historical datasets are available to analysts through the [National Historical Geographic Information System (NHGIS) project](https://www.nhgis.org/) and the [Minnesota Population Center's](https://pop.umn.edu/) [IPUMS project](https://ipums.org/).
+
+![](images/fig-nhgis-1.png){fig-alt="Screenshot of the NHGIS data finder, with buttons to filter by geographic levels, years, topics, and datasets, and an empty data cart." width=90%}
+
+## Commuting to Microsoft
+
+The LEHD Origin-Destination Employment Statistics, or LODES, count jobs by where the worker lives and where the job is. This topic uses **lehdr** to find where the people who work in one Census tract, the one in Redmond, Washington which holds the Microsoft campus, come home to at night.
+
+### Exercise 1
+
+Add a new chunk, with `#| message: false`, that uses **lehdr** to download the 2018 LODES origin-destination file for Washington, aggregated to Census tracts, for workers who both live and work in the state (`state_part = "main"`), with `use_cache = TRUE`. Keep only the rows whose workplace tract, `w_tract`, is `53033022803`, the tract which holds the Microsoft campus. Save the result as `microsoft`, and print it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-1
+#| echo: false
+learnr2::question(
+  "Add a new chunk, with #| message: false, that uses lehdr to download the 2018 LODES origin-destination file for Washington, aggregated to Census tracts, for workers who both live and work in the state (state_part = \"main\"), with use_cache = TRUE. Keep only the rows whose workplace tract, w_tract, is 53033022803, the tract which holds the Microsoft campus. Save the result as microsoft, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+microsoft <- grab_lodes(
+  state = "wa",
+  year = 2018,
+  lodes_type = "od",
+  agg_geo = "tract",
+  state_part = "main",
+  use_cache = TRUE
+) |>
+  filter(w_tract == "53033022803")
+
+microsoft
+```
+
+```{r}
+#| label: commuting-to-microsoft-1-answer
+#| echo: false
+microsoft_lodes8
+```
+
+###
+
+LODES includes synthetic estimates of residential, workplace, and residential-workplace links at the Census block level, allowing for highly detailed geographic analysis of jobs and commuter patterns over time. Each of the 1,504 rows is one home tract, `h_tract`, and `S000` is the number of jobs in the Microsoft tract held by people who live there: 56,757 in all.
+
+### Exercise 2
+
+Add a second request to that chunk. Use **tidycensus** to get the population age 18 and up, variable `S0101_C01_026`, for every Census tract in King, Kitsap, Pierce, and Snohomish counties, Washington, from the 2014-2018 5-year ACS, with the geometry of each tract. Save the result as `seattle_adults`. Print it instead of `microsoft`. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-2
+#| echo: false
+learnr2::question(
+  "Add a second request to that chunk. Use tidycensus to get the population age 18 and up, variable S0101_C01_026, for every Census tract in King, Kitsap, Pierce, and Snohomish counties, Washington, from the 2014-2018 5-year ACS, with the geometry of each tract. Save the result as seattle_adults. Print it instead of microsoft. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+microsoft <- grab_lodes(
+  state = "wa",
+  year = 2018,
+  lodes_type = "od",
+  agg_geo = "tract",
+  state_part = "main",
+  use_cache = TRUE
+) |>
+  filter(w_tract == "53033022803")
+
+seattle_adults <- get_acs(
+  geography = "tract",
+  variables = "S0101_C01_026",
+  state = "WA",
+  county = c("King", "Kitsap", "Pierce", "Snohomish"),
+  year = 2018,
+  geometry = TRUE
+)
+
+seattle_adults
+```
+
+```{r}
+#| label: commuting-to-microsoft-2-answer
+#| echo: false
+seattle_adults
+```
+
+###
+
+While the raw LODES data are available at the Census block level, the `agg_geo` parameter offers a convenient way to roll up estimates to higher levels of aggregation. Rolled up to tracts, the commuters can be matched to the 776 tracts of these four Seattle-area counties, and divided by the number of adults in each.
+
+### Exercise 3
+
+Replace the line that prints with code that counts how many of the tracts in `seattle_adults` appear in `microsoft` as a home tract, and how many do not. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-3
+#| echo: false
+learnr2::question(
+  "Replace the line that prints with code that counts how many of the tracts in seattle_adults appear in microsoft as a home tract, and how many do not. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+microsoft <- grab_lodes(
+  state = "wa",
+  year = 2018,
+  lodes_type = "od",
+  agg_geo = "tract",
+  state_part = "main",
+  use_cache = TRUE
+) |>
+  filter(w_tract == "53033022803")
+
+seattle_adults <- get_acs(
+  geography = "tract",
+  variables = "S0101_C01_026",
+  state = "WA",
+  county = c("King", "Kitsap", "Pierce", "Snohomish"),
+  year = 2018,
+  geometry = TRUE
+)
+
+seattle_adults |>
+  st_drop_geometry() |>
+  count(matched = GEOID %in% microsoft$h_tract)
+```
+
+```{r}
+#| label: commuting-to-microsoft-3-answer
+#| echo: false
+seattle_adults |>
+  st_drop_geometry() |>
+  count(matched = GEOID %in% microsoft_lodes8$h_tract)
+```
+
+###
+
+151 of the 776 tracts have no match, far too many for the neighbors of one of the largest employers in the state. **lehdr** now defaults to version 8 of LODES, which reports every year in the tracts of the 2020 Census, while the 2014-2018 ACS uses the tracts of the 2010 Census.
+
+### Exercise 4
+
+Change the **lehdr** request so that it asks for version 7 of LODES, `version = "LODES7"`, which uses the tracts of the 2010 Census. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-4
+#| echo: false
+learnr2::question(
+  "Change the lehdr request so that it asks for version 7 of LODES, version = \"LODES7\", which uses the tracts of the 2010 Census. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+microsoft <- grab_lodes(
+  state = "wa",
+  year = 2018,
+  version = "LODES7",
+  lodes_type = "od",
+  agg_geo = "tract",
+  state_part = "main",
+  use_cache = TRUE
+) |>
+  filter(w_tract == "53033022803")
+
+seattle_adults <- get_acs(
+  geography = "tract",
+  variables = "S0101_C01_026",
+  state = "WA",
+  county = c("King", "Kitsap", "Pierce", "Snohomish"),
+  year = 2018,
+  geometry = TRUE
+)
+
+seattle_adults |>
+  st_drop_geometry() |>
+  count(matched = GEOID %in% microsoft$h_tract)
+```
+
+```{r}
+#| label: commuting-to-microsoft-4-answer
+#| echo: false
+seattle_adults |>
+  st_drop_geometry() |>
+  count(matched = GEOID %in% microsoft$h_tract)
+```
+
+###
+
+LODES is not available from the Census API, meriting an alternative package and approach. With both tables on 2010 tracts, 763 of the 776 match, and of the 13 which do not, four are tracts of open water where no adults live.
+
+### Exercise 5
+
+Delete the lines that count, so that the chunk only creates the two objects, and add `#| cache: true` to the chunk. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-5
+#| echo: false
+learnr2::question(
+  "Delete the lines that count, so that the chunk only creates the two objects, and add #| cache: true to the chunk. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+#| cache: true
+microsoft <- grab_lodes(
+  state = "wa",
+  year = 2018,
+  version = "LODES7",
+  lodes_type = "od",
+  agg_geo = "tract",
+  state_part = "main",
+  use_cache = TRUE
+) |>
+  filter(w_tract == "53033022803")
+
+seattle_adults <- get_acs(
+  geography = "tract",
+  variables = "S0101_C01_026",
+  state = "WA",
+  county = c("King", "Kitsap", "Pierce", "Snohomish"),
+  year = 2018,
+  geometry = TRUE
+)
+```
+
+###
+
+The optional argument `use_cache = TRUE` stores downloaded LODES data in a cache directory on the user's computer; this is recommended to avoid having to re-download data for future analyses. That cache holds the whole state file, 16 megabytes, and is separate from `analysis_cache`, which holds only your two objects.
+
+### Exercise 6
+
+Add a new chunk that joins `microsoft` to `seattle_adults`, keeping every tract in `seattle_adults`, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: commuting-to-microsoft-6
+#| echo: false
+learnr2::question(
+  "Add a new chunk that joins microsoft to seattle_adults, keeping every tract in seattle_adults, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-6-answer
+#| echo: true
+seattle_adults |>
+  left_join(microsoft, by = c("GEOID" = "h_tract")) |>
+  mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>
+  st_transform(6596) |>
+  ggplot(aes(fill = ms_per_1000)) +
+  geom_sf(color = NA) +
+  scale_fill_viridis_c(option = "cividis") +
+  theme_void()
+```
+
+###
+
+**lehdr** can be used for a variety of purposes including transportation and economic development planning. The brightest tract is the campus's own: 1,065 of its 4,601 adults work in the tract they live in, a rate of 231 per 1000.
+
+### Exercise 7
+
+Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: commuting-to-microsoft-7
+#| echo: false
+learnr2::question(
+  "Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-7-answer
+#| echo: true
+seattle_adults |>
+  left_join(microsoft, by = c("GEOID" = "h_tract")) |>
+  mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>
+  st_transform(6596) |>
+  ggplot(aes(fill = ms_per_1000)) +
+  geom_sf(color = NA) +
+  scale_fill_viridis_c(option = "cividis") +
+  theme_void() +
+  labs(
+    title = "Microsoft commuters per 1000 adults",
+    subtitle = "Commuters cluster east of Lake Washington,\nin the tracts around the Redmond campus",
+    fill = "Rate per 1000",
+    caption = "Source: 2018 LODES and 2014-2018 5-year ACS,\nUS Census Bureau"
+  )
+```
+
+###
+
+Only 68 tracts have a rate above 50 per 1000, and 65 of them are in King County. The median tract sends 5 of every 1000 adults to the Microsoft tract.
+
+## Summary
+
+This tutorial covered [Chapter 11: Other Census and government data resources](https://walker-data.com/census-r/other-census-and-government-data-resources.html) from [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. You have learned how to request data from any Census Bureau API with **censusapi**, download commuting data from the LODES dataset with **lehdr**, join both to Census shapes to make maps, and where to find historical Census data and the data of other government agencies.
+
+For the full list of the APIs that `getCensus()` can reach, with an example request for each, read the [censusapi example list](https://www.hrecht.com/censusapi/articles/example-masterlist.html). For what each LODES column means, read the Census Bureau's [LODES technical documentation](https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.3.pdf).
+
+Many sentences in this tutorial, and its figure, come from the chapter, unaltered, used under the book's [CC BY-NC-ND 4.0 license](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+### Exercise 1
+
+Render one last time. Your page should show your two maps. Commit and push.
+
+Open your repo on GitHub, click `analysis.qmd`, and paste the URL of that page below.
+
+```{r}
+#| label: summary-1
+#| echo: false
+learnr2::question(
+  "Render one last time. Your page should show your two maps. Commit and push. Open your repo on GitHub, click analysis.qmd, and paste the URL of that page below.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://github.com/your-github-username/other-government-data/blob/main/analysis.qmd
+```
+
+###
+
+The breath of R's developer ecosystem means that in many cases if you have a need for US government data, an enterprising developer has written some code that you can use. However, this won't be true for every data resource, especially as US government agencies continue to release new API endpoints to open up access to data.
+
+### Exercise 2
+
+Publish your analysis to GitHub Pages. In a bash Terminal, run:
+
+```bash
+quarto publish gh-pages analysis.qmd
+```
+
+Paste the URL of your published page below.
+
+```{r}
+#| label: summary-2
+#| echo: false
+learnr2::question(
+  "Publish your analysis to GitHub Pages. In a bash Terminal, run: quarto publish gh-pages analysis.qmd. Paste the URL of your published page below.",
+  type = "reflection_editable",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+https://your-github-username.github.io/other-government-data/
+```
+
+###
+
+IPUMS-USA makes available microdata samples all the way back to 1790, enabling historical demographic research not possible elsewhere. In fact, complete-count Census microdata can be downloaded from IPUMS at the person-level for the Census years 1850-1940, and at the household level for years earlier than 1850.
+
+## Your Answers
+
+```{r}
+#| label: your-answers-1
+#| echo: false
+learnr2::question(
+  "How many minutes, approximately, did it take you to complete this
+  tutorial? For example, an hour and a half would be 90 minutes.",
+  type = "reflection_editable",
+  validate = "integer"
+)
+```
+
+```{r}
+#| label: your-answers-2
+#| echo: false
+learnr2::download_answers_button(filename_prefix = "other-government-data")
+```

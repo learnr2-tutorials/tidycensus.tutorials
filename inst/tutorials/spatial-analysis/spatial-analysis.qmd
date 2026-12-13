@@ -350,6 +350,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "Add a new chunk that maps the two layers together: the counties in white with grey borders, and on top of them the outline of kc_metro in red, with no fill. Remove the grid and the axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -414,6 +416,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "Replace the count with a map of kc_counties, drawn as before: white counties with grey borders, under the red outline of kc_metro. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -448,6 +452,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "The subset needs a stricter spatial predicate. Add a second subset to that chunk, kc_within, which keeps only the counties of ks_mo_counties that are within kc_metro. Map kc_within in place of kc_counties. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -485,6 +491,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "Improve the map so that it shows both answers at once. Map kc_counties, and fill each county with one of two colors, according to whether or not it is also in kc_within. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -494,8 +502,6 @@ learnr2::question(
 ```{r}
 #| label: counties-around-kansas-city-10-answer
 #| echo: true
-#| fig-width: 7
-#| fig-height: 6
 kc_counties <- ks_mo_counties |>
   st_filter(kc_metro)
 
@@ -513,7 +519,12 @@ kc_counties |>
   ggplot() +
   geom_sf(aes(fill = relation), color = "white") +
   geom_sf(data = kc_metro, fill = NA, color = "red", linewidth = 0.8) +
-  scale_fill_manual(values = c("grey80", "steelblue")) +
+  scale_fill_manual(
+    values = c(
+      "Within the metro area" = "steelblue",
+      "Only touches its boundary" = "grey80"
+    )
+  ) +
   theme_void() +
   labs(
     title = "Counties that intersect the Kansas City metropolitan area",
@@ -617,6 +628,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "In that chunk, replace the line that prints dallas_tracts with a map of the tracts, filled by median age, with no borders, the viridis palette, and no grid or axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -849,6 +862,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "Moran's I says that median age clusters, but not where. The local Gi* statistic gives every tract a z-score, which compares the tract and its neighbors with the county as a whole. In that chunk, replace weights with localg_weights: row-standardized weights in which each tract also counts as its own neighbor. Replace the test with a map of the tracts filled by their Gi* z-scores, using a palette that runs from blue for low values to red for high values. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -886,6 +901,8 @@ Take a screenshot of the map in your rendered page and paste it below.
 learnr2::question(
   "Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -895,8 +912,6 @@ learnr2::question(
 ```{r}
 #| label: age-clusters-in-dallas-county-9-answer
 #| echo: true
-#| fig-width: 7
-#| fig-height: 6
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
 localg_weights <- nb2listw(include.self(neighbors))
 
@@ -911,7 +926,13 @@ dallas_tracts |>
   ) |>
   ggplot() +
   geom_sf(aes(fill = hotspot), color = "grey90", linewidth = 0.1) +
-  scale_fill_manual(values = c("red", "blue", "grey")) +
+  scale_fill_manual(
+    values = c(
+      "High cluster" = "red",
+      "Low cluster" = "blue",
+      "Not significant" = "grey"
+    )
+  ) +
   theme_void() +
   labs(
     title = "Clusters of median age in Dallas County, Texas",

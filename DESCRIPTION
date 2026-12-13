@@ -1,6 +1,6 @@
 Package: tidycensus.tutorials
 Title: Tutorials for Analyzing US Census Data
-Version: 0.0.1
+Version: 0.0.1.9000
 Authors@R:
     c(
     person(given = "David",
@@ -29,7 +29,10 @@ Imports:
     learnr2
 Suggests:
     broom,
+    censusapi,
+    idbr,
     knitr,
+    lehdr,
     lwgeom,
     patchwork,
     quarto,

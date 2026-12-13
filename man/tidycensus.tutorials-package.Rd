@@ -29,6 +29,8 @@ AI, and submit evidence of each step.
 \item \strong{Modeling US Census Data} (modeling-census-data): Chapter 8 --- the dissimilarity index, a linear model of home values, and spatial autocorrelation in its residuals
 \item \strong{Introduction to Census Microdata} (introduction-to-microdata): Chapter 9 --- get_pums(), person and household weights, the PUMS data dictionary, and PUMAs
 \item \strong{Analyzing Census Microdata} (analyzing-census-microdata): Chapter 10 --- weighted tabulation of PUMS data, replicate weights, survey objects, and margins of error with srvyr
+\item \strong{Other Census and Government Data Resources} (other-government-data): Chapter 11 --- other Census APIs with censusapi, and LODES commuting data with lehdr
+\item \strong{Working with Census Data Outside the United States} (census-data-outside-us): Chapter 12 --- the International Data Base with idbr, and a world map in a suitable projection
 }
 }
 

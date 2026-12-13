@@ -148,3 +148,23 @@ the package name.
   error, shows that the PUMA-level map rests on a couple of dozen
   households per area, and ends with an error-bar plot of rent burden by
   group.
+- *Other Census and Government Data Resources*
+  (“other-government-data”). Chapter 11: requesting the Census Bureau’s
+  Small Area Health Insurance Estimates with **censusapi**, which
+  reaches every Census API, and mapping the percent of children without
+  health insurance in every county, where the outline of Texas shows
+  through; then downloading LODES commuting data with **lehdr**,
+  discovering that its default version no longer matches 2010 Census
+  tracts, and mapping where the people who work on the Microsoft campus
+  live. Knowledge drops cover NHGIS, IPUMS, and the BLS and USDA APIs.
+- *Working with Census Data Outside the United States*
+  (“census-data-outside-us”). Chapter 12: the US Census Bureau’s
+  International Data Base, reached with **idbr** and the same Census API
+  key, taught through two saved requests for every country in 2021: life
+  expectancy at birth, whose table has 16,865 rows because the IDB also
+  holds subnational areas, and in which the one country without a value
+  is the United States, ending with a plot of the ten longest and ten
+  shortest; and the total fertility rate with geometry, where 12 shapes
+  have no rate, ending with a world map in the Robinson projection.
+  Knowledge drops cover the chapter’s packages for Canada, Kenya,
+  Mexico, and Brazil.
