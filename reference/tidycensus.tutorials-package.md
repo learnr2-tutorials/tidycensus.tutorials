@@ -54,6 +54,14 @@ rendered to static web pages. Students do the work in their own
   10 — weighted tabulation of PUMS data, replicate weights, survey
   objects, and margins of error with srvyr
 
+- **Other Census and Government Data Resources**
+  (other-government-data): Chapter 11 — other Census APIs with
+  censusapi, and LODES commuting data with lehdr
+
+- **Working with Census Data Outside the United States**
+  (census-data-outside-us): Chapter 12 — the International Data Base
+  with idbr, and a world map in a suitable projection
+
 ## Running Tutorials
 
 To run a tutorial, use:

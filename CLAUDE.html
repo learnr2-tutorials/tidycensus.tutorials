@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">tidycensus.tutorials</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,13 +36,9 @@
 
 <p><code>tidycensus.tutorials</code> is a tutorial package, one tutorial per chapter of <em>Analyzing US Census Data: Methods, Maps, and Models in R</em>, covering how to get, wrangle, plot, map, and model US Census Bureau data in R. It is organized and maintained like <a href="https://github.com/PPBDS/ims.tutorials" class="external-link"><code>ims.tutorials</code></a> (locally: <a href="../ims.tutorials/"><code>../ims.tutorials/</code></a>): tutorials in <code>inst/tutorials/</code>, launched from the R Tutorials extension, checked by tests and a CI render in the student image, and built on <strong><a href="https://github.com/PPBDS/learnr2" class="external-link">learnr2</a></strong> (development version, via <code>Remotes:</code>), not learnr or tutorial.helpers.</p>
 <div class="section level2">
-<h2 id="read-first-ai-rules">Read first: ai-rules<a class="anchor" aria-label="anchor" href="#read-first-ai-rules"></a></h2>
-<p>The rules for writing tutorials live in <strong><a href="https://github.com/PPBDS/ai-rules" class="external-link">PPBDS/ai-rules</a></strong> (locally: <a href="../ai-rules/"><code>../ai-rules/</code></a>), not here. Read, in order:</p>
-<ol style="list-style-type: decimal"><li>
-<a href="https://github.com/PPBDS/ai-rules/blob/main/claude-md/CLAUDE.md" class="external-link"><code>claude-md/CLAUDE.md</code></a> — the map of which guide governs which package.</li>
-<li>
-<a href="https://github.com/PPBDS/ai-rules/blob/main/claude-md/tutorials/CLAUDE.md" class="external-link"><code>claude-md/tutorials/CLAUDE.md</code></a> (<a href="../ai-rules/claude-md/tutorials/CLAUDE.html">local</a>) — the <strong>base tutorial guide</strong>: the AI-era philosophy, exercise rhythm, knowledge drops (at most two sentences), submission evidence, and formatting. It governs every tutorial here.</li>
-</ol><p>This file adds only what is specific to <code>tidycensus.tutorials</code>. On anything both cover, the base guide wins unless an override is recorded below. When a lesson learned here applies to every tutorial package, fix it in ai-rules rather than here. The local checkout may be ahead of GitHub; prefer it when both exist.</p>
+<h2 id="read-first-education-artifacts">Read first: education-artifacts<a class="anchor" aria-label="anchor" href="#read-first-education-artifacts"></a></h2>
+<p>The rules for writing tutorials live in <strong><a href="https://github.com/PPBDS/education-artifacts" class="external-link">PPBDS/education-artifacts</a></strong> (locally: <a href="../education-artifacts/"><code>../education-artifacts/</code></a>), not here. Start at that repo’s README, which routes you to the <strong>base tutorial guide</strong>: the AI-era philosophy, exercise rhythm, knowledge drops (at most two sentences), submission evidence, and formatting. It governs every tutorial here.</p>
+<p>This file adds only what is specific to <code>tidycensus.tutorials</code>. On anything both cover, the base guide wins unless an override is recorded below. When a lesson learned here applies to every tutorial package, fix it in education-artifacts rather than here. The local checkout may be ahead of GitHub; prefer it when both exist.</p>
 <p><code>inst/tutorials/an-introduction-to-tidycensus/</code> is the <strong>reference implementation</strong> of everything in this file. Copy its patterns.</p>
 </div>
 <div class="section level2">
@@ -264,6 +260,12 @@
 <strong>The bash prompt in example answers</strong> is the working directory’s basename, a space, and a dollar sign: <code>wrangling-census-data $</code>.</li>
 <li>
 <strong>Refer to tutorials by title</strong>, never by directory name, in prose.</li>
+<li>
+<strong>An answer chunk has no option the student was not told to set.</strong> Quarto does not echo <code>#|</code> lines, so a hidden <code>#| fig-width: 8</code> or <code>#| message: false</code> gives us a page the student cannot get: their subtitle is clipped, or a message sits above their table. If the answer needs an option, the prompt asks for it. Otherwise make the code work at the defaults: wrap a long title or subtitle with <code>\n</code> (maps under <code>theme_void()</code> clip first), and use <code>.by</code> in <code>summarize()</code> so no regrouping message appears.</li>
+<li>
+<strong>A cached chunk replays its warnings on every render.</strong> When a request warns, the exercise that caches it also has the student add <code>#| warning: false</code>.</li>
+<li>
+<strong>Sort a request whose rows print in no fixed order</strong> (<code>get_pums()</code>, block-level <code>get_decennial()</code>), in the prompt and in the recorded request, so the student’s first rows match ours.</li>
 <li>
 <strong>Dollar signs in prose are escaped</strong> (<code>\$88,985</code>), or Quarto reads a pair of them as math.</li>
 </ul><div class="section level3">

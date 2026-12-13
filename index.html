@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">tidycensus.tutorials</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,6 +93,10 @@
 <em>Introduction to Census Microdata</em> (“introduction-to-microdata”). Chapter 9: requesting ACS microdata with <code>get_pums()</code>, taught through two saved requests for Wyoming: the 2019 1-year PUMS, where 5,967 rows stand for 578,759 people, counting rows gets the balance of men and women backwards, and person and household weights put it right, ending with a plot showing that the sample is older than the state; and the 2015-2019 5-year PUMS with the <code>PUMA</code> variable, found in the <code>pums_variables</code> data dictionary and joined to <strong>tigris</strong> boundaries, ending with a map of the share of residents aged 65 and over in Wyoming’s five Public Use Microdata Areas.</li>
 <li>
 <em>Analyzing Census Microdata</em> (“analyzing-census-microdata”). Chapter 10: one request for Mississippi’s cash-renter households from the 2024 1-year ACS PUMS, tabulated with household weights to find how rent burden varies by race/ethnicity and marital status, checked against the published ACS count (which it does not match), and mapped by PUMA; then the same request with the 80 household replicate weights, converted to a survey object with <code>to_survey()</code> and analyzed with <strong>srvyr</strong>, which gives every estimate a standard error and margin of error, shows that the PUMA-level map rests on a couple of dozen households per area, and ends with an error-bar plot of rent burden by group.</li>
+<li>
+<em>Other Census and Government Data Resources</em> (“other-government-data”). Chapter 11: requesting the Census Bureau’s Small Area Health Insurance Estimates with <strong>censusapi</strong>, which reaches every Census API, and mapping the percent of children without health insurance in every county, where the outline of Texas shows through; then downloading LODES commuting data with <strong>lehdr</strong>, discovering that its default version no longer matches 2010 Census tracts, and mapping where the people who work on the Microsoft campus live. Knowledge drops cover NHGIS, IPUMS, and the BLS and USDA APIs.</li>
+<li>
+<em>Working with Census Data Outside the United States</em> (“census-data-outside-us”). Chapter 12: the US Census Bureau’s International Data Base, reached with <strong>idbr</strong> and the same Census API key, taught through two saved requests for every country in 2021: life expectancy at birth, whose table has 16,865 rows because the IDB also holds subnational areas, and in which the one country without a value is the United States, ending with a plot of the ten longest and ten shortest; and the total fertility rate with geometry, where 12 shapes have no rate, ending with a world map in the Robinson projection. Knowledge drops cover the chapter’s packages for Canada, Kenya, Mexico, and Brazil.</li>
 </ul>
 </div>
 </div>

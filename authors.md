@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/PPBDS/tidycensus.tutorials/blob/main/DESCRIPTION)
 
 Kane D (2026). *tidycensus.tutorials: Tutorials for Analyzing US Census
-Data*. R package version 0.0.1,
+Data*. R package version 0.0.1.9000,
 <https://ppbds.github.io/tidycensus.tutorials/>.
 
     @Manual{,
       title = {tidycensus.tutorials: Tutorials for Analyzing US Census Data},
       author = {David Kane},
       year = {2026},
-      note = {R package version 0.0.1},
+      note = {R package version 0.0.1.9000},
       url = {https://ppbds.github.io/tidycensus.tutorials/},
     }

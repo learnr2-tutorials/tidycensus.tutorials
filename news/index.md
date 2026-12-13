@@ -9,5 +9,5 @@
   Students use AI to build the analysis in their own Quarto document.
 - Knowledge drops use the book’s sentences and figures, unaltered, under
   its CC BY-NC-ND 4.0 license.
-- Added first drafts of the tutorials for Chapters 1 through 10.
+- Added first drafts of the tutorials for all twelve chapters.
 - Requires tidycensus 2.0.0 or later.
