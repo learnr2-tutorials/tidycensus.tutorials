@@ -30,5 +30,5 @@ not covered by the MIT license above. It stays under the book’s
 [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
 license](https://creativecommons.org/licenses/by-nc-nd/4.0/): it may not
 be used commercially, and it may not be shared in altered form. See
-[`inst/COPYRIGHTS`](https://ppbds.github.io/tidycensus.tutorials/inst/COPYRIGHTS)
+[`inst/COPYRIGHTS`](https://learnr2-tutorials.github.io/tidycensus.tutorials/inst/COPYRIGHTS)
 for which files it covers.

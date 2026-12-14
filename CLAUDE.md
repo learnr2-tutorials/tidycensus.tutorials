@@ -5,7 +5,7 @@ of *Analyzing US Census Data: Methods, Maps, and Models in R*, covering
 how to get, wrangle, plot, map, and model US Census Bureau data in R. It
 is organized and maintained like
 [`ims.tutorials`](https://github.com/PPBDS/ims.tutorials) (locally:
-[`../ims.tutorials/`](https://ppbds.github.io/ims.tutorials/)):
+[`../ims.tutorials/`](https://learnr2-tutorials.github.io/ims.tutorials/)):
 tutorials in `inst/tutorials/`, launched from the R Tutorials extension,
 checked by tests and a CI render in the student image, and built on
 **[learnr2](https://github.com/PPBDS/learnr2)** (development version,
@@ -16,7 +16,7 @@ via `Remotes:`), not learnr or tutorial.helpers.
 The rules for writing tutorials live in
 **[PPBDS/education-artifacts](https://github.com/PPBDS/education-artifacts)**
 (locally:
-[`../education-artifacts/`](https://ppbds.github.io/education-artifacts/)),
+[`../education-artifacts/`](https://learnr2-tutorials.github.io/education-artifacts/)),
 not here. Start at that repo’s README, which routes you to the **base
 tutorial guide**: the AI-era philosophy, exercise rhythm, knowledge
 drops (at most two sentences), submission evidence, and formatting. It
@@ -229,8 +229,8 @@ keep each excerpt short, attributed, and in service of an exercise.
   reorder within the chapter so the plot closes the topic.
 - **Introduction and Summary follow the *Tutorials for Books* article.**
   The Introduction’s first sentence: “This tutorial covers [Chapter N:
-  Title](https://ppbds.github.io/tidycensus.tutorials/url) from
-  [*Analyzing US Census Data: Methods, Maps, and Models in
+  Title](https://learnr2-tutorials.github.io/tidycensus.tutorials/url)
+  from [*Analyzing US Census Data: Methods, Maps, and Models in
   R*](https://walker-data.com/census-r/) by Kyle Walker.” Then one
   sentence on what students will learn. The Summary repeats that
   paragraph in the past tense, then points to one or two of the best
@@ -258,10 +258,22 @@ keep each excerpt short, attributed, and in service of an exercise.
 - **Override: help-page exercises are rare.** *Tutorials for Books* has
   students paste part of a help page for every dataset. Use one only
   when the help page teaches something the chapter does not.
-- **Caching: the base guide’s rule stands**, and it falls naturally
-  here: the first topic’s request chunk is the thing to cache, in the
-  three-exercise arc (clean up, cache, `.gitignore`). The second topic’s
-  request chunk is cached in one exercise.
+- **Caching: the first cache follows the base guide**, and it falls
+  naturally here: the first topic’s request chunk is the thing to cache,
+  in the three-exercise arc (clean up, cache, `.gitignore`).
+- **Override: the second cache is one exercise.** The base guide (§2,
+  *Caching*) asks for two, clean up and then cache. Here the second
+  topic’s request chunk is cleaned up and cached in a single exercise,
+  to keep a two-topic tutorial within 25 exercises. Its evidence is
+  `show_file("analysis.qmd")`.
+- **Override: maps use `theme_void()`.** The shared rules (§6, *Style*)
+  ask for `theme_minimal()` or `theme_classic()` on every plot. A map
+  has no axes worth keeping, and the book’s own maps use `theme_void()`.
+  Every other final plot uses `theme_minimal()`, and its prompt asks for
+  a minimal theme.
+- **Not yet done: alt text on our plots.** The shared rules (§6, *Alt
+  text*) ask for `#| fig-alt:` on every plot chunk. Our answer chunks
+  have none, as in `ims.tutorials`. Book figures do carry a `fig-alt`.
 
 ### The shape of a topic
 

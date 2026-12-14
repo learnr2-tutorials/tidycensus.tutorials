@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">tidycensus.tutorials</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -19,7 +19,7 @@
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json"></form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/PPBDS/tidycensus.tutorials/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/learnr2-tutorials/tidycensus.tutorials/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -29,7 +29,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>CLAUDE.md — tidycensus.tutorials</h1>
-      <small class="dont-index">Source: <a href="https://github.com/PPBDS/tidycensus.tutorials/blob/main/CLAUDE.md" class="external-link"><code>CLAUDE.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/learnr2-tutorials/tidycensus.tutorials/blob/main/CLAUDE.md" class="external-link"><code>CLAUDE.md</code></a></small>
     </div>
 
 <div id="claudemd--tidycensustutorials" class="section level1">
@@ -171,7 +171,13 @@
 <li>
 <strong>Override: help-page exercises are rare.</strong> <em>Tutorials for Books</em> has students paste part of a help page for every dataset. Use one only when the help page teaches something the chapter does not.</li>
 <li>
-<strong>Caching: the base guide’s rule stands</strong>, and it falls naturally here: the first topic’s request chunk is the thing to cache, in the three-exercise arc (clean up, cache, <code>.gitignore</code>). The second topic’s request chunk is cached in one exercise.</li>
+<strong>Caching: the first cache follows the base guide</strong>, and it falls naturally here: the first topic’s request chunk is the thing to cache, in the three-exercise arc (clean up, cache, <code>.gitignore</code>).</li>
+<li>
+<strong>Override: the second cache is one exercise.</strong> The base guide (§2, <em>Caching</em>) asks for two, clean up and then cache. Here the second topic’s request chunk is cleaned up and cached in a single exercise, to keep a two-topic tutorial within 25 exercises. Its evidence is <code>show_file("analysis.qmd")</code>.</li>
+<li>
+<strong>Override: maps use <code>theme_void()</code>.</strong> The shared rules (§6, <em>Style</em>) ask for <code>theme_minimal()</code> or <code>theme_classic()</code> on every plot. A map has no axes worth keeping, and the book’s own maps use <code>theme_void()</code>. Every other final plot uses <code>theme_minimal()</code>, and its prompt asks for a minimal theme.</li>
+<li>
+<strong>Not yet done: alt text on our plots.</strong> The shared rules (§6, <em>Alt text</em>) ask for <code>#| fig-alt:</code> on every plot chunk. Our answer chunks have none, as in <code>ims.tutorials</code>. Book figures do carry a <code>fig-alt</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="the-shape-of-a-topic">The shape of a topic<a class="anchor" aria-label="anchor" href="#the-shape-of-a-topic"></a></h3>

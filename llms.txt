@@ -1,6 +1,7 @@
 # Tidycensus Tutorials
 
-Package website: <https://ppbds.github.io/tidycensus.tutorials/>
+Package website:
+<https://learnr2-tutorials.github.io/tidycensus.tutorials/>
 
 ## About this package
 
@@ -24,7 +25,7 @@ Install the development version from [GitHub](https://github.com/) with:
 
 ``` r
 
-remotes::install_github("PPBDS/tidycensus.tutorials", dependencies = TRUE)
+remotes::install_github("learnr2-tutorials/tidycensus.tutorials", dependencies = TRUE)
 ```
 
 This also installs the development version of **learnr2** and every

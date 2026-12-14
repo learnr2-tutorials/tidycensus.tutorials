@@ -71,11 +71,12 @@ To run a tutorial, use:
 
 Useful links:
 
-- <https://ppbds.github.io/tidycensus.tutorials/>
+- <https://learnr2-tutorials.github.io/tidycensus.tutorials/>
 
-- <https://github.com/PPBDS/tidycensus.tutorials>
+- <https://github.com/learnr2-tutorials/tidycensus.tutorials>
 
-- Report bugs at <https://github.com/PPBDS/tidycensus.tutorials/issues>
+- Report bugs at
+  <https://github.com/learnr2-tutorials/tidycensus.tutorials/issues>
 
 ## Author
 
