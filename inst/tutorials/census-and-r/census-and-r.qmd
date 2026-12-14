@@ -473,7 +473,7 @@ The blocks are a smear along the bottom, because a block is small: half of them 
 
 ### Exercise 10
 
-Improve the plot. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -481,7 +481,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: blocks-in-benton-county-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -507,6 +507,7 @@ bind_rows(
   ggplot(aes(x = level, y = pop)) +
   geom_jitter(width = 0.2, alpha = 0.3, color = "navy") +
   scale_y_log10(labels = scales::label_comma()) +
+  theme_minimal() +
   labs(
     title = "Population of every tract, block group, and block in Benton County, Oregon",
     subtitle = "A tract holds thousands of people, a block group about a thousand, a block a few dozen",
@@ -800,7 +801,7 @@ Los Angeles County, alone at the far right with 9.5 million residents in 2000, s
 
 ### Exercise 7
 
-Improve the plot. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -808,7 +809,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: california-counties-2000-and-2010-7
 #| echo: false
 learnr2::question(
-  "Improve the plot. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -834,6 +835,7 @@ ca_2000 |>
   geom_point(size = 2, alpha = 0.6, color = "darkgreen") +
   scale_x_log10(labels = scales::label_comma()) +
   scale_y_continuous(labels = scales::label_percent()) +
+  theme_minimal() +
   labs(
     title = "Population change in California's 58 counties, 2000 to 2010",
     subtitle = "Two counties grew by 40 percent, and three small mountain counties lost residents",

@@ -341,7 +341,7 @@ world_lex |>
 
 ###
 
-Brazil has 5,597 of these rows, for its states and municipalities, and 40 other countries have some. The chapter goes below even that level in Brazil, with **[geobr](https://ipeagit.github.io/geobr/)**, a package of Brazilian boundaries that reach down to the Census tract, joined to tables downloaded from Brazil's statistics office.
+Brazil has 5,597 of these rows, for its states and municipalities, and 41 other countries have some, the United States among them. The chapter goes below even that level in Brazil, with **[geobr](https://ipeagit.github.io/geobr/)**, a package of Brazilian boundaries that reach down to the Census tract, joined to tables downloaded from Brazil's statistics office.
 
 ### Exercise 7
 
@@ -439,7 +439,7 @@ world_lex |>
 
 ### Exercise 10
 
-Improve the plot. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -447,7 +447,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: life-expectancy-by-country-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -714,7 +714,7 @@ While the same methods *can* be applied to the global data returned by `get_idb(
 
 ### Exercise 7
 
-Improve the map. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -722,7 +722,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: fertility-around-the-world-7
 #| echo: false
 learnr2::question(
-  "Improve the map. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -739,7 +739,7 @@ ggplot(fertility_data, aes(fill = tfr)) +
   geom_sf(color = "white", linewidth = 0.1) +
   coord_sf(crs = "ESRI:54030") +
   scale_fill_viridis_c(na.value = "grey85") +
-  theme_bw() +
+  theme_minimal() +
   labs(
     title = "Total fertility rate by country in 2021",
     subtitle = "Ten of the eleven countries above five births per woman are in Africa",

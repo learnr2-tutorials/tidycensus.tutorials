@@ -486,7 +486,7 @@ The lowest of the 254 counties in Texas is at 8.3%, which is above the median of
 
 ### Exercise 9
 
-Replace the code in that chunk so that it joins `us_youth_sahie` to `us_counties` and makes a map of the counties, each filled by its percent uninsured, with no county borders and no axes. Render.
+Replace the code in that chunk so that it joins `us_youth_sahie` to `us_counties`, keeping only the counties which are in both tables, and makes a map of the counties, each filled by its percent uninsured, with no county borders and no axes. Use the viridis palette. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -494,7 +494,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: children-without-health-insurance-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it joins us_youth_sahie to us_counties and makes a map of the counties, each filled by its percent uninsured, with no county borders and no axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Replace the code in that chunk so that it joins us_youth_sahie to us_counties, keeping only the counties which are in both tables, and makes a map of the counties, each filled by its percent uninsured, with no county borders and no axes. Use the viridis palette. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -600,7 +600,7 @@ The LEHD Origin-Destination Employment Statistics, or LODES, count jobs by where
 
 ### Exercise 1
 
-Add a new chunk, with `#| message: false`, that uses **lehdr** to download the 2018 LODES origin-destination file for Washington, aggregated to Census tracts, for workers who both live and work in the state (`state_part = "main"`), with `use_cache = TRUE`. Keep only the rows whose workplace tract, `w_tract`, is `53033022803`, the tract which holds the Microsoft campus. Save the result as `microsoft`, and print it. Render.
+Add a new chunk, with `#| message: false`, that uses **lehdr** to download the 2018 LODES origin-destination file for Washington, aggregated to Census tracts, for workers who both live and work in the state. Have **lehdr** keep the file it downloads in its own cache. Keep only the rows whose workplace tract, `w_tract`, is `53033022803`, the tract which holds the Microsoft campus. Save the result as `microsoft`, and print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -608,7 +608,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: commuting-to-microsoft-1
 #| echo: false
 learnr2::question(
-  "Add a new chunk, with #| message: false, that uses lehdr to download the 2018 LODES origin-destination file for Washington, aggregated to Census tracts, for workers who both live and work in the state (state_part = \"main\"), with use_cache = TRUE. Keep only the rows whose workplace tract, w_tract, is 53033022803, the tract which holds the Microsoft campus. Save the result as microsoft, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk, with #| message: false, that uses lehdr to download the 2018 LODES origin-destination file for Washington, aggregated to Census tracts, for workers who both live and work in the state. Have lehdr keep the file it downloads in its own cache. Keep only the rows whose workplace tract, w_tract, is 53033022803, the tract which holds the Microsoft campus. Save the result as microsoft, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -695,7 +695,7 @@ While the raw LODES data are available at the Census block level, the `agg_geo` 
 
 ### Exercise 3
 
-Replace the line that prints with code that counts how many of the tracts in `seattle_adults` appear in `microsoft` as a home tract, and how many do not. Render.
+Replace the line that prints with code that counts, without their geometry, how many of the tracts in `seattle_adults` appear in `microsoft` as a home tract, and how many do not. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -703,7 +703,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: commuting-to-microsoft-3
 #| echo: false
 learnr2::question(
-  "Replace the line that prints with code that counts how many of the tracts in seattle_adults appear in microsoft as a home tract, and how many do not. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the line that prints with code that counts, without their geometry, how many of the tracts in seattle_adults appear in microsoft as a home tract, and how many do not. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -850,11 +850,11 @@ seattle_adults <- get_acs(
 
 ###
 
-The optional argument `use_cache = TRUE` stores downloaded LODES data in a cache directory on the user's computer; this is recommended to avoid having to re-download data for future analyses. That cache holds the whole state file, 16 megabytes, and is separate from `analysis_cache`, which holds only your two objects.
+The optional argument `use_cache = TRUE` stores downloaded LODES data in a cache directory on the user's computer; this is recommended to avoid having to re-download data for future analyses. That cache holds both versions of the state file, 16 megabytes each, and is separate from `analysis_cache`, which holds only your two objects.
 
 ### Exercise 6
 
-Add a new chunk that joins `microsoft` to `seattle_adults`, keeping every tract in `seattle_adults`, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Render.
+Add a new chunk that joins `microsoft` to `seattle_adults`, keeping every tract in `seattle_adults`, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Use the cividis palette. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -862,7 +862,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: commuting-to-microsoft-6
 #| echo: false
 learnr2::question(
-  "Add a new chunk that joins microsoft to seattle_adults, keeping every tract in seattle_adults, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Add a new chunk that joins microsoft to seattle_adults, keeping every tract in seattle_adults, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Use the cividis palette. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

@@ -534,7 +534,7 @@ One disadvantage of the dissimilarity index is that it only measures segregation
 
 ### Exercise 9
 
-Improve the plot. Order the counties from most to least segregated, drop the word "County" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word "County" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -542,7 +542,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: segregation-in-california-9
 #| echo: false
 learnr2::question(
-  "Improve the plot. Order the counties from most to least segregated, drop the word \"County\" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word \"County\" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

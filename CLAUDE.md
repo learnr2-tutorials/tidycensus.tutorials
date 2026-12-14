@@ -214,9 +214,20 @@ exercise.
 - **Override: help-page exercises are rare.** *Tutorials for Books* has students paste
   part of a help page for every dataset. Use one only when the help page teaches
   something the chapter does not.
-- **Caching: the base guide's rule stands**, and it falls naturally here: the first
-  topic's request chunk is the thing to cache, in the three-exercise arc (clean up,
-  cache, `.gitignore`). The second topic's request chunk is cached in one exercise.
+- **Caching: the first cache follows the base guide**, and it falls naturally here: the
+  first topic's request chunk is the thing to cache, in the three-exercise arc (clean
+  up, cache, `.gitignore`).
+- **Override: the second cache is one exercise.** The base guide (§2, *Caching*) asks
+  for two, clean up and then cache. Here the second topic's request chunk is cleaned
+  up and cached in a single exercise, to keep a two-topic tutorial within 25
+  exercises. Its evidence is `show_file("analysis.qmd")`.
+- **Override: maps use `theme_void()`.** The shared rules (§6, *Style*) ask for
+  `theme_minimal()` or `theme_classic()` on every plot. A map has no axes worth
+  keeping, and the book's own maps use `theme_void()`. Every other final plot uses
+  `theme_minimal()`, and its prompt asks for a minimal theme.
+- **Not yet done: alt text on our plots.** The shared rules (§6, *Alt text*) ask for
+  `#| fig-alt:` on every plot chunk. Our answer chunks have none, as in
+  `ims.tutorials`. Book figures do carry a `fig-alt`.
 
 ### The shape of a topic
 

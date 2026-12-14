@@ -475,7 +475,7 @@ For example, while the ACS estimate suggests that Piscataquis County has the low
 
 ### Exercise 10
 
-Improve the plot. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -483,7 +483,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: household-income-in-maine-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -760,7 +760,7 @@ The visualization represents a functional population pyramid that is nonetheless
 
 ### Exercise 7
 
-Improve the plot. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop "Age" and "years" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop "Age" and "years" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -768,7 +768,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: age-and-sex-in-utah-7
 #| echo: false
 learnr2::question(
-  "Improve the plot. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop \"Age\" and \"years\" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop \"Age\" and \"years\" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

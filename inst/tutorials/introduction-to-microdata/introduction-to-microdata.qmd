@@ -513,7 +513,7 @@ In every age group under 50 the bar for people is taller than the bar for rows, 
 
 ### Exercise 11
 
-Improve the plot. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -521,7 +521,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: one-row-many-people-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -554,6 +554,7 @@ wy_pums |>
     values = c(rows = "grey70", people = "steelblue"),
     labels = c(rows = "Rows in the sample", people = "People in Wyoming")
   ) +
+  theme_minimal() +
   labs(
     title = "Wyoming's PUMS sample is older than Wyoming",
     subtitle = "People aged 50 and over are 41% of the 5,967 rows\nbut 36% of the 578,759 people",

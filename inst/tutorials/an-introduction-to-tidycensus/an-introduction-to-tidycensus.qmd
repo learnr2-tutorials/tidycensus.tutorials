@@ -441,7 +441,7 @@ California's bar, at 3,962,910, is longer than the bars of the eight states belo
 
 ### Exercise 9
 
-Improve the plot. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -449,7 +449,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mexican-born-residents-by-state-9
 #| echo: false
 learnr2::question(
-  "Improve the plot. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -467,6 +467,7 @@ born_in_mexico |>
   ggplot(aes(x = estimate, y = reorder(NAME, estimate))) +
   geom_col(fill = "darkgreen") +
   scale_x_continuous(labels = scales::label_comma()) +
+  theme_minimal() +
   labs(
     title = "The ten states with the most residents born in Mexico",
     subtitle = "California and Texas are home to 59% of the country's 10.9 million",
@@ -770,7 +771,7 @@ The point at the far left is Chattahoochee County. The point at the top is Forsy
 
 ### Exercise 8
 
-Improve the plot. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -778,7 +779,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: age-and-income-in-georgia-8
 #| echo: false
 learnr2::question(
-  "Improve the plot. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -795,6 +796,7 @@ ga |>
   ggplot(aes(x = medageE, y = medincE)) +
   geom_point(alpha = 0.5, color = "navy") +
   scale_y_continuous(labels = scales::label_dollar()) +
+  theme_minimal() +
   labs(
     title = "Median age and median household income in Georgia's counties",
     subtitle = "Almost every county above $70,000 has a median age between 35 and 45",

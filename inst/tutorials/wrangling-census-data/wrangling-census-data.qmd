@@ -515,7 +515,7 @@ Three different groups lead somewhere: Hispanic residents are 83.3 percent of Sa
 
 ### Exercise 11
 
-Improve the plot. Drop "County, Arizona" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Drop "County, Arizona" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -523,7 +523,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: race-and-ethnicity-in-arizona-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Drop \"County, Arizona\" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Drop \"County, Arizona\" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -547,6 +547,7 @@ az_race |>
   geom_vline(xintercept = 50, linetype = "dashed") +
   scale_x_continuous(labels = scales::label_percent(scale = 1)) +
   scale_fill_brewer(palette = "Dark2") +
+  theme_minimal() +
   labs(
     title = "The largest racial or ethnic group in each Arizona county",
     subtitle = "White residents lead in 10 of 15 counties, and in Greenlee and Navajo\nno group is a majority",
@@ -739,7 +740,7 @@ The margin of error is larger than the estimate in 1,576 of the 3,012 rows, more
 
 A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which **tidycensus** can calculate.
 
-Replace the code in that chunk so that it aggregates `salt_lake`. Label each variable `Male` (`B01001_020` through `B01001_025`) or `Female` in a column named `sex`. Then, for each tract and sex, add up the estimates as `sum_est` and calculate the margin of error around that sum as `sum_moe`, giving `moe_sum()` both the margins of error and the estimates. Render.
+Replace the code in that chunk so that it aggregates `salt_lake`. Label each variable `Male` (`B01001_020` through `B01001_025`) or `Female` in a column named `sex`. Then, for each tract and sex, add up the estimates as `sum_est` and calculate the margin of error around that sum as `sum_moe`. The calculation needs the estimates as well as their margins of error, so give it both. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -747,7 +748,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: margins-of-error-in-salt-lake-county-5
 #| echo: false
 learnr2::question(
-  "A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which tidycensus can calculate. Replace the code in that chunk so that it aggregates salt_lake. Label each variable Male (B01001_020 through B01001_025) or Female in a column named sex. Then, for each tract and sex, add up the estimates as sum_est and calculate the margin of error around that sum as sum_moe, giving moe_sum() both the margins of error and the estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which tidycensus can calculate. Replace the code in that chunk so that it aggregates salt_lake. Label each variable Male (B01001_020 through B01001_025) or Female in a column named sex. Then, for each tract and sex, add up the estimates as sum_est and calculate the margin of error around that sum as sum_moe. The calculation needs the estimates as well as their margins of error, so give it both. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -849,7 +850,7 @@ Each of the 502 points is the men, or the women, age 65 and up in one tract, dra
 
 ### Exercise 8
 
-Improve the plot. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -857,7 +858,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: margins-of-error-in-salt-lake-county-8
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -881,6 +882,7 @@ salt_lake |>
   ggplot(aes(x = sum_est, y = sum_moe)) +
   geom_abline(linetype = "dashed") +
   geom_point(alpha = 0.4, color = "navy") +
+  theme_minimal() +
   labs(
     title = "Residents age 65 and up, by sex, in Salt Lake County's Census tracts",
     subtitle = "With the age bands summed, the margin of error exceeds the estimate (points above\nthe dashed line) for 41 of 502 groups, down from 1,576 of 3,012 rows before",
