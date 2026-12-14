@@ -14,7 +14,7 @@ via `Remotes:`), not learnr or tutorial.helpers.
 ## Read first: education-artifacts
 
 The rules for writing tutorials live in
-**[PPBDS/education-artifacts](https://github.com/PPBDS/education-artifacts)**
+**[learnr2-tutorials/education-artifacts](https://github.com/learnr2-tutorials/education-artifacts)**
 (locally:
 [`../education-artifacts/`](https://learnr2-tutorials.github.io/education-artifacts/)),
 not here. Start at that repo’s README, which routes you to the **base
