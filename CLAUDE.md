@@ -4,19 +4,20 @@
 of *Analyzing US Census Data: Methods, Maps, and Models in R*, covering
 how to get, wrangle, plot, map, and model US Census Bureau data in R. It
 is organized and maintained like
-[`ims.tutorials`](https://github.com/PPBDS/ims.tutorials) (locally:
+[`ims.tutorials`](https://github.com/learnr2-tutorials/ims.tutorials)
+(locally:
 [`../ims.tutorials/`](https://learnr2-tutorials.github.io/ims.tutorials/)):
 tutorials in `inst/tutorials/`, launched from the R Tutorials extension,
 checked by tests and a CI render in the student image, and built on
 **[learnr2](https://github.com/PPBDS/learnr2)** (development version,
 via `Remotes:`), not learnr or tutorial.helpers.
 
-## Read first: education-artifacts
+## Read first: making-tutorials
 
 The rules for writing tutorials live in
-**[learnr2-tutorials/education-artifacts](https://github.com/learnr2-tutorials/education-artifacts)**
+**[learnr2-tutorials/making-tutorials](https://github.com/learnr2-tutorials/making-tutorials)**
 (locally:
-[`../education-artifacts/`](https://learnr2-tutorials.github.io/education-artifacts/)),
+[`../making-tutorials/`](https://learnr2-tutorials.github.io/making-tutorials/)),
 not here. Start at that repo’s README, which routes you to the **base
 tutorial guide**: the AI-era philosophy, exercise rhythm, knowledge
 drops (at most two sentences), submission evidence, and formatting. It
@@ -25,8 +26,8 @@ governs every tutorial here.
 This file adds only what is specific to `tidycensus.tutorials`. On
 anything both cover, the base guide wins unless an override is recorded
 below. When a lesson learned here applies to every tutorial package, fix
-it in education-artifacts rather than here. The local checkout may be
-ahead of GitHub; prefer it when both exist.
+it in making-tutorials rather than here. The local checkout may be ahead
+of GitHub; prefer it when both exist.
 
 `inst/tutorials/an-introduction-to-tidycensus/` is the **reference
 implementation** of everything in this file. Copy its patterns.
@@ -266,12 +267,12 @@ keep each excerpt short, attributed, and in service of an exercise.
   topic’s request chunk is cleaned up and cached in a single exercise,
   to keep a two-topic tutorial within 25 exercises. Its evidence is
   `show_file("analysis.qmd")`.
-- **Override: maps use `theme_void()`.** The shared rules (§6, *Style*)
+- **Override: maps use `theme_void()`.** The style rules (§6, *Style*)
   ask for `theme_minimal()` or `theme_classic()` on every plot. A map
   has no axes worth keeping, and the book’s own maps use `theme_void()`.
   Every other final plot uses `theme_minimal()`, and its prompt asks for
   a minimal theme.
-- **Not yet done: alt text on our plots.** The shared rules (§6, *Alt
+- **Not yet done: alt text on our plots.** The style rules (§6, *Alt
   text*) ask for `#| fig-alt:` on every plot chunk. Our answer chunks
   have none, as in `ims.tutorials`. Book figures do carry a `fig-alt`.
 
