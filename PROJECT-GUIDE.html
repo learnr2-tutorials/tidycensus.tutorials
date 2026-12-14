@@ -51,12 +51,7 @@
 <li>
 <strong>The second cache is one exercise.</strong> The base guide (§2, <em>Caching</em>) asks for two, clean up and then cache. Here the second topic’s request chunk is cleaned up and cached in a single exercise, to keep a two-topic tutorial within 25 exercises. Its evidence is <code>show_file("analysis.qmd")</code>.</li>
 <li>
-<strong>Maps use <code>theme_void()</code>.</strong> The style rules (§6, <em>Style</em>) ask for <code>theme_minimal()</code> or <code>theme_classic()</code> on every plot. A map has no axes worth keeping, and the book’s own maps use <code>theme_void()</code>. Every other final plot uses <code>theme_minimal()</code>, and its prompt asks for a minimal theme.</li>
-<li>
 <strong>Not yet done: alt text on our plots.</strong> The style rules (§6, <em>Alt text</em>) ask for <code>#| fig-alt:</code> on every plot chunk. Our answer chunks have none, as in <code>ims.tutorials</code>. Book figures do carry a <code>fig-alt</code>.</li>
-<li>
-<strong>The API-key exercise names Codespaces.</strong> The base guide (§1, <em>Two ways to work</em>, and §4, <em>Introduction exercises</em>) never names an environment, because students may work locally. The key exercise’s knowledge drop says the key is saved “on this machine only, so a new Codespace needs the key installed again” (in five tutorials), and <em>The Census API key</em>, below, gives the same reason. <em>Not yet resolved.</em>
-</li>
 </ul></div>
 <div class="section level2">
 <h2 id="companion-book-analyzing-us-census-data">Companion book: <em>Analyzing US Census Data</em>
@@ -183,6 +178,8 @@
 <strong>No chapter summary paragraph.</strong> <code>ims.tutorials</code> copies each chapter’s own summary into the tutorial’s Summary, edited to fit. This book’s chapters have no summary, and the editing would be adaptation.</li>
 <li>
 <strong>Students only code, using AI.</strong> There are no multiple-choice or quiz questions (base guide §3). Each concept the chapter defines is taught by an exercise whose output displays it. The knowledge drop then names the concept in the book’s words.</li>
+<li>
+<strong>Final plots use <code>theme_minimal()</code> and maps <code>theme_void()</code></strong>, per the style rules (§6, <em>Style</em>), and the improvement exercise’s prompt asks for that theme.</li>
 <li>
 <strong>Caching: the first cache follows the base guide</strong>, and it falls naturally here: the first topic’s request chunk is the thing to cache, in the three-exercise arc (clean up, cache, <code>.gitignore</code>).</li>
 </ul></div>
