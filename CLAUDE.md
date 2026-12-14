@@ -11,7 +11,7 @@ built on **[learnr2](https://github.com/PPBDS/learnr2)** (development version, v
 
 ## Read first: education-artifacts
 
-The rules for writing tutorials live in **[PPBDS/education-artifacts](https://github.com/PPBDS/education-artifacts)**
+The rules for writing tutorials live in **[learnr2-tutorials/education-artifacts](https://github.com/learnr2-tutorials/education-artifacts)**
 (locally: [`../education-artifacts/`](../education-artifacts/)), not here. Start at that
 repo's README, which routes you to the **base tutorial guide**: the AI-era philosophy,
 exercise rhythm, knowledge drops (at most two sentences), submission evidence, and

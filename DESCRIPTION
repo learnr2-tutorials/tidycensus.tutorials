@@ -1,6 +1,6 @@
 Package: tidycensus.tutorials
 Title: Tutorials for Analyzing US Census Data
-Version: 0.0.3
+Version: 0.0.3.9000
 Authors@R:
     c(
     person(given = "David",
