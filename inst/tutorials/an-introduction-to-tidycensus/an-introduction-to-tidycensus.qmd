@@ -159,7 +159,7 @@ learnr2::question(
 
 ###
 
-Declaring `install = TRUE` when calling `census_api_key()` will install the key for use in future R sessions, which may be convenient for many users. It is saved in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
+Declaring `install = TRUE` when calling `census_api_key()` will install the key for use in future R sessions, which may be convenient for many users. It is saved in a file named `.Renviron` on this machine only, so another machine needs the key installed again.
 
 ## Mexican-born residents by state
 

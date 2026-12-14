@@ -211,7 +211,7 @@ learnr2::question(
 
 ###
 
-Each topic in this tutorial starts with a request to the Census API, so neither can begin without the key. It is saved in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
+Each topic in this tutorial starts with a request to the Census API, so neither can begin without the key. It is saved in a file named `.Renviron` on this machine only, so another machine needs the key installed again.
 
 ## Segregation in California
 

@@ -152,7 +152,7 @@ learnr2::question(
 
 ###
 
-Users of the Census API through these software libraries will require a [Census API key](https://api.census.gov/data/key_signup.html), which is free and fast to acquire. Yours is saved, under the name `CENSUS_API_KEY`, in a file named `.Renviron` on this machine only, so a new Codespace needs the key installed again.
+Users of the Census API through these software libraries will require a [Census API key](https://api.census.gov/data/key_signup.html), which is free and fast to acquire. Yours is saved, under the name `CENSUS_API_KEY`, in a file named `.Renviron` on this machine only, so another machine needs the key installed again.
 
 ## Blocks in Benton County
 

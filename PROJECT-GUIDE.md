@@ -44,19 +44,9 @@ a reason here.
   for two, clean up and then cache. Here the second topic's request chunk is cleaned
   up and cached in a single exercise, to keep a two-topic tutorial within 25
   exercises. Its evidence is `show_file("analysis.qmd")`.
-- **Maps use `theme_void()`.** The style rules (§6, *Style*) ask for
-  `theme_minimal()` or `theme_classic()` on every plot. A map has no axes worth
-  keeping, and the book's own maps use `theme_void()`. Every other final plot uses
-  `theme_minimal()`, and its prompt asks for a minimal theme.
 - **Not yet done: alt text on our plots.** The style rules (§6, *Alt text*) ask for
   `#| fig-alt:` on every plot chunk. Our answer chunks have none, as in
   `ims.tutorials`. Book figures do carry a `fig-alt`.
-- **The API-key exercise names Codespaces.** The base guide (§1, *Two ways to work*,
-  and §4, *Introduction exercises*) never names an environment, because students may
-  work locally. The key exercise's knowledge drop says the key is saved "on this
-  machine only, so a new Codespace needs the key installed again" (in five
-  tutorials), and *The Census API key*, below, gives the same reason. *Not yet
-  resolved.*
 
 ## Companion book: *Analyzing US Census Data*
 
@@ -241,6 +231,8 @@ exercise.
 - **Students only code, using AI.** There are no multiple-choice or quiz questions
   (base guide §3). Each concept the chapter defines is taught by an exercise whose
   output displays it. The knowledge drop then names the concept in the book's words.
+- **Final plots use `theme_minimal()` and maps `theme_void()`**, per the style rules
+  (§6, *Style*), and the improvement exercise's prompt asks for that theme.
 - **Caching: the first cache follows the base guide**, and it falls naturally here: the
   first topic's request chunk is the thing to cache, in the three-exercise arc (clean
   up, cache, `.gitignore`).
