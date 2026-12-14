@@ -9,17 +9,17 @@ the R Tutorials extension, checked by tests and a CI render in the student image
 built on **[learnr2](https://github.com/PPBDS/learnr2)** (development version, via
 `Remotes:`), not learnr or tutorial.helpers.
 
-## Read first: education-artifacts
+## Read first: making-tutorials
 
-The rules for writing tutorials live in **[learnr2-tutorials/education-artifacts](https://github.com/learnr2-tutorials/education-artifacts)**
-(locally: [`../education-artifacts/`](../education-artifacts/)), not here. Start at that
+The rules for writing tutorials live in **[learnr2-tutorials/making-tutorials](https://github.com/learnr2-tutorials/making-tutorials)**
+(locally: [`../making-tutorials/`](../making-tutorials/)), not here. Start at that
 repo's README, which routes you to the **base tutorial guide**: the AI-era philosophy,
 exercise rhythm, knowledge drops (at most two sentences), submission evidence, and
 formatting. It governs every tutorial here.
 
 This file adds only what is specific to `tidycensus.tutorials`. On anything both cover,
 the base guide wins unless an override is recorded below. When a lesson learned here
-applies to every tutorial package, fix it in education-artifacts rather than here. The local
+applies to every tutorial package, fix it in making-tutorials rather than here. The local
 checkout may be ahead of GitHub; prefer it when both exist.
 
 `inst/tutorials/an-introduction-to-tidycensus/` is the **reference implementation** of
@@ -221,11 +221,11 @@ exercise.
   for two, clean up and then cache. Here the second topic's request chunk is cleaned
   up and cached in a single exercise, to keep a two-topic tutorial within 25
   exercises. Its evidence is `show_file("analysis.qmd")`.
-- **Override: maps use `theme_void()`.** The shared rules (§6, *Style*) ask for
+- **Override: maps use `theme_void()`.** The style rules (§6, *Style*) ask for
   `theme_minimal()` or `theme_classic()` on every plot. A map has no axes worth
   keeping, and the book's own maps use `theme_void()`. Every other final plot uses
   `theme_minimal()`, and its prompt asks for a minimal theme.
-- **Not yet done: alt text on our plots.** The shared rules (§6, *Alt text*) ask for
+- **Not yet done: alt text on our plots.** The style rules (§6, *Alt text*) ask for
   `#| fig-alt:` on every plot chunk. Our answer chunks have none, as in
   `ims.tutorials`. Book figures do carry a `fig-alt`.
 
