@@ -1,4 +1,4 @@
-# CLAUDE.md — tidycensus.tutorials
+# Project guide: tidycensus.tutorials
 
 `tidycensus.tutorials` is a tutorial package, one tutorial per chapter of *Analyzing US
 Census Data: Methods, Maps, and Models in R*, covering how to get, wrangle, plot, map,
@@ -17,13 +17,46 @@ repo's README, which routes you to the **base tutorial guide**: the AI-era philo
 exercise rhythm, knowledge drops (at most two sentences), submission evidence, and
 formatting. It governs every tutorial here.
 
-This file adds only what is specific to `tidycensus.tutorials`. On anything both cover,
-the base guide wins unless an override is recorded below. When a lesson learned here
+This file is the package's `PROJECT-GUIDE.md`, which the base guide requires of every
+tutorial collection (§1, *The project guide*). `CLAUDE.md` only imports it. It is
+build-ignored. It adds only what is specific to `tidycensus.tutorials`. On anything
+both cover, the base guide wins unless *Departures from the base guide*, below,
+records otherwise. When a lesson learned here
 applies to every tutorial package, fix it in making-tutorials rather than here. The local
 checkout may be ahead of GitHub; prefer it when both exist.
 
 `inst/tutorials/an-introduction-to-tidycensus/` is the **reference implementation** of
 everything in this file. Copy its patterns.
+
+## Departures from the base guide
+
+Each entry names the rule, says what this package does instead, and why. An entry
+marked *not yet resolved* has no recorded reason: either fix the tutorials or record
+a reason here.
+
+- **No interpretation exercises.** The base guide (§4, *Analysis path*) asks
+  for a written interpretation after each major plot. Here students only code, so the
+  takeaway goes in the plot's subtitle instead.
+- **Help-page exercises are rare.** *Tutorials for Books* has students paste
+  part of a help page for every dataset. Use one only when the help page teaches
+  something the chapter does not.
+- **The second cache is one exercise.** The base guide (§2, *Caching*) asks
+  for two, clean up and then cache. Here the second topic's request chunk is cleaned
+  up and cached in a single exercise, to keep a two-topic tutorial within 25
+  exercises. Its evidence is `show_file("analysis.qmd")`.
+- **Maps use `theme_void()`.** The style rules (§6, *Style*) ask for
+  `theme_minimal()` or `theme_classic()` on every plot. A map has no axes worth
+  keeping, and the book's own maps use `theme_void()`. Every other final plot uses
+  `theme_minimal()`, and its prompt asks for a minimal theme.
+- **Not yet done: alt text on our plots.** The style rules (§6, *Alt text*) ask for
+  `#| fig-alt:` on every plot chunk. Our answer chunks have none, as in
+  `ims.tutorials`. Book figures do carry a `fig-alt`.
+- **The API-key exercise names Codespaces.** The base guide (§1, *Two ways to work*,
+  and §4, *Introduction exercises*) never names an environment, because students may
+  work locally. The key exercise's knowledge drop says the key is saved "on this
+  machine only, so a new Codespace needs the key installed again" (in five
+  tutorials), and *The Census API key*, below, gives the same reason. *Not yet
+  resolved.*
 
 ## Companion book: *Analyzing US Census Data*
 
@@ -166,9 +199,9 @@ exercise.
   tarballs: the name appears twice in the path of its own `.qmd`. That is why
   Chapter 9's directory drops "census". R CMD check flags longer paths, and a test enforces the limit.
 - **The work repo is named after the directory**, not the title:
-  `wrangling-census-data`, not `wrangling-census-data-with-tidyverse-tools`. This is a
-  departure from `ims.tutorials`, where the repo comes from the title, because this
-  book's titles are long. *(Provisional, pending the owner's decision.)*
+  `wrangling-census-data`, not `wrangling-census-data-with-tidyverse-tools`. This
+  follows the base guide (§4, *Introduction exercises*). `ims.tutorials` departs from
+  it and names the repo after the title, but this book's titles are long. *(Provisional, pending the owner's decision.)*
 - **A tutorial is an analysis of one or two datasets, not a tour of the chapter's
   function calls.** This is the central design rule, learned the hard way: the first
   drafts gave every request in the chapter its own exercise, which made 40-exercise
@@ -208,26 +241,9 @@ exercise.
 - **Students only code, using AI.** There are no multiple-choice or quiz questions
   (base guide §3). Each concept the chapter defines is taught by an exercise whose
   output displays it. The knowledge drop then names the concept in the book's words.
-- **Override: no interpretation exercises.** The base guide (§4, *Analysis path*) asks
-  for a written interpretation after each major plot. Here students only code, so the
-  takeaway goes in the plot's subtitle instead.
-- **Override: help-page exercises are rare.** *Tutorials for Books* has students paste
-  part of a help page for every dataset. Use one only when the help page teaches
-  something the chapter does not.
 - **Caching: the first cache follows the base guide**, and it falls naturally here: the
   first topic's request chunk is the thing to cache, in the three-exercise arc (clean
   up, cache, `.gitignore`).
-- **Override: the second cache is one exercise.** The base guide (§2, *Caching*) asks
-  for two, clean up and then cache. Here the second topic's request chunk is cleaned
-  up and cached in a single exercise, to keep a two-topic tutorial within 25
-  exercises. Its evidence is `show_file("analysis.qmd")`.
-- **Override: maps use `theme_void()`.** The style rules (§6, *Style*) ask for
-  `theme_minimal()` or `theme_classic()` on every plot. A map has no axes worth
-  keeping, and the book's own maps use `theme_void()`. Every other final plot uses
-  `theme_minimal()`, and its prompt asks for a minimal theme.
-- **Not yet done: alt text on our plots.** The style rules (§6, *Alt text*) ask for
-  `#| fig-alt:` on every plot chunk. Our answer chunks have none, as in
-  `ims.tutorials`. Book figures do carry a `fig-alt`.
 
 ### The shape of a topic
 
@@ -359,7 +375,10 @@ Same as `ims.tutorials`:
   anything the student compares against is ```` ```{.output} ````, including our answer
   to a `show_file()` question that is not a live chunk. Never a bare fence.
 - **No install exercises.** Every package a tutorial uses goes in `Suggests` in
-  DESCRIPTION. The student image installs each course package's `Suggests`.
+  DESCRIPTION. The student image is meant to install each course package's
+  `Suggests`, but as of 2026-12-14 its list of course packages (`Dockerfile` in
+  `PPBDS/devcontainers`) does not include this one, so packages such as **srvyr** are
+  missing and the `student-env-render` CI job fails.
 
 There is **no mechanics exception**. Students arrive having done `vscode.tutorials`
 through the Quarto tutorial, and the R4DS tutorials in `misc.tutorials`.
