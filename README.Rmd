@@ -17,10 +17,10 @@ knitr::opts_chunk$set(
 # Tidycensus Tutorials
 
 <!-- badges: start -->
-[![R build status](https://github.com/PPBDS/tidycensus.tutorials/workflows/R-CMD-check/badge.svg)](https://github.com/PPBDS/tidycensus.tutorials/actions)
+[![R build status](https://github.com/learnr2-tutorials/tidycensus.tutorials/workflows/R-CMD-check/badge.svg)](https://github.com/learnr2-tutorials/tidycensus.tutorials/actions)
 <!-- badges: end -->
 
-Package website: <https://ppbds.github.io/tidycensus.tutorials/>
+Package website: <https://learnr2-tutorials.github.io/tidycensus.tutorials/>
 
 ## About this package
 
@@ -33,7 +33,7 @@ The tutorials use sentences and figures from the book, unaltered, under its [CC 
 Install the development version from [GitHub](https://github.com/) with:
 
 ``` r
-remotes::install_github("PPBDS/tidycensus.tutorials", dependencies = TRUE)
+remotes::install_github("learnr2-tutorials/tidycensus.tutorials", dependencies = TRUE)
 ```
 
 This also installs the development version of **learnr2** and every package the tutorials use. Rendering a tutorial requires the [Quarto CLI](https://quarto.org/docs/get-started/). Most of the tutorials require a free [Census API key](https://api.census.gov/data/key_signup.html), and each one that does walks you through installing it.

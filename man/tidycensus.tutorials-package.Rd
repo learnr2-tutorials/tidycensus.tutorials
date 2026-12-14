@@ -43,9 +43,9 @@ To run a tutorial, use:
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://ppbds.github.io/tidycensus.tutorials/}
-  \item \url{https://github.com/PPBDS/tidycensus.tutorials}
-  \item Report bugs at \url{https://github.com/PPBDS/tidycensus.tutorials/issues}
+  \item \url{https://learnr2-tutorials.github.io/tidycensus.tutorials/}
+  \item \url{https://github.com/learnr2-tutorials/tidycensus.tutorials}
+  \item Report bugs at \url{https://github.com/learnr2-tutorials/tidycensus.tutorials/issues}
 }
 
 }

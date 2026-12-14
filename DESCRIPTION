@@ -1,6 +1,6 @@
 Package: tidycensus.tutorials
 Title: Tutorials for Analyzing US Census Data
-Version: 0.0.2
+Version: 0.0.3
 Authors@R:
     c(
     person(given = "David",
@@ -23,8 +23,8 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Config/testthat/edition: 3
-BugReports: https://github.com/PPBDS/tidycensus.tutorials/issues
-URL: https://ppbds.github.io/tidycensus.tutorials/, https://github.com/PPBDS/tidycensus.tutorials
+BugReports: https://github.com/learnr2-tutorials/tidycensus.tutorials/issues
+URL: https://learnr2-tutorials.github.io/tidycensus.tutorials/, https://github.com/learnr2-tutorials/tidycensus.tutorials
 Imports:
     learnr2
 Suggests:
