@@ -3,7 +3,7 @@
 `tidycensus.tutorials` is a tutorial package, one tutorial per chapter of *Analyzing US
 Census Data: Methods, Maps, and Models in R*, covering how to get, wrangle, plot, map,
 and model US Census Bureau data in R. It is organized and maintained like
-[`ims.tutorials`](https://github.com/PPBDS/ims.tutorials) (locally:
+[`ims.tutorials`](https://github.com/learnr2-tutorials/ims.tutorials) (locally:
 [`../ims.tutorials/`](../ims.tutorials/)): tutorials in `inst/tutorials/`, launched from
 the R Tutorials extension, checked by tests and a CI render in the student image, and
 built on **[learnr2](https://github.com/PPBDS/learnr2)** (development version, via
