@@ -516,7 +516,7 @@ Three different groups lead somewhere: Hispanic residents are 83.3 percent of Sa
 
 ### Exercise 11
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Drop "County, Arizona" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Drop "County, Arizona" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -524,7 +524,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: race-and-ethnicity-in-arizona-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Drop \"County, Arizona\" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Drop \"County, Arizona\" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -853,7 +853,7 @@ Each of the 502 points is the men, or the women, age 65 and up in one tract, dra
 
 ### Exercise 8
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -861,7 +861,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: margins-of-error-in-salt-lake-county-8
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

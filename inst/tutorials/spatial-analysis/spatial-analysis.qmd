@@ -484,7 +484,7 @@ As long as objects within the core Census hierarchy are obtained for the same ye
 
 ### Exercise 10
 
-Improve the map so that it shows both answers at once. Map `kc_counties`, and fill each county with one of two colors, according to whether or not it is also in `kc_within`. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render.
+Improve the map so that it shows both answers at once. Map `kc_counties`, and fill each county with one of two colors, according to whether or not it is also in `kc_within`. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -492,7 +492,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: counties-around-kansas-city-10
 #| echo: false
 learnr2::question(
-  "Improve the map so that it shows both answers at once. Map kc_counties, and fill each county with one of two colors, according to whether or not it is also in kc_within. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map so that it shows both answers at once. Map kc_counties, and fill each county with one of two colors, according to whether or not it is also in kc_within. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -898,7 +898,7 @@ Local measures of spatial autocorrelation disaggregate global results to identif
 
 ### Exercise 9
 
-Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render.
+Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -906,7 +906,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: age-clusters-in-dallas-county-9
 #| echo: false
 learnr2::question(
-  "Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

@@ -471,7 +471,7 @@ ggplot(dc_income, aes(fill = estimate)) +
 
 ### Exercise 10
 
-Improve the map. Add alt text that describes the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -479,7 +479,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: income-in-washington-dc-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Add alt text that describes the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -884,7 +884,7 @@ The faceted maps do a good job of showing variations in each group in comparativ
 
 ### Exercise 9
 
-Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Add alt text that describes the map. Render.
+Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -892,7 +892,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: race-and-ethnicity-in-hennepin-county-9
 #| echo: false
 learnr2::question(
-  "Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

@@ -412,7 +412,7 @@ By default, ggplot2 includes its standard grey grid with latitude and longitude 
 
 ### Exercise 9
 
-Improve the pair of maps. Add alt text that describes the map. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render.
+Improve the pair of maps. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -420,7 +420,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: counties-in-michigan-9
 #| echo: false
 learnr2::question(
-  "Improve the pair of maps. Add alt text that describes the map. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the pair of maps. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -747,7 +747,7 @@ The areas of Alaska, Hawaii, and Puerto Rico are preserved relative to the conti
 
 ### Exercise 9
 
-Improve the map. Add alt text that describes the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -755,7 +755,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: a-national-map-9
 #| echo: false
 learnr2::question(
-  "Improve the map. Add alt text that describes the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

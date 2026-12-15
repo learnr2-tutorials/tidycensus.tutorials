@@ -442,7 +442,7 @@ California's bar, at 3,962,910, is longer than the bars of the eight states belo
 
 ### Exercise 9
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -450,7 +450,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mexican-born-residents-by-state-9
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -774,7 +774,7 @@ The point at the far left is Chattahoochee County. The point at the top is Forsy
 
 ### Exercise 8
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -782,7 +782,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: age-and-income-in-georgia-8
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

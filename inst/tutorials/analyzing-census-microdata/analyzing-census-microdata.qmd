@@ -541,7 +541,7 @@ As discussed in the previous chapter, the most granular geography available in t
 
 ### Exercise 10
 
-Improve the map. Add alt text that describes the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -549,7 +549,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: rent-burden-in-mississippi-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Add alt text that describes the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -983,7 +983,7 @@ The plot effectively represents the uncertainty associated with estimates for th
 
 ### Exercise 9
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -991,7 +991,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: margins-of-error-from-replicate-weights-9
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

@@ -535,7 +535,7 @@ One disadvantage of the dissimilarity index is that it only measures segregation
 
 ### Exercise 9
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word "County" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word "County" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -543,7 +543,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: segregation-in-california-9
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word \"County\" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word \"County\" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1078,7 +1078,7 @@ The plot illustrates the positive spatial autocorrelation in the residuals, sugg
 
 ### Exercise 10
 
-Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Add alt text that describes the map. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's *I*. Render.
+Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's *I*. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -1086,7 +1086,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: home-values-in-dallas-fort-worth-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Add alt text that describes the map. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's I. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's I. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

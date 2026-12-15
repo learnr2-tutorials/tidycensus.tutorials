@@ -474,7 +474,7 @@ The blocks are a smear along the bottom, because a block is small: half of them 
 
 ### Exercise 10
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -482,7 +482,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: blocks-in-benton-county-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -804,7 +804,7 @@ Los Angeles County, alone at the far right with 9.5 million residents in 2000, s
 
 ### Exercise 7
 
-Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -812,7 +812,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: california-counties-2000-and-2010-7
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
