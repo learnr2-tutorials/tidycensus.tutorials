@@ -247,6 +247,7 @@ ggplot(mi_counties) +
 ```{r}
 #| label: counties-in-michigan-3-answer
 #| echo: false
+#| fig-alt: "Map of Michigan's county boundaries, in longitude and latitude, with every county in light gray. The outline is made of straight lines that run far out past the shoreline, so the state looks like a blocky shape rather than its familiar coastline."
 ggplot(mi_counties) +
   geom_sf()
 ```
@@ -287,6 +288,7 @@ ggplot(mi_counties_cb) +
 ```{r}
 #| label: counties-in-michigan-4-answer
 #| echo: false
+#| fig-alt: "Map of Michigan's county boundaries, in longitude and latitude, with every county in light gray. The outline follows the shoreline, so the two peninsulas, the bays, and the islands, including one far to the north, appear as on a familiar map."
 ggplot(mi_counties_cb) +
   geom_sf()
 ```
@@ -399,6 +401,7 @@ learnr2::question(
 ```{r}
 #| label: counties-in-michigan-8-answer
 #| echo: true
+#| fig-alt: "Two maps of Michigan's county boundaries side by side, both in longitude and latitude with counties in light gray. The left map's straight outline runs far out past the shoreline and joins the two peninsulas into one blocky shape, while the right map follows the shoreline."
 (ggplot(mi_counties) + geom_sf()) +
   (ggplot(mi_counties_cb) + geom_sf())
 ```
@@ -409,7 +412,7 @@ By default, ggplot2 includes its standard grey grid with latitude and longitude 
 
 ### Exercise 9
 
-Improve the pair of maps. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render.
+Improve the pair of maps. Add alt text that describes the map. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -417,7 +420,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: counties-in-michigan-9
 #| echo: false
 learnr2::question(
-  "Improve the pair of maps. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the pair of maps. Add alt text that describes the map. Remove the grid and the axes from both, and give each map a title which names its kind of file. Then give the pair as a whole a title, a caption naming the source, and a subtitle which states the main thing you learn from comparing the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -430,6 +433,7 @@ learnr2::question(
 ```{r}
 #| label: counties-in-michigan-9-answer
 #| echo: true
+#| fig-alt: "Two maps of Michigan's 83 counties side by side, in light gray with no axes, titled TIGER/Line on the left and Cartographic boundary on the right. TIGER/Line boundaries run out into the Great Lakes, where 41% of the area they enclose is water, while the cartographic boundaries follow the shoreline."
 (ggplot(mi_counties) +
   geom_sf(fill = "grey90") +
   theme_void() +
@@ -631,6 +635,7 @@ learnr2::question(
 ```{r}
 #| label: a-national-map-5-answer
 #| echo: true
+#| fig-alt: "Map of the US states in longitude and latitude, in light gray, drawn small in a wide frame running from about 180 degrees west to 180 degrees east. The lower 48 states, Alaska, and Hawaii fill only the left third, and a few Alaskan islands sit alone at the far right edge."
 ggplot(us_states) +
   geom_sf()
 ```
@@ -662,6 +667,7 @@ learnr2::question(
 ```{r}
 #| label: a-national-map-6-answer
 #| echo: true
+#| fig-alt: "Map of the US states in a projection centered on the lower 48, in light gray with curved grid lines. The lower 48 states now look familiar, but Alaska, Hawaii, and Puerto Rico are small and far from them, leaving most of the frame empty."
 ggplot(us_states) +
   geom_sf() +
   coord_sf(crs = "ESRI:102003")
@@ -694,6 +700,7 @@ learnr2::question(
 ```{r}
 #| label: a-national-map-7-answer
 #| echo: true
+#| fig-alt: "Map of the US states in light gray with Alaska, Hawaii, and Puerto Rico moved below the lower 48 states. Alaska is shrunk to about the size of Texas, so all the states fit in one compact picture."
 us_states |>
   shift_geometry() |>
   ggplot() +
@@ -727,6 +734,7 @@ learnr2::question(
 ```{r}
 #| label: a-national-map-8-answer
 #| echo: true
+#| fig-alt: "Map of the US states in light gray with curved grid lines, with Alaska moved to the upper left, Hawaii to the lower left, and Puerto Rico to the lower right of the lower 48 states, each kept at its true size. Alaska is now much larger than any other state."
 us_states |>
   shift_geometry(preserve_area = TRUE, position = "outside") |>
   ggplot() +
@@ -739,7 +747,7 @@ The areas of Alaska, Hawaii, and Puerto Rico are preserved relative to the conti
 
 ### Exercise 9
 
-Improve the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Add alt text that describes the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -747,7 +755,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: a-national-map-9
 #| echo: false
 learnr2::question(
-  "Improve the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add alt text that describes the map. Remove the grid and the axes, fill Alaska and Texas with a color that sets them apart from the other states, and add a title and a caption which names the source and says which areas have been moved. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -760,6 +768,7 @@ learnr2::question(
 ```{r}
 #| label: a-national-map-9-answer
 #| echo: true
+#| fig-alt: "Map of the US states in light gray with no axes, at their true sizes, with Alaska, Hawaii, and Puerto Rico moved toward the other states, and Alaska and Texas filled in blue. Alaska has more than twice the land area of Texas."
 us_states |>
   shift_geometry(preserve_area = TRUE, position = "outside") |>
   ggplot() +

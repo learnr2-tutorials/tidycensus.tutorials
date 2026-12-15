@@ -426,6 +426,7 @@ learnr2::question(
 ```{r}
 #| label: life-expectancy-by-country-9-answer
 #| echo: true
+#| fig-alt: "Horizontal bar chart of life expectancy at birth, e0 on the x-axis, for the ten countries with the longest and the ten with the shortest, on the y-axis. The ten longest, led by Monaco, all reach past 75 years, while the ten shortest, from South Sudan down to Lesotho, are near or below 60."
 world_lex |>
   drop_na(e0) |>
   filter(min_rank(e0) <= 10 | min_rank(desc(e0)) <= 10) |>
@@ -439,7 +440,7 @@ world_lex |>
 
 ### Exercise 10
 
-Improve the plot. Give it a minimal theme. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -447,7 +448,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: life-expectancy-by-country-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Give the two groups of ten different colors, and add a title, an axis label, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -460,6 +461,7 @@ learnr2::question(
 ```{r}
 #| label: life-expectancy-by-country-10-answer
 #| echo: true
+#| fig-alt: "Horizontal bar chart of life expectancy at birth in years, on the x-axis, for 20 countries on the y-axis, with navy bars for the ten longest and dark red bars for the ten shortest. Monaco, at 89.4 years, is 40 years ahead of Lesotho, at the bottom."
 world_lex |>
   drop_na(e0) |>
   filter(min_rank(e0) <= 10 | min_rank(desc(e0)) <= 10) |>
@@ -672,6 +674,7 @@ learnr2::question(
 ```{r}
 #| label: fertility-around-the-world-5-answer
 #| echo: true
+#| fig-alt: "Choropleth world map in longitude and latitude, with countries filled in shades of blue by total fertility rate, tfr, from 1 to about 7, and lighter blue for higher rates. The lightest countries are in Africa, most of the rest of the world is dark, and the United States, Antarctica, and a few other areas are gray with no rate."
 ggplot(fertility_data, aes(fill = tfr)) +
   geom_sf()
 ```
@@ -703,6 +706,7 @@ learnr2::question(
 ```{r}
 #| label: fertility-around-the-world-6-answer
 #| echo: true
+#| fig-alt: "Choropleth world map in a curved projection with an oval outline, with countries filled in shades of blue by total fertility rate, tfr, from 1 to about 7, and lighter blue for higher rates. As before, the highest rates are in Africa, and the United States and Antarctica are gray with no rate."
 ggplot(fertility_data, aes(fill = tfr)) +
   geom_sf() +
   coord_sf(crs = "ESRI:54030")
@@ -714,7 +718,7 @@ While the same methods *can* be applied to the global data returned by `get_idb(
 
 ### Exercise 7
 
-Improve the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Add alt text that describes the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -722,7 +726,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: fertility-around-the-world-7
 #| echo: false
 learnr2::question(
-  "Improve the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add alt text that describes the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -735,6 +739,7 @@ learnr2::question(
 ```{r}
 #| label: fertility-around-the-world-7-answer
 #| echo: true
+#| fig-alt: "Choropleth world map in a curved projection, with countries filled on a viridis scale from dark purple at 1 to yellow near 7 births per woman, and gray for areas with no rate, including the United States, France, and Norway. Ten of the eleven countries above five births per woman are in Africa, where the green and yellow countries are concentrated."
 ggplot(fertility_data, aes(fill = tfr)) +
   geom_sf(color = "white", linewidth = 0.1) +
   coord_sf(crs = "ESRI:54030") +

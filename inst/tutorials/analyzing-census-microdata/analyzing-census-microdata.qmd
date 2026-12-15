@@ -521,6 +521,7 @@ ms_pumas |>
 ```{r}
 #| label: rent-burden-in-mississippi-9-answer
 #| echo: false
+#| fig-alt: "Choropleth map of Mississippi's PUMAs, filled in shades of blue by the percent of unmarried Black renter households paying 40 percent or more of income in rent, with lighter blue for higher values. The lightest areas, near 60 percent and above, are on the Gulf Coast in the far south, and the darkest are in the northeast corner and the southeast."
 ms_data_for_map <- ms_hh_data |>
   filter(HISP == "01", RAC1P == "2", HHT != "1") |>
   summarize(
@@ -540,7 +541,7 @@ As discussed in the previous chapter, the most granular geography available in t
 
 ### Exercise 10
 
-Improve the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Add alt text that describes the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -548,7 +549,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: rent-burden-in-mississippi-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add alt text that describes the map. Use a palette that runs from light to dark red, remove the grid and the axes, and add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -586,6 +587,7 @@ ms_pumas |>
 ```{r}
 #| label: rent-burden-in-mississippi-10-answer
 #| echo: false
+#| fig-alt: "Choropleth map of Mississippi's PUMAs, filled from light to dark red by the percent of unmarried Black renters paying 40 percent or more of income in rent. The share is highest on the Gulf Coast, at 68% around Gulfport and 60% around Biloxi."
 ms_data_for_map <- ms_hh_data |>
   filter(HISP == "01", RAC1P == "2", HHT != "1") |>
   summarize(
@@ -950,6 +952,7 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-from-replicate-weights-8-answer
 #| echo: true
+#| fig-alt: "Dot plot with error bars of the proportion of renter households paying 40 percent or more of income in rent, on the x-axis, for six groups of race or ethnicity and marital status in Mississippi, on the y-axis. The three unmarried groups sit well to the right of the three married groups, and the two Hispanic groups have the widest error bars."
 ms_hh_svy |>
   mutate(
     race_ethnicity = case_when(
@@ -980,7 +983,7 @@ The plot effectively represents the uncertainty associated with estimates for th
 
 ### Exercise 9
 
-Improve the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -988,7 +991,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: margins-of-error-from-replicate-weights-9
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1001,6 +1004,7 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-from-replicate-weights-9-answer
 #| echo: true
+#| fig-alt: "Dot plot with error bars of the percent of renter households in Mississippi paying 40 percent or more of income in gross rent, on the x-axis, for six groups by race or ethnicity and marital status, on the y-axis, with bars showing 90 percent margins of error. Unmarried renters are burdened most, with Black unmarried renters highest at about 40%, and the Hispanic estimates are least certain, with the widest bars."
 ms_hh_svy |>
   mutate(
     race_ethnicity = case_when(

@@ -361,6 +361,7 @@ learnr2::question(
 ```{r}
 #| label: counties-around-kansas-city-6-answer
 #| echo: true
+#| fig-alt: "Map of every county in Kansas and Missouri, drawn in white with gray borders and no axes, with the outline of the Kansas City metropolitan area in red. The metro area is a small region straddling the border between the two states, near the middle of the map."
 ggplot() +
   geom_sf(data = ks_mo_counties, fill = "white", color = "grey") +
   geom_sf(data = kc_metro, fill = NA, color = "red") +
@@ -427,6 +428,7 @@ learnr2::question(
 ```{r}
 #| label: counties-around-kansas-city-8-answer
 #| echo: true
+#| fig-alt: "Map of only the counties that intersect the Kansas City metropolitan area, drawn in white with gray borders and no axes, with the metro area outlined in red. Many of the counties lie inside the red outline, but a ring of others around the edge only touch it from outside."
 kc_counties <- ks_mo_counties |>
   st_filter(kc_metro)
 
@@ -463,6 +465,7 @@ learnr2::question(
 ```{r}
 #| label: counties-around-kansas-city-9-answer
 #| echo: true
+#| fig-alt: "Map of only the counties that lie within the Kansas City metropolitan area, drawn in white with gray borders and no axes, with the metro area outlined in red. The red outline now traces the outer edge of these counties exactly, with no counties outside it."
 kc_counties <- ks_mo_counties |>
   st_filter(kc_metro)
 
@@ -481,7 +484,7 @@ As long as objects within the core Census hierarchy are obtained for the same ye
 
 ### Exercise 10
 
-Improve the map so that it shows both answers at once. Map `kc_counties`, and fill each county with one of two colors, according to whether or not it is also in `kc_within`. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Render.
+Improve the map so that it shows both answers at once. Map `kc_counties`, and fill each county with one of two colors, according to whether or not it is also in `kc_within`. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -489,7 +492,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: counties-around-kansas-city-10
 #| echo: false
 learnr2::question(
-  "Improve the map so that it shows both answers at once. Map kc_counties, and fill each county with one of two colors, according to whether or not it is also in kc_within. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map so that it shows both answers at once. Map kc_counties, and fill each county with one of two colors, according to whether or not it is also in kc_within. Keep the red outline, and give the legend plain labels. Add a title, a caption naming the source, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -502,6 +505,7 @@ learnr2::question(
 ```{r}
 #| label: counties-around-kansas-city-10-answer
 #| echo: true
+#| fig-alt: "Map of the counties that intersect the Kansas City metropolitan area, with no axes, with counties within the metro area in blue, counties that only touch its boundary in gray, and the metro area outlined in red. Of the 32 counties that intersect the metro area, only 14 lie within it, and the gray counties form a ring around the blue ones."
 kc_counties <- ks_mo_counties |>
   st_filter(kc_metro)
 
@@ -656,6 +660,7 @@ ggplot(dallas_tracts) +
 ```{r}
 #| label: age-clusters-in-dallas-county-2-answer
 #| echo: false
+#| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a viridis scale by the estimate of median age, from dark purple at 20 to yellow above 60, with a few gray tracts that have no estimate. The green and yellow tracts, with the oldest residents, cluster in the north of the map, and the dark purple tracts are scattered through the middle and south."
 ggplot(dallas_raw) +
   geom_sf(aes(fill = estimate), color = NA) +
   scale_fill_viridis_c() +
@@ -800,6 +805,7 @@ learnr2::question(
 ```{r}
 #| label: age-clusters-in-dallas-county-6-answer
 #| echo: true
+#| fig-alt: "Scatterplot of the spatial lag of median age, the average of each tract's neighbors, on the y-axis, against the tract's own median age, on the x-axis, with a red line where the two are equal. The points slope upward, so tracts with older residents tend to have older neighbors, though the lags spread less widely than the tracts' own ages."
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
 weights <- nb2listw(neighbors, style = "W")
 
@@ -873,6 +879,7 @@ learnr2::question(
 ```{r}
 #| label: age-clusters-in-dallas-county-8-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a diverging scale by the local Gi* statistic for median age, from blue below -2.5 through pale yellow near 0 to red at 7.5. A tight cluster of red and orange tracts sits in the upper middle of the map, and the darkest blue tracts form patches to the west and southeast of the center."
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
 localg_weights <- nb2listw(include.self(neighbors))
 
@@ -891,7 +898,7 @@ Local measures of spatial autocorrelation disaggregate global results to identif
 
 ### Exercise 9
 
-Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render.
+Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -899,7 +906,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: age-clusters-in-dallas-county-9
 #| echo: false
 learnr2::question(
-  "Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -912,6 +919,7 @@ learnr2::question(
 ```{r}
 #| label: age-clusters-in-dallas-county-9-answer
 #| echo: true
+#| fig-alt: "Map of Dallas County, Texas's Census tracts, with no axes, filled red for high clusters of median age, blue for low clusters, and gray for tracts that are not significant at the 1% level. Tracts with older residents cluster north of downtown Dallas, and tracts with younger residents to its west and southeast."
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
 localg_weights <- nb2listw(include.self(neighbors))
 

@@ -490,6 +490,7 @@ learnr2::question(
 ```{r}
 #| label: one-row-many-people-10-answer
 #| echo: true
+#| fig-alt: "Grouped bar chart of share, on the y-axis, by ten-year age group from 0-9 to 80+, on the x-axis, with red bars for the share of people and teal bars for the share of rows. Below age 50 the people bars are taller, and from 50-59 up the rows bars are taller, most of all at 60-69, where rows reach about 0.15."
 wy_pums |>
   mutate(
     age_group = cut(
@@ -513,7 +514,7 @@ In every age group under 50 the bar for people is taller than the bar for rows, 
 
 ### Exercise 11
 
-Improve the plot. Give it a minimal theme. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -521,7 +522,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: one-row-many-people-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the shares as percentages, give the two sets of bars plain-language names in the legend, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -534,6 +535,7 @@ learnr2::question(
 ```{r}
 #| label: one-row-many-people-11-answer
 #| echo: true
+#| fig-alt: "Grouped bar chart of the share of the total, on the y-axis in percent, by ten-year age group from 0-9 to 80+, on the x-axis, with blue bars for people in Wyoming and gray bars for rows in the sample. The gray bars are taller from 50-59 up, because people aged 50 and over are 41% of the 5,967 rows but 36% of the 578,759 people."
 wy_pums |>
   mutate(
     age_group = cut(
@@ -844,6 +846,7 @@ learnr2::question(
 ```{r}
 #| label: age-across-the-pumas-of-wyoming-7-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Wyoming's PUMAs in longitude and latitude, filled in shades of blue by pct_65_up, the percent of residents aged 65 and over, from about 15 to 19, with lighter blue for higher values. The area along the northern and western borders is by far the lightest, and the southeast corner is the darkest."
 wy_pumas |>
   left_join(
     wy_age_by_puma |>
@@ -861,7 +864,7 @@ There are five PUMAs in Wyoming, largely covering large rural areas of the state
 
 ### Exercise 8
 
-Improve the map. Label each PUMA with its percent, remove the axes and the grey background, give the legend a plain-language title, and add a title and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Placing a label inside a shape whose coordinates are longitude and latitude sets off a harmless warning, so give the chunk `#| warning: false`. Render.
+Improve the map. Add alt text that describes the map. Label each PUMA with its percent, remove the axes and the grey background, give the legend a plain-language title, and add a title and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Placing a label inside a shape whose coordinates are longitude and latitude sets off a harmless warning, so give the chunk `#| warning: false`. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -869,7 +872,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: age-across-the-pumas-of-wyoming-8
 #| echo: false
 learnr2::question(
-  "Improve the map. Label each PUMA with its percent, remove the axes and the grey background, give the legend a plain-language title, and add a title and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Placing a label inside a shape whose coordinates are longitude and latitude sets off a harmless warning, so give the chunk #| warning: false. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add alt text that describes the map. Label each PUMA with its percent, remove the axes and the grey background, give the legend a plain-language title, and add a title and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Placing a label inside a shape whose coordinates are longitude and latitude sets off a harmless warning, so give the chunk #| warning: false. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -882,6 +885,7 @@ learnr2::question(
 ```{r}
 #| label: age-across-the-pumas-of-wyoming-8-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Wyoming's five PUMAs, with no axes, filled from light to dark blue by the share of residents aged 65 and over and each labeled with its percent: 19.1%, 15.8%, 15.1%, 14.9%, and 14.3%. The PUMA along the northern and western borders is the oldest, at 19.1%, and the southeast corner the youngest, at 14.3%."
 #| warning: false
 wy_pumas |>
   left_join(

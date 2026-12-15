@@ -507,6 +507,7 @@ learnr2::question(
 ```{r}
 #| label: children-without-health-insurance-9-answer
 #| echo: true
+#| fig-alt: "Choropleth map of US counties, with Alaska and Hawaii moved below and beside the lower 48 states and no axes, filled on a viridis scale by PCTUI_PT, the percent uninsured, from dark purple near 0 to yellow at 30. Most counties are dark purple or blue, and the green and yellow counties concentrate in Texas and the Great Plains."
 us_counties |>
   inner_join(us_youth_sahie, by = "GEOID") |>
   ggplot(aes(fill = PCTUI_PT)) +
@@ -521,7 +522,7 @@ As these are *modeled* estimates, state-level influences on the county-level est
 
 ### Exercise 10
 
-Improve the map. Add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -529,7 +530,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: children-without-health-insurance-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add a title, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -542,6 +543,7 @@ learnr2::question(
 ```{r}
 #| label: children-without-health-insurance-10-answer
 #| echo: true
+#| fig-alt: "Choropleth map of the percent of children under age 19 without health insurance in each US county in 2019, with Alaska and Hawaii shown beside the lower 48 states, filled on a viridis scale from dark purple near 0 to yellow at 30 percent. Texas stands apart in green and yellow, with its median county at 14.4% against 5.8% for the country."
 us_counties |>
   inner_join(us_youth_sahie, by = "GEOID") |>
   ggplot(aes(fill = PCTUI_PT)) +
@@ -875,6 +877,7 @@ learnr2::question(
 ```{r}
 #| label: commuting-to-microsoft-6-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a cividis scale from dark navy near 0 to yellow above 200 by ms_per_1000, Microsoft commuters per 1000 adults, with a few gray tracts that have no value. Nearly every tract is dark navy, and the only yellow and olive tracts form one small cluster in the middle of the map."
 seattle_adults |>
   left_join(microsoft, by = c("GEOID" = "h_tract")) |>
   mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>
@@ -891,7 +894,7 @@ seattle_adults |>
 
 ### Exercise 7
 
-Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -899,7 +902,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: commuting-to-microsoft-7
 #| echo: false
 learnr2::question(
-  "Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -912,6 +915,7 @@ learnr2::question(
 ```{r}
 #| label: commuting-to-microsoft-7-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a cividis scale from dark navy near 0 to yellow above 200 by the rate of Microsoft commuters per 1000 adults, with a few gray tracts that have no value. Commuters cluster east of Lake Washington, in the tracts around the Redmond campus, while nearly every other tract is dark navy."
 seattle_adults |>
   left_join(microsoft, by = c("GEOID" = "h_tract")) |>
   mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>

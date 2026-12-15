@@ -248,6 +248,7 @@ ggplot(dc_income, aes(fill = estimate)) +
 ```{r}
 #| label: income-in-washington-dc-2-answer
 #| echo: false
+#| fig-alt: "Choropleth map of Washington, DC's Census tracts in longitude and latitude, filled in shades of blue by the estimate of median household income, from below 50000 to 250000, with lighter blue for higher incomes. The lightest tracts are in the northwest and the darkest in the east and southeast, and a few tracts, including a large one in the southwest, are gray."
 ggplot(dc_income, aes(fill = estimate)) +
   geom_sf()
 ```
@@ -458,6 +459,7 @@ learnr2::question(
 ```{r}
 #| label: income-in-washington-dc-9-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Washington, DC's Census tracts in longitude and latitude, filled from light to dark green by the estimate of median household income, from below 50000 to 250000. The darkest greens, the highest incomes, are in the northwest, the palest tracts are in the east and southeast, and a few tracts are gray."
 ggplot(dc_income, aes(fill = estimate)) +
   geom_sf() +
   scale_fill_distiller(palette = "Greens", direction = 1)
@@ -469,7 +471,7 @@ ggplot(dc_income, aes(fill = estimate)) +
 
 ### Exercise 10
 
-Improve the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render.
+Improve the map. Add alt text that describes the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -477,7 +479,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: income-in-washington-dc-10
 #| echo: false
 learnr2::question(
-  "Improve the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the map. Add alt text that describes the map. Remove the grid and the axes, draw the tract borders as thin white lines, and show the numbers in the legend as dollars. Add a title, a title for the legend, and a caption which names the source and says what the gray tracts are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -490,6 +492,7 @@ learnr2::question(
 ```{r}
 #| label: income-in-washington-dc-10-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Washington, DC's Census tracts, with no axes and thin white borders, filled from light to dark green by the ACS estimate of median household income, from under $50,000 to $250,000, with gray tracts that have no estimate. Incomes are highest in the northwest and lowest in the southeast."
 ggplot(dc_income, aes(fill = estimate)) +
   geom_sf(color = "white", linewidth = 0.1) +
   scale_fill_distiller(
@@ -712,6 +715,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-hennepin-county-4-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Hennepin County's Census tracts, filled in five shades of blue by percent Black, in five bins from 0 - 19 to 80 - 100. Nearly every tract is in the lightest bin, and the few darker tracts cluster in the east of the county."
 hennepin_race |>
   filter(variable == "Black") |>
   tm_shape() +
@@ -776,6 +780,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-hennepin-county-6-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Hennepin County's Census tracts, filled in five shades of purple by percent Black, in five bins from 0.00 - 3.15 to 20.67 - 87.88, with the darker shades spread across many more tracts than before. The darkest tracts form a band in the east of the county, and the large tracts in the west are the lightest."
 hennepin_race |>
   filter(variable == "Black") |>
   tm_shape() +
@@ -816,6 +821,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-hennepin-county-7-answer
 #| echo: true
+#| fig-alt: "Choropleth map of Hennepin County's Census tracts, filled in five shades of purple by percent Black, in five bins from 0.00 - 9.43 to 61.26 - 87.88. Most tracts are in the two lightest bins, and the darker tracts cluster in the east of the county, with only a couple in the darkest bin."
 hennepin_race |>
   filter(variable == "Black") |>
   tm_shape() +
@@ -858,6 +864,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-hennepin-county-8-answer
 #| echo: true
+#| fig-alt: "Five small choropleth maps of Hennepin County's Census tracts, one panel each for Asian, Black, Hispanic, Native, and White, filled in six shades of blue by percent, from 0.00 - 0.84 to 49.85 - 93.07. The White panel is almost entirely the darkest blue, the Native panel almost entirely the lightest, and the Asian, Black, and Hispanic panels are darker in the east of the county."
 tm_shape(hennepin_race) +
   tm_polygons(
     fill = "percent",
@@ -877,7 +884,7 @@ The faceted maps do a good job of showing variations in each group in comparativ
 
 ### Exercise 9
 
-Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Render.
+Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Add alt text that describes the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
@@ -885,7 +892,7 @@ Take a screenshot of the map in your rendered page and paste it below.
 #| label: race-and-ethnicity-in-hennepin-county-9
 #| echo: false
 learnr2::question(
-  "Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Add alt text that describes the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -898,6 +905,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-hennepin-county-9-answer
 #| echo: true
+#| fig-alt: "Five small choropleth maps of Hennepin County, Minnesota's Census tracts, one panel each for Asian, Black, Hispanic, Native, and White residents, filled in six shades of blue by percent of tract, from 0.00 - 0.84 to 49.85 - 93.07. The White panel is almost entirely the darkest blue, as White residents are more than half the population in 260 of 329 tracts."
 tm_shape(hennepin_race) +
   tm_polygons(
     fill = "percent",

@@ -455,6 +455,7 @@ learnr2::question(
 ```{r}
 #| label: blocks-in-benton-county-9-answer
 #| echo: true
+#| fig-alt: "Jittered strip plot of population, on the y-axis, for every block, block group, and tract in Benton County, Oregon, on the x-axis. Tracts spread between about 3000 and 7000 people, block groups mostly between 1000 and 2000, and blocks are crushed into a dense band near zero."
 bind_rows(
   blocks |>
     summarize(level = "Tract", pop = sum(value), .by = tract),
@@ -473,7 +474,7 @@ The blocks are a smear along the bottom, because a block is small: half of them 
 
 ### Exercise 10
 
-Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -481,7 +482,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: blocks-in-benton-county-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -494,6 +495,7 @@ learnr2::question(
 ```{r}
 #| label: blocks-in-benton-county-10-answer
 #| echo: true
+#| fig-alt: "Jittered strip plot of population on a log scale, on the y-axis, for every tract, block group, and block in Benton County, Oregon, on the x-axis. A tract holds thousands of people, a block group about a thousand, and a block a few dozen, with blocks spread from 1 to about 1,000."
 bind_rows(
   blocks |>
     summarize(level = "Tract", pop = sum(value), .by = tract),
@@ -783,6 +785,7 @@ learnr2::question(
 ```{r}
 #| label: california-counties-2000-and-2010-6-answer
 #| echo: true
+#| fig-alt: "Scatterplot of the proportional change in population from 2000 to 2010, on the y-axis, against population in 2000, on the x-axis, for California's counties. Most points are squeezed against the left edge because one county is far larger than the rest, and nearly all changes fall between 0 and 0.3, with two near 0.4 and three below 0."
 ca_2000 |>
   select(GEOID, NAME, pop_2000 = value) |>
   inner_join(
@@ -801,7 +804,7 @@ Los Angeles County, alone at the far right with 9.5 million residents in 2000, s
 
 ### Exercise 7
 
-Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -809,7 +812,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: california-counties-2000-and-2010-7
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -822,6 +825,7 @@ learnr2::question(
 ```{r}
 #| label: california-counties-2000-and-2010-7-answer
 #| echo: true
+#| fig-alt: "Scatterplot of the percent change in population from 2000 to 2010, on the y-axis, against population in 2000 on a log scale from 1,000 to 10,000,000, on the x-axis, for California's 58 counties, with a line at zero. Two counties grew by 40 percent, and three small counties, all well under 100,000 people, fall below the line and lost residents."
 ca_2000 |>
   select(GEOID, NAME, pop_2000 = value) |>
   inner_join(

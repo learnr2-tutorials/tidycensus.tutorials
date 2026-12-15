@@ -500,6 +500,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-arizona-10-answer
 #| echo: true
+#| fig-alt: "Horizontal bar chart of the percent of each Arizona county's population in its largest group, on the x-axis, for 15 counties on the y-axis, with bars colored by group: Hispanic, Native, or White. Most bars are White, Santa Cruz has the longest bar, above 80 percent Hispanic, and Navajo the shortest, near 43 percent Native."
 az_race |>
   mutate(percent = 100 * (estimate / summary_est)) |>
   select(NAME, variable, percent) |>
@@ -515,7 +516,7 @@ Three different groups lead somewhere: Hispanic residents are 83.3 percent of Sa
 
 ### Exercise 11
 
-Improve the plot. Give it a minimal theme. Drop "County, Arizona" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Drop "County, Arizona" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -523,7 +524,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: race-and-ethnicity-in-arizona-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Drop \"County, Arizona\" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Drop \"County, Arizona\" from each name, add a dashed line at 50 percent, show the axis as percentages, and add a title, axis labels, a legend title, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -536,6 +537,7 @@ learnr2::question(
 ```{r}
 #| label: race-and-ethnicity-in-arizona-11-answer
 #| echo: true
+#| fig-alt: "Horizontal bar chart of the largest group's share of each Arizona county's population, on the x-axis in percent, for 15 counties on the y-axis, with bars colored green for Hispanic, orange for Native, and purple for White, and a dashed line at 50 percent. White residents lead in 10 of 15 counties, and in Greenlee and Navajo, whose bars stop short of the line, no group is a majority."
 az_race |>
   mutate(percent = 100 * (estimate / summary_est)) |>
   select(NAME, variable, percent) |>
@@ -832,6 +834,7 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-in-salt-lake-county-7-answer
 #| echo: true
+#| fig-alt: "Scatterplot of the summed margin of error, sum_moe on the y-axis, against the summed estimate, sum_est on the x-axis, for each tract and sex group. The margin of error rises with the estimate but stays well below it for most points, which fan out from the origin up to estimates near 1000."
 salt_lake |>
   mutate(sex = case_when(
     str_sub(variable, start = -2) < "26" ~ "Male",
@@ -850,7 +853,7 @@ Each of the 502 points is the men, or the women, age 65 and up in one tract, dra
 
 ### Exercise 8
 
-Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -858,7 +861,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: margins-of-error-in-salt-lake-county-8
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -871,6 +874,7 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-in-salt-lake-county-8-answer
 #| echo: true
+#| fig-alt: "Scatterplot of the margin of error, on the y-axis, against the estimate, on the x-axis, for residents age 65 and up by sex in Salt Lake County's Census tracts, with a dashed line where the two are equal. With the age bands summed, the margin of error exceeds the estimate, above the dashed line, for 41 of 502 groups, down from 1,576 of 3,012 rows before."
 salt_lake |>
   mutate(sex = case_when(
     str_sub(variable, start = -2) < "26" ~ "Male",

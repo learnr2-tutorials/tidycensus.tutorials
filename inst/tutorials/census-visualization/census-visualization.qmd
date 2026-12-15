@@ -428,6 +428,7 @@ learnr2::question(
 ```{r}
 #| label: household-income-in-maine-8-answer
 #| echo: true
+#| fig-alt: "Dot plot of the median household income estimate, on the x-axis, for Maine's 16 counties, on the y-axis, sorted from Cumberland at the top to Piscataquis at the bottom. Cumberland stands alone above 70000, and the other counties climb fairly steadily from Piscataquis, near 42000, to York, near 69000."
 maine_income |>
   mutate(NAME = str_remove(NAME, " County, Maine")) |>
   ggplot(aes(x = estimate, y = reorder(NAME, estimate))) +
@@ -461,6 +462,7 @@ learnr2::question(
 ```{r}
 #| label: household-income-in-maine-9-answer
 #| echo: true
+#| fig-alt: "Dot plot with error bars of the median household income estimate, on the x-axis, for Maine's 16 counties, on the y-axis, sorted from Cumberland down to Piscataquis, with each bar spanning the margin of error. The bars are wide enough that most counties' ranges overlap those of the counties just above and below them."
 maine_income |>
   mutate(NAME = str_remove(NAME, " County, Maine")) |>
   ggplot(aes(x = estimate, y = reorder(NAME, estimate))) +
@@ -475,7 +477,7 @@ For example, while the ACS estimate suggests that Piscataquis County has the low
 
 ### Exercise 10
 
-Improve the plot. Give it a minimal theme. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -483,7 +485,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: household-income-in-maine-10
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Show the incomes as dollars, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -496,6 +498,7 @@ learnr2::question(
 ```{r}
 #| label: household-income-in-maine-10-answer
 #| echo: true
+#| fig-alt: "Dot plot with error bars of median household income, on the x-axis in dollars, for Maine's 16 counties, on the y-axis, sorted from Cumberland down to Piscataquis, with bars showing the margin of error around each estimate. Cumberland leads, but most error bars overlap their neighbors'."
 maine_income |>
   mutate(NAME = str_remove(NAME, " County, Maine")) |>
   ggplot(aes(x = estimate, y = reorder(NAME, estimate))) +
@@ -746,6 +749,7 @@ learnr2::question(
 ```{r}
 #| label: age-and-sex-in-utah-6-answer
 #| echo: true
+#| fig-alt: "Population pyramid of Utah, a horizontal bar chart with five-year age groups on the y-axis and population on the x-axis, with male bars extending left as negative values and female bars extending right. The bars are widest for the age groups under 30, at well over 100000 on each side, and narrow steadily toward the oldest groups."
 utah |>
   filter(str_detect(AGEGROUP, "^Age"),
          SEX != "Both sexes") |>
@@ -760,7 +764,7 @@ The visualization represents a functional population pyramid that is nonetheless
 
 ### Exercise 7
 
-Improve the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop "Age" and "years" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
+Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop "Age" and "years" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -768,7 +772,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: age-and-sex-in-utah-7
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop \"Age\" and \"years\" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add alt text that describes the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop \"Age\" and \"years\" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -781,6 +785,7 @@ learnr2::question(
 ```{r}
 #| label: age-and-sex-in-utah-7-answer
 #| echo: true
+#| fig-alt: "Population pyramid of Utah in 2019, a horizontal bar chart with five-year age bands from 0 to 4 up to 85 and older on the y-axis and population in thousands on the x-axis, navy bars for males to the left and dark red bars for females to the right. Every five-year age band under 30 is larger than every band over 30."
 utah |>
   filter(str_detect(AGEGROUP, "^Age"),
          SEX != "Both sexes") |>
