@@ -43,20 +43,9 @@ Several of Chapter 1’s figures are other people’s work, including the
 Census hierarchy diagram, which is the Census Bureau’s, so leave them
 out. The book’s images have no alt text, so we write our own.
 
-| Chapter | Tutorial directory |
-|----|----|
-| 1 [The United States Census and the R programming language](https://walker-data.com/census-r/the-united-states-census-and-the-r-programming-language.html) | `census-and-r` |
-| 2 [An introduction to tidycensus](https://walker-data.com/census-r/an-introduction-to-tidycensus.html) | `an-introduction-to-tidycensus` |
-| 3 [Wrangling Census data with tidyverse tools](https://walker-data.com/census-r/wrangling-census-data-with-tidyverse-tools.html) | `wrangling-census-data` |
-| 4 [Exploring US Census data with visualization](https://walker-data.com/census-r/exploring-us-census-data-with-visualization.html) | `census-visualization` |
-| 5 [Census geographic data and applications in R](https://walker-data.com/census-r/census-geographic-data-and-applications-in-r.html) | `census-geographic-data` |
-| 6 [Mapping Census data with R](https://walker-data.com/census-r/mapping-census-data-with-r.html) | `mapping-census-data` |
-| 7 [Spatial analysis with US Census data](https://walker-data.com/census-r/spatial-analysis-with-us-census-data.html) | `spatial-analysis` |
-| 8 [Modeling US Census data](https://walker-data.com/census-r/modeling-us-census-data.html) | `modeling-census-data` |
-| 9 [Introduction to Census microdata](https://walker-data.com/census-r/introduction-to-census-microdata.html) | `introduction-to-microdata` |
-| 10 [Analyzing Census microdata](https://walker-data.com/census-r/analyzing-census-microdata.html) | `analyzing-census-microdata` |
-| 11 [Other Census and government data resources](https://walker-data.com/census-r/other-census-and-government-data-resources.html) | `other-government-data` |
-| 12 [Working with Census data outside the United States](https://walker-data.com/census-r/working-with-census-data-outside-the-united-states.html) | `census-data-outside-us` |
+Each chapter and its tutorial are listed, with links, in
+making-tutorials’
+[projects.md](https://github.com/learnr2-tutorials/making-tutorials/blob/main/projects.md#tidycensustutorials).
 
 ## What this package sets
 
@@ -73,26 +62,9 @@ out. The book’s images have no alt text, so we write our own.
 - **Chapter 1** has almost no requests of its own, so its tutorial
   borrows **tidycensus** requests from Chapter 2, and uses only
   **tidycensus**.
-- **The chapter’s places**: keep them, such as Wisconsin counties, Dane
-  County tracts, and Cimarron County blocks.
-- **Evidence for plots and maps** is a screenshot: “Take a screenshot of
-  the plot in your rendered page and paste it below.” with
-  `allow_image = TRUE, allow_text = FALSE`. Everything else done in the
-  QMD is submitted with `show_file()`.
-- **The Introduction** is three exercises: the repo, `analysis.qmd`, and
-  `.gitignore`; the libraries, in one chunk; and the Census API key. A
-  tutorial that makes no **tidycensus** request has no key exercise.
-- **The shape of a topic** (see the reference tutorial):
-  1.  Request and print, in one chunk, with `#| message: false`, because
-      **tidycensus** reports what it is doing in messages.
-  2.  Refine the request while it is still the last chunk, one exercise
-      per change.
-  3.  Clean up, cache, and ignore `analysis_cache` (the guide’s cache
-      arc).
-  4.  “Add a new chunk” starts the working chunk: a count, a table, a
-      rough plot, the improved plot.
-  5.  A commit closes the first topic. The Summary’s commit closes the
-      second.
+- **The shape of a topic** is the guide’s (§4, *Topic exercises*). Every
+  topic requests Census data, so its request chunk is cached, and a
+  commit closes the first topic. The Summary’s commit closes the second.
 
 ## Census data
 
@@ -108,9 +80,8 @@ The guide’s *Data from an API* rules apply (§6). Census specifics:
   reports `same` or `DIFFERS` for each; add `--write` to save fresh
   results.
 - **Use tidycensus 2.0.0 or later** (DESCRIPTION requires it). The book
-  was written against 1.3. Where a function behaves differently now,
-  follow current behavior, and where the book’s code hit a bug that has
-  since been fixed, use the fixed function.
+  was written against 1.3. The guide’s rule on outdated code applies
+  (§7, *Follow the chapter*).
 - **`get_pums()` returns rows in no fixed order**, so a recorded PUMS
   request ends in `|> arrange(SERIALNO, SPORDER)`. Sort block-level
   `get_decennial()` requests too.
@@ -118,8 +89,7 @@ The guide’s *Data from an API* rules apply (§6). Census specifics:
   needs **lwgeom**, which **tigris** does not declare, so it is in
   `Suggests`.
 - **tmap is version 4.** The book’s tmap code is version 3, which still
-  runs but prints a block of messages. Write version 4 syntax, and never
-  use a book sentence that names a version 3 argument.
+  runs but prints a block of messages.
 
 ## Departures from the guide
 

@@ -44,45 +44,8 @@
 <h2 id="the-source">The source<a class="anchor" aria-label="anchor" href="#the-source"></a></h2>
 <p><strong><a href="https://walker-data.com/census-r/" class="external-link"><em>Analyzing US Census Data: Methods, Maps, and Models in R</em></a></strong> by Kyle Walker. Its source is <a href="https://github.com/walkerke/census-with-r-book" class="external-link">walkerke/census-with-r-book</a>: one <code>.Rmd</code> per chapter (<code>02-tidycensus.Rmd</code>), with hand-made images in <code>img/</code> and <code>img/screenshots/</code>. Work from the <code>.Rmd</code>, so that copied sentences are exact.</p>
 <p><strong>License: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="external-link">CC BY-NC-ND 4.0</a>.</strong> (The book’s website says 4.0. The LICENSE file in its repo is the 3.0 text. We cite the website.) The guide’s <em>unaltered or not at all</em> rules apply (§7, <em>The source’s license</em>), with its NC-ND acknowledgment. Check every tutorial with <code>python3 tools/verbatim.py &lt;tutorial.qmd&gt; &lt;chapter.Rmd&gt;</code>. Several of Chapter 1’s figures are other people’s work, including the Census hierarchy diagram, which is the Census Bureau’s, so leave them out. The book’s images have no alt text, so we write our own.</p>
-<table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>Chapter</th>
-<th>Tutorial directory</th>
-</tr></thead><tbody><tr><td>1 <a href="https://walker-data.com/census-r/the-united-states-census-and-the-r-programming-language.html" class="external-link">The United States Census and the R programming language</a>
-</td>
-<td><code>census-and-r</code></td>
-</tr><tr><td>2 <a href="https://walker-data.com/census-r/an-introduction-to-tidycensus.html" class="external-link">An introduction to tidycensus</a>
-</td>
-<td><code>an-introduction-to-tidycensus</code></td>
-</tr><tr><td>3 <a href="https://walker-data.com/census-r/wrangling-census-data-with-tidyverse-tools.html" class="external-link">Wrangling Census data with tidyverse tools</a>
-</td>
-<td><code>wrangling-census-data</code></td>
-</tr><tr><td>4 <a href="https://walker-data.com/census-r/exploring-us-census-data-with-visualization.html" class="external-link">Exploring US Census data with visualization</a>
-</td>
-<td><code>census-visualization</code></td>
-</tr><tr><td>5 <a href="https://walker-data.com/census-r/census-geographic-data-and-applications-in-r.html" class="external-link">Census geographic data and applications in R</a>
-</td>
-<td><code>census-geographic-data</code></td>
-</tr><tr><td>6 <a href="https://walker-data.com/census-r/mapping-census-data-with-r.html" class="external-link">Mapping Census data with R</a>
-</td>
-<td><code>mapping-census-data</code></td>
-</tr><tr><td>7 <a href="https://walker-data.com/census-r/spatial-analysis-with-us-census-data.html" class="external-link">Spatial analysis with US Census data</a>
-</td>
-<td><code>spatial-analysis</code></td>
-</tr><tr><td>8 <a href="https://walker-data.com/census-r/modeling-us-census-data.html" class="external-link">Modeling US Census data</a>
-</td>
-<td><code>modeling-census-data</code></td>
-</tr><tr><td>9 <a href="https://walker-data.com/census-r/introduction-to-census-microdata.html" class="external-link">Introduction to Census microdata</a>
-</td>
-<td><code>introduction-to-microdata</code></td>
-</tr><tr><td>10 <a href="https://walker-data.com/census-r/analyzing-census-microdata.html" class="external-link">Analyzing Census microdata</a>
-</td>
-<td><code>analyzing-census-microdata</code></td>
-</tr><tr><td>11 <a href="https://walker-data.com/census-r/other-census-and-government-data-resources.html" class="external-link">Other Census and government data resources</a>
-</td>
-<td><code>other-government-data</code></td>
-</tr><tr><td>12 <a href="https://walker-data.com/census-r/working-with-census-data-outside-the-united-states.html" class="external-link">Working with Census data outside the United States</a>
-</td>
-<td><code>census-data-outside-us</code></td>
-</tr></tbody></table></div>
+<p>Each chapter and its tutorial are listed, with links, in making-tutorials’ <a href="https://github.com/learnr2-tutorials/making-tutorials/blob/main/projects.md#tidycensustutorials" class="external-link">projects.md</a>.</p>
+</div>
 <div class="section level2">
 <h2 id="what-this-package-sets">What this package sets<a class="anchor" aria-label="anchor" href="#what-this-package-sets"></a></h2>
 <ul><li>
@@ -94,19 +57,7 @@
 <li>
 <strong>Chapter 1</strong> has almost no requests of its own, so its tutorial borrows <strong>tidycensus</strong> requests from Chapter 2, and uses only <strong>tidycensus</strong>.</li>
 <li>
-<strong>The chapter’s places</strong>: keep them, such as Wisconsin counties, Dane County tracts, and Cimarron County blocks.</li>
-<li>
-<strong>Evidence for plots and maps</strong> is a screenshot: “Take a screenshot of the plot in your rendered page and paste it below.” with <code>allow_image = TRUE, allow_text = FALSE</code>. Everything else done in the QMD is submitted with <code>show_file()</code>.</li>
-<li>
-<strong>The Introduction</strong> is three exercises: the repo, <code>analysis.qmd</code>, and <code>.gitignore</code>; the libraries, in one chunk; and the Census API key. A tutorial that makes no <strong>tidycensus</strong> request has no key exercise.</li>
-<li>
-<strong>The shape of a topic</strong> (see the reference tutorial):
-<ol style="list-style-type: decimal"><li>Request and print, in one chunk, with <code>#| message: false</code>, because <strong>tidycensus</strong> reports what it is doing in messages.</li>
-<li>Refine the request while it is still the last chunk, one exercise per change.</li>
-<li>Clean up, cache, and ignore <code>analysis_cache</code> (the guide’s cache arc).</li>
-<li>“Add a new chunk” starts the working chunk: a count, a table, a rough plot, the improved plot.</li>
-<li>A commit closes the first topic. The Summary’s commit closes the second.</li>
-</ol></li>
+<strong>The shape of a topic</strong> is the guide’s (§4, <em>Topic exercises</em>). Every topic requests Census data, so its request chunk is cached, and a commit closes the first topic. The Summary’s commit closes the second.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="census-data">Census data<a class="anchor" aria-label="anchor" href="#census-data"></a></h2>
@@ -116,13 +67,13 @@
 <li>
 <strong>Saved requests</strong> are checked with <code>Rscript tools/check_saved_data.R inst/tutorials/&lt;slug&gt;</code>, which reports <code>same</code> or <code>DIFFERS</code> for each; add <code>--write</code> to save fresh results.</li>
 <li>
-<strong>Use tidycensus 2.0.0 or later</strong> (DESCRIPTION requires it). The book was written against 1.3. Where a function behaves differently now, follow current behavior, and where the book’s code hit a bug that has since been fixed, use the fixed function.</li>
+<strong>Use tidycensus 2.0.0 or later</strong> (DESCRIPTION requires it). The book was written against 1.3. The guide’s rule on outdated code applies (§7, <em>Follow the chapter</em>).</li>
 <li>
 <strong><code>get_pums()</code> returns rows in no fixed order</strong>, so a recorded PUMS request ends in <code>|&gt; arrange(SERIALNO, SPORDER)</code>. Sort block-level <code>get_decennial()</code> requests too.</li>
 <li>
 <strong>tigris downloads</strong> are saved like any request. <code>shift_geometry()</code> needs <strong>lwgeom</strong>, which <strong>tigris</strong> does not declare, so it is in <code>Suggests</code>.</li>
 <li>
-<strong>tmap is version 4.</strong> The book’s tmap code is version 3, which still runs but prints a block of messages. Write version 4 syntax, and never use a book sentence that names a version 3 argument.</li>
+<strong>tmap is version 4.</strong> The book’s tmap code is version 3, which still runs but prints a block of messages.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="departures-from-the-guide">Departures from the guide<a class="anchor" aria-label="anchor" href="#departures-from-the-guide"></a></h2>
