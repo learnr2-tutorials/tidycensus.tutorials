@@ -2,7 +2,15 @@
 
 ## tidycensus.tutorials (development version)
 
+- Every tutorial now has 28 to 30 exercises, in two topics of roughly
+  equal length, the making-tutorials guide’s new standard (25 to 35).
+  The new exercises, mostly in each second topic, explore the data the
+  tutorial already requests before its final plot: counts, tables,
+  extremes, margins of error, and rough plots. No new Census request was
+  needed.
+
 - Added first drafts of the tutorials for Chapters 11 and 12.
+
 - Fixed problems found by doing each tutorial as a student would, with
   live requests: screenshot questions that took no image, clipped
   subtitles, and requests whose rows come back in no fixed order.
