@@ -15,7 +15,7 @@ test_that("every tutorial directory holds a .qmd", {
   expect_true(all(tutorials$format == "quarto"))
 })
 
-# PROJECT-GUIDE.md requires each tutorial's .qmd file name and its download-answers
+# The making-tutorials guide (§8, *Files and format*) requires each tutorial's .qmd file name and its download-answers
 # filename_prefix to equal the directory name.
 test_that("each tutorial's file name and download prefix match its directory", {
   tutorials <- learnr2::available_tutorials(package = "tidycensus.tutorials")
@@ -44,7 +44,7 @@ test_that("every tutorial passes learnr2's checks", {
 
 # R CMD check gives a NOTE for any package path over 100 bytes, the limit for
 # portable tarballs. Long tutorial slugs plus long figure names reach it easily
-# (see PROJECT-GUIDE.md, "One tutorial per chapter" and "Use the book's figures").
+# (see the making-tutorials guide, §7, *A book chapter*).
 test_that("every tutorial file has a portable path", {
   root <- system.file("tutorials", package = "tidycensus.tutorials")
   skip_if(!nzchar(root), "No tutorials installed")
@@ -83,7 +83,7 @@ test_that("tutorial images exist and are used", {
 })
 
 # Every tutorial credits the book's license for the sentences and figures it
-# copies (PROJECT-GUIDE.md, "Use the book's own words").
+# copies (the making-tutorials guide, §7, *The source's license*).
 test_that("tutorials acknowledge the book's license", {
   skip_if(length(tutorial_names()) == 0, "No tutorials yet")
 
@@ -94,7 +94,7 @@ test_that("tutorials acknowledge the book's license", {
   }
 })
 
-# A tutorial must render without the Census API (PROJECT-GUIDE.md, "Saved data").
+# A tutorial must render without the Census API (the making-tutorials guide, §6, *Data from an API*).
 # Its setup chunk reads saved results from data/, and the request that made
 # each one appears only as a comment or inside a display block. So: every
 # file a tutorial reads from data/ exists, every data file is read, and each
@@ -160,8 +160,8 @@ test_that("screenshot questions accept an image", {
 })
 
 # Quarto does not echo `#|` lines, so a figure size on one of our answer chunks
-# gives a page the student cannot reproduce (see PROJECT-GUIDE.md, "Authoring
-# conventions").
+# gives a page the student cannot reproduce (see the making-tutorials guide,
+# §6, *Conventions for prompts and answers*).
 test_that("answer chunks set no hidden figure size", {
   skip_if(length(tutorial_names()) == 0, "No tutorials yet")
 
