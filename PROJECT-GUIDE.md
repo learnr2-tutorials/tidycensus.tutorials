@@ -123,12 +123,6 @@ The guide’s *Data from an API* rules apply (§6). Census specifics:
 
 ## Departures from the guide
 
-Each entry names the rule, says what this package does instead, and why.
-An entry marked *not yet resolved* has no recorded reason: either fix
-the tutorials or record a reason here.
-
-- **The second cache is one exercise.** The guide (§2, *Caching*) caches
-  a second artifact in two exercises, clean up and then cache. Here the
-  second topic’s request chunk is cleaned up and cached in a single
-  exercise, to keep a two-topic tutorial within 25 exercises. Its
-  evidence is `show_file("analysis.qmd")`.
+None. Record any departure here: name the rule, say what this package
+does instead, and why. Mark a known gap that is not yet fixed *not yet
+done*.
