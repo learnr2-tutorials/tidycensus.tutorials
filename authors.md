@@ -8,16 +8,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/learnr2-tutorials/tidycensus.tutorials/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/learnr2-tutorials/walker.census/blob/main/DESCRIPTION)
 
-Kane D (2026). *tidycensus.tutorials: Tutorials for Analyzing US Census
-Data*. R package version 0.0.3.9000,
-<https://learnr2-tutorials.github.io/tidycensus.tutorials/>.
+Kane D (2026). *walker.census: Tutorials for Analyzing US Census Data*.
+R package version 0.0.3.9000,
+<https://learnr2-tutorials.github.io/walker.census/>.
 
     @Manual{,
-      title = {tidycensus.tutorials: Tutorials for Analyzing US Census Data},
+      title = {walker.census: Tutorials for Analyzing US Census Data},
       author = {David Kane},
       year = {2026},
       note = {R package version 0.0.3.9000},
-      url = {https://learnr2-tutorials.github.io/tidycensus.tutorials/},
+      url = {https://learnr2-tutorials.github.io/walker.census/},
     }

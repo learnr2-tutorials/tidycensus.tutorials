@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Tutorials for Analyzing US Census Data • tidycensus.tutorials</title>
+<title>Tutorials for Analyzing US Census Data • walker.census</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -19,7 +19,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">tidycensus.tutorials</a>
+    <a class="navbar-brand me-2" href="index.html">walker.census</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.3.9000</small>
 
@@ -37,7 +37,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/learnr2-tutorials/tidycensus.tutorials/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/learnr2-tutorials/walker.census/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -50,11 +50,11 @@
 </h1></div>
 <!-- badges: start -->
 
-<p>Package website: <a href="https://learnr2-tutorials.github.io/tidycensus.tutorials/" class="uri">https://learnr2-tutorials.github.io/tidycensus.tutorials/</a></p>
+<p>Package website: <a href="https://learnr2-tutorials.github.io/walker.census/" class="uri">https://learnr2-tutorials.github.io/walker.census/</a></p>
 <div class="section level2">
 <h2 id="about-this-package">About this package<a class="anchor" aria-label="anchor" href="#about-this-package"></a>
 </h2>
-<p><strong>tidycensus.tutorials</strong> is a collection of tutorials, one per chapter, accompanying <a href="https://walker-data.com/census-r/" class="external-link"><em>Analyzing US Census Data: Methods, Maps, and Models in R</em></a> by Kyle Walker. Students work through each chapter’s ideas in R, using AI to build an analysis in their own Quarto document. Built with <strong><a href="https://github.com/PPBDS/learnr2" class="external-link">learnr2</a></strong>: each tutorial is a Quarto document rendered to a static web page.</p>
+<p><strong>walker.census</strong> is a collection of tutorials, one per chapter, accompanying <a href="https://walker-data.com/census-r/" class="external-link"><em>Analyzing US Census Data: Methods, Maps, and Models in R</em></a> by Kyle Walker. Students work through each chapter’s ideas in R, using AI to build an analysis in their own Quarto document. Built with <strong><a href="https://github.com/PPBDS/learnr2" class="external-link">learnr2</a></strong>: each tutorial is a Quarto document rendered to a static web page.</p>
 <p>The tutorials use sentences and figures from the book, unaltered, under its <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" class="external-link">CC BY-NC-ND 4.0 license</a>. That material may not be used commercially or shared in altered form. Everything else in the package is MIT licensed.</p>
 </div>
 <div class="section level2">
@@ -62,7 +62,7 @@
 </h2>
 <p>Install the development version from <a href="https://github.com/" class="external-link">GitHub</a> with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"learnr2-tutorials/tidycensus.tutorials"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"learnr2-tutorials/walker.census"</span>, dependencies <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>This also installs the development version of <strong>learnr2</strong> and every package the tutorials use. Rendering a tutorial requires the <a href="https://quarto.org/docs/get-started/" class="external-link">Quarto CLI</a>. Most of the tutorials require a free <a href="https://api.census.gov/data/key_signup.html" class="external-link">Census API key</a>, and each one that does walks you through installing it.</p>
 </div>
 <div class="section level2">
@@ -71,7 +71,7 @@
 <p>The recommended way to launch tutorials is with the <a href="https://open-vsx.org/extension/PPBDS/vscode-r-tutorials" class="external-link">R Tutorials extension for VS Code</a>, which lists every installed tutorial and lets you start one with a click.</p>
 <p>As a backup, you can launch a tutorial from the R console with <code><a href="https://ppbds.github.io/learnr2/reference/run_tutorial.html" class="external-link">learnr2::run_tutorial()</a></code>, providing the short name of the tutorial and the package name.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>learnr2<span class="sc">::</span><span class="fu">run_tutorial</span>(<span class="at">name =</span> <span class="st">"an-introduction-to-tidycensus"</span>,</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">"tidycensus.tutorials"</span>)</span></code></pre></div>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>                     <span class="at">package =</span> <span class="st">"walker.census"</span>)</span></code></pre></div>
 <ul>
 <li>
 <em>The United States Census and the R Programming Language</em> (“census-and-r”). Chapter 1: decennial Census counts and how they differ from ACS estimates, enumeration units, and Census API endpoints and queries, taught through two datasets requested with <strong>tidycensus</strong>: every Census block in Benton County, Oregon, which shows how blocks, block groups, and tracts nest within a county, and California’s counties in the 2000 and 2010 Censuses, ending with plots of the Census hierarchy and of county population change.</li>
@@ -103,8 +103,8 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/learnr2-tutorials/tidycensus.tutorials/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/learnr2-tutorials/tidycensus.tutorials/issues" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/learnr2-tutorials/walker.census/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/learnr2-tutorials/walker.census/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -120,7 +120,7 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing tidycensus.tutorials</a></li>
+<li><a href="authors.html#citation">Citing walker.census</a></li>
 </ul>
 </div>
 
@@ -134,7 +134,7 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/learnr2-tutorials/tidycensus.tutorials/actions" class="external-link"><img src="https://github.com/learnr2-tutorials/tidycensus.tutorials/workflows/R-CMD-check/badge.svg" alt="R build status"></a></li>
+<li><a href="https://github.com/learnr2-tutorials/walker.census/actions" class="external-link"><img src="https://github.com/learnr2-tutorials/walker.census/workflows/R-CMD-check/badge.svg" alt="R build status"></a></li>
 </ul>
 </div>
 

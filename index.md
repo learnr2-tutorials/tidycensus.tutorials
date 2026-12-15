@@ -1,11 +1,10 @@
 # Tidycensus Tutorials
 
-Package website:
-<https://learnr2-tutorials.github.io/tidycensus.tutorials/>
+Package website: <https://learnr2-tutorials.github.io/walker.census/>
 
 ## About this package
 
-**tidycensus.tutorials** is a collection of tutorials, one per chapter,
+**walker.census** is a collection of tutorials, one per chapter,
 accompanying [*Analyzing US Census Data: Methods, Maps, and Models in
 R*](https://walker-data.com/census-r/) by Kyle Walker. Students work
 through each chapter’s ideas in R, using AI to build an analysis in
@@ -25,7 +24,7 @@ Install the development version from [GitHub](https://github.com/) with:
 
 ``` r
 
-remotes::install_github("learnr2-tutorials/tidycensus.tutorials", dependencies = TRUE)
+remotes::install_github("learnr2-tutorials/walker.census", dependencies = TRUE)
 ```
 
 This also installs the development version of **learnr2** and every
@@ -48,7 +47,7 @@ providing the short name of the tutorial and the package name.
 
 ``` R
 learnr2::run_tutorial(name = "an-introduction-to-tidycensus",
-                     package = "tidycensus.tutorials")
+                     package = "walker.census")
 ```
 
 - *The United States Census and the R Programming Language*

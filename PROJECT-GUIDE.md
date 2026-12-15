@@ -1,9 +1,9 @@
-# Project guide: tidycensus.tutorials
+# Project guide: walker.census
 
-`tidycensus.tutorials` is a learnr2 tutorial package with one tutorial
-per chapter of *Analyzing US Census Data: Methods, Maps, and Models in
-R*, covering how to get, wrangle, plot, map, and model US Census Bureau
-data in R.
+`walker.census` is a learnr2 tutorial package with one tutorial per
+chapter of *Analyzing US Census Data: Methods, Maps, and Models in R*,
+covering how to get, wrangle, plot, map, and model US Census Bureau data
+in R.
 
 ## Read first: making-tutorials
 
@@ -45,7 +45,7 @@ out. The book’s images have no alt text, so we write our own.
 
 Each chapter and its tutorial are listed, with links, in
 making-tutorials’
-[projects.md](https://github.com/learnr2-tutorials/making-tutorials/blob/main/projects.md#tidycensustutorials).
+[projects.md](https://github.com/learnr2-tutorials/making-tutorials/blob/main/projects.md#walkercensus).
 
 ## What this package sets
 

@@ -1,6 +1,6 @@
 # MIT License
 
-Copyright (c) 2026 tidycensus.tutorials authors
+Copyright (c) 2026 walker.census authors
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the
@@ -30,5 +30,5 @@ not covered by the MIT license above. It stays under the book’s
 [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
 license](https://creativecommons.org/licenses/by-nc-nd/4.0/): it may not
 be used commercially, and it may not be shared in altered form. See
-[`inst/COPYRIGHTS`](https://learnr2-tutorials.github.io/tidycensus.tutorials/inst/COPYRIGHTS)
+[`inst/COPYRIGHTS`](https://learnr2-tutorials.github.io/walker.census/inst/COPYRIGHTS)
 for which files it covers.
