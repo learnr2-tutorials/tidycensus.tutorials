@@ -52,8 +52,7 @@ Each chapter and its tutorial are listed, with links, in making-tutorials'
 - **Chapter 1** has almost no requests of its own, so its tutorial borrows
   **tidycensus** requests from Chapter 2, and uses only **tidycensus**.
 - **The shape of a topic** is the guide's (§4, *Topic exercises*). Every topic
-  requests Census data, so its request chunk is cached, and a commit closes the first
-  topic. The Summary's commit closes the second.
+  requests Census data, so its request chunk is cached.
 
 ## Census data
 
