@@ -6,14 +6,14 @@
 <!-- badges: start -->
 
 [![R build
-status](https://github.com/learnr2-tutorials/tidycensus.tutorials/workflows/R-CMD-check/badge.svg)](https://github.com/learnr2-tutorials/tidycensus.tutorials/actions)
+status](https://github.com/learnr2-tutorials/walker.census/workflows/R-CMD-check/badge.svg)](https://github.com/learnr2-tutorials/walker.census/actions)
 <!-- badges: end -->
 
-Package website: <https://learnr2-tutorials.github.io/tidycensus.tutorials/>
+Package website: <https://learnr2-tutorials.github.io/walker.census/>
 
 ## About this package
 
-**tidycensus.tutorials** is a collection of tutorials, one per chapter,
+**walker.census** is a collection of tutorials, one per chapter,
 accompanying [*Analyzing US Census Data: Methods, Maps, and Models in
 R*](https://walker-data.com/census-r/) by Kyle Walker. Students work
 through each chapter’s ideas in R, using AI to build an analysis in
@@ -32,7 +32,7 @@ Everything else in the package is MIT licensed.
 Install the development version from [GitHub](https://github.com/) with:
 
 ``` r
-remotes::install_github("learnr2-tutorials/tidycensus.tutorials", dependencies = TRUE)
+remotes::install_github("learnr2-tutorials/walker.census", dependencies = TRUE)
 ```
 
 This also installs the development version of **learnr2** and every
@@ -54,7 +54,7 @@ As a backup, you can launch a tutorial from the R console with
 the package name.
 
     learnr2::run_tutorial(name = "an-introduction-to-tidycensus",
-                         package = "tidycensus.tutorials")
+                         package = "walker.census")
 
 - *The United States Census and the R Programming Language*
   (“census-and-r”). Chapter 1: decennial Census counts and how they

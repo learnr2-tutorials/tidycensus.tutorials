@@ -1,4 +1,10 @@
-# tidycensus.tutorials (development version)
+# walker.census (development version)
+
+* The package is renamed from `tidycensus.tutorials` to `walker.census`, under
+  the making-tutorials guide's naming rules: the author's surname and the
+  book's subject, with no `tutorials`. The repository moves to
+  learnr2-tutorials/walker.census and the website to
+  <https://learnr2-tutorials.github.io/walker.census/>.
 
 * Every tutorial now has 28 to 30 exercises, in two topics of roughly equal
   length, the making-tutorials guide's new standard (25 to 35). The new
@@ -11,7 +17,7 @@
   requests: screenshot questions that took no image, clipped subtitles, and
   requests whose rows come back in no fixed order.
 
-# tidycensus.tutorials 0.0.1
+# walker.census 0.0.1
 
 * Deleted every earlier tutorial and started over.
 * The package now follows *Analyzing US Census Data* by Kyle Walker, with one

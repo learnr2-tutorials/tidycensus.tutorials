@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(tidycensus.tutorials)
+library(walker.census)
 
-test_check("tidycensus.tutorials")
+test_check("walker.census")

@@ -17,14 +17,14 @@ knitr::opts_chunk$set(
 # Tidycensus Tutorials
 
 <!-- badges: start -->
-[![R build status](https://github.com/learnr2-tutorials/tidycensus.tutorials/workflows/R-CMD-check/badge.svg)](https://github.com/learnr2-tutorials/tidycensus.tutorials/actions)
+[![R build status](https://github.com/learnr2-tutorials/walker.census/workflows/R-CMD-check/badge.svg)](https://github.com/learnr2-tutorials/walker.census/actions)
 <!-- badges: end -->
 
-Package website: <https://learnr2-tutorials.github.io/tidycensus.tutorials/>
+Package website: <https://learnr2-tutorials.github.io/walker.census/>
 
 ## About this package
 
-**tidycensus.tutorials** is a collection of tutorials, one per chapter, accompanying [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. Students work through each chapter's ideas in R, using AI to build an analysis in their own Quarto document. Built with **[learnr2](https://github.com/PPBDS/learnr2)**: each tutorial is a Quarto document rendered to a static web page.
+**walker.census** is a collection of tutorials, one per chapter, accompanying [*Analyzing US Census Data: Methods, Maps, and Models in R*](https://walker-data.com/census-r/) by Kyle Walker. Students work through each chapter's ideas in R, using AI to build an analysis in their own Quarto document. Built with **[learnr2](https://github.com/PPBDS/learnr2)**: each tutorial is a Quarto document rendered to a static web page.
 
 The tutorials use sentences and figures from the book, unaltered, under its [CC BY-NC-ND 4.0 license](https://creativecommons.org/licenses/by-nc-nd/4.0/). That material may not be used commercially or shared in altered form. Everything else in the package is MIT licensed.
 
@@ -33,7 +33,7 @@ The tutorials use sentences and figures from the book, unaltered, under its [CC 
 Install the development version from [GitHub](https://github.com/) with:
 
 ``` r
-remotes::install_github("learnr2-tutorials/tidycensus.tutorials", dependencies = TRUE)
+remotes::install_github("learnr2-tutorials/walker.census", dependencies = TRUE)
 ```
 
 This also installs the development version of **learnr2** and every package the tutorials use. Rendering a tutorial requires the [Quarto CLI](https://quarto.org/docs/get-started/). Most of the tutorials require a free [Census API key](https://api.census.gov/data/key_signup.html), and each one that does walks you through installing it.
@@ -46,7 +46,7 @@ As a backup, you can launch a tutorial from the R console with `learnr2::run_tut
 
 ```
 learnr2::run_tutorial(name = "an-introduction-to-tidycensus",
-                     package = "tidycensus.tutorials")
+                     package = "walker.census")
 ```
 
 - *The United States Census and the R Programming Language* ("census-and-r"). Chapter 1: decennial Census counts and how they differ from ACS estimates, enumeration units, and Census API endpoints and queries, taught through two datasets requested with **tidycensus**: every Census block in Benton County, Oregon, which shows how blocks, block groups, and tracts nest within a county, and California's counties in the 2000 and 2010 Censuses, ending with plots of the Census hierarchy and of county population change.

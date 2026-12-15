@@ -7,7 +7,7 @@
 #' AI, and submit evidence of each step.
 #'
 #' @description
-#' The tidycensus.tutorials package provides interactive tutorials on getting,
+#' The walker.census package provides interactive tutorials on getting,
 #' wrangling, plotting, and mapping US Census Bureau data in R.
 #'
 #' @section Tutorials:
@@ -28,7 +28,7 @@
 #'
 #' @section Running Tutorials:
 #' To run a tutorial, use:
-#' \code{learnr2::run_tutorial(name = "tutorial_name", package = "tidycensus.tutorials")}
+#' \code{learnr2::run_tutorial(name = "tutorial_name", package = "walker.census")}
 #'
 #' @importFrom learnr2 question
 #'
