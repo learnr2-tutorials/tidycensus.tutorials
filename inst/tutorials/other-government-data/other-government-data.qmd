@@ -856,15 +856,170 @@ The optional argument `use_cache = TRUE` stores downloaded LODES data in a cache
 
 ### Exercise 6
 
-Add a new chunk that joins `microsoft` to `seattle_adults`, keeping every tract in `seattle_adults`, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Use the cividis palette. Render.
+Add a new chunk that shows the home tract, `h_tract`, and the number of commuters, `S000`, for each row of `microsoft`, with the most commuters first. Render.
 
-Take a screenshot of the map in your rendered page and paste it below.
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
 #| label: commuting-to-microsoft-6
 #| echo: false
 learnr2::question(
-  "Add a new chunk that joins microsoft to seattle_adults, keeping every tract in seattle_adults, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Use the cividis palette. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Add a new chunk that shows the home tract, h_tract, and the number of commuters, S000, for each row of microsoft, with the most commuters first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-6-answer
+#| echo: true
+microsoft |>
+  select(h_tract, S000) |>
+  arrange(desc(S000))
+```
+
+###
+
+Tract `53033032309` sends the most commuters, 1,388, and the Microsoft tract itself, `53033022803`, comes fourth, with 1,065. A tract ID begins with two digits for its state and three for its county, so all ten of these tracts are in King County, `53033`.
+
+### Exercise 7
+
+Replace the code in that chunk so that it adds up each count column of `microsoft`, from `S000` to `SI03`, over all of its home tracts. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-7
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it adds up each count column of microsoft, from S000 to SI03, over all of its home tracts. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-7-answer
+#| echo: true
+microsoft |>
+  summarize(across(S000:SI03, sum))
+```
+
+###
+
+The result is a dataset that shows tract-to-tract commute flows (`S000`) and broken down by a variety of characteristics, [referenced in the LODES documentation](https://lehd.ces.census.gov/data/lodes/LODES7/LODESTechDoc7.5.pdf). `SE03` counts the jobs that pay more than \$3,333 a month, and it holds 52,857 of the 56,757 jobs in the Microsoft tract, or 93 percent.
+
+### Exercise 8
+
+Replace the code in that chunk so that it adds up the commuters by home county, which is the first five digits of `h_tract`, with the largest first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-8
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it adds up the commuters by home county, which is the first five digits of h_tract, with the largest first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-8-answer
+#| echo: true
+microsoft |>
+  count(county = str_sub(h_tract, 1, 5), wt = S000,
+        name = "commuters", sort = TRUE)
+```
+
+###
+
+King County, `53033`, is home to 47,745 of the 56,757 commuters, and Snohomish County, `53061`, to 6,146. With Pierce, `53053`, and Kitsap, `53035`, the four counties in `seattle_adults` hold 55,186 of them, and the other 34 counties hold the remaining 1,571.
+
+### Exercise 9
+
+Replace the code in that chunk so that it joins `microsoft` to `seattle_adults`, without the geometry, keeping every tract in `seattle_adults`, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Show the name, the number of adults, the number of commuters, and the rate of the ten tracts with the highest rate. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it joins microsoft to seattle_adults, without the geometry, keeping every tract in seattle_adults, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Show the name, the number of adults, the number of commuters, and the rate of the ten tracts with the highest rate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-9-answer
+#| echo: true
+seattle_adults |>
+  st_drop_geometry() |>
+  left_join(microsoft, by = c("GEOID" = "h_tract")) |>
+  mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>
+  select(NAME, estimate, S000, ms_per_1000) |>
+  slice_max(ms_per_1000, n = 10)
+```
+
+###
+
+Commuters from LODES will be normalized by the total population age 18 and up, acquired with **tidycensus** for 2018 Census tracts in Seattle-area counties. The campus's own tract, 228.03, has the highest rate: 1,065 of its 4,601 adults work in the tract they live in, 231 per 1000.
+
+### Exercise 10
+
+Change the code in that chunk so that it shows every tract with no rate, instead of the ten with the highest. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: commuting-to-microsoft-10
+#| echo: false
+learnr2::question(
+  "Change the code in that chunk so that it shows every tract with no rate, instead of the ten with the highest. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-10-answer
+#| echo: true
+seattle_adults |>
+  st_drop_geometry() |>
+  left_join(microsoft, by = c("GEOID" = "h_tract")) |>
+  mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>
+  select(NAME, estimate, S000, ms_per_1000) |>
+  filter(is.na(ms_per_1000))
+```
+
+###
+
+Nine of the 13 tracts, seven in Pierce County and two in Kitsap, have adults but no row in `microsoft`, because none of their residents works in the Microsoft tract, so their true rate is 0. The other four, tracts 9901 and 9900.02, have no adults, so no rate can be computed for them.
+
+### Exercise 11
+
+Replace the code in that chunk so that it makes a histogram of the rate, leaving out the tracts with no rate, with bars 10 per 1000 wide. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: commuting-to-microsoft-11
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it makes a histogram of the rate, leaving out the tracts with no rate, with bars 10 per 1000 wide. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -875,7 +1030,44 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: commuting-to-microsoft-6-answer
+#| label: commuting-to-microsoft-11-answer
+#| echo: true
+#| fig-alt: "Histogram of ms_per_1000, Microsoft commuters per 1000 adults, on the x-axis, with the count of tracts on the y-axis. The first bar, at 0, is the tallest, and the bars shrink quickly into a long, thin tail that reaches past 200."
+seattle_adults |>
+  st_drop_geometry() |>
+  left_join(microsoft, by = c("GEOID" = "h_tract")) |>
+  mutate(ms_per_1000 = 1000 * (S000 / estimate)) |>
+  drop_na(ms_per_1000) |>
+  ggplot(aes(x = ms_per_1000)) +
+  geom_histogram(binwidth = 10)
+```
+
+###
+
+Nearly half of the tracts fall in the first bar, below 5 per 1000, and the rest thin into a long tail that ends at the campus tract's 231. A color scale stretched across that tail gives most tracts on a map the same dark color.
+
+### Exercise 12
+
+Replace the code in that chunk so that it joins `microsoft` to `seattle_adults`, keeping every tract in `seattle_adults`, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Use the cividis palette. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: commuting-to-microsoft-12
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it joins microsoft to seattle_adults, keeping every tract in seattle_adults, and computes the number of Microsoft-tract commuters per 1000 adults in each tract. Project the result to the coordinate reference system with EPSG code 6596, NAD83(2011) / Washington North, and map the tracts, each filled by its rate, with no tract borders and no axes. Use the cividis palette. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: commuting-to-microsoft-12-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a cividis scale from dark navy near 0 to yellow above 200 by ms_per_1000, Microsoft commuters per 1000 adults, with a few gray tracts that have no value. Nearly every tract is dark navy, and the only yellow and olive tracts form one small cluster in the middle of the map."
 seattle_adults |>
@@ -890,16 +1082,16 @@ seattle_adults |>
 
 ###
 
-**lehdr** can be used for a variety of purposes including transportation and economic development planning. The brightest tract is the campus's own: 1,065 of its 4,601 adults work in the tract they live in, a rate of 231 per 1000.
+**lehdr** can be used for a variety of purposes including transportation and economic development planning. The few bright tracts form one small cluster, and the 13 tracts with no rate are gray.
 
-### Exercise 7
+### Exercise 13
 
 Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: commuting-to-microsoft-7
+#| label: commuting-to-microsoft-13
 #| echo: false
 learnr2::question(
   "Improve the map. Add a title, a legend title, and a caption naming the sources. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -913,7 +1105,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: commuting-to-microsoft-7-answer
+#| label: commuting-to-microsoft-13-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a cividis scale from dark navy near 0 to yellow above 200 by the rate of Microsoft commuters per 1000 adults, with a few gray tracts that have no value. Commuters cluster east of Lake Washington, in the tracts around the Redmond campus, while nearly every other tract is dark navy."
 seattle_adults |>

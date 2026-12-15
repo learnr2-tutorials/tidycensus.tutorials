@@ -434,12 +434,42 @@ Nearly a quarter of Benton County's blocks, 493 of 2,066, have nobody living on 
 
 ### Exercise 9
 
+Replace the code in that chunk so that it shows the five blocks with the most residents, with each block's name and population. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: blocks-in-benton-county-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the five blocks with the most residents, with each block's name and population. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: blocks-in-benton-county-9-answer
+#| echo: true
+blocks |>
+  slice_max(value, n = 5) |>
+  select(NAME, value)
+```
+
+###
+
+Data frames are rectangular objects characterized by *rows*, which generally represent individual observations, and *columns*, which represent characteristics or attributes common to those rows. Each row of `blocks` is one block, and the two most populous, in Tracts 107.02 and 106.02, hold more than 1,000 people each.
+
+### Exercise 10
+
 Replace the code in that chunk so that it plots the population of every unit at each of the three levels: one point for each tract, each block group, and each block, with the level on the x-axis and the population on the y-axis. Get the population of a tract or of a block group by adding up its blocks. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: blocks-in-benton-county-9
+#| label: blocks-in-benton-county-10
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it plots the population of every unit at each of the three levels: one point for each tract, each block group, and each block, with the level on the x-axis and the population on the y-axis. Get the population of a tract or of a block group by adding up its blocks. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -453,7 +483,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: blocks-in-benton-county-9-answer
+#| label: blocks-in-benton-county-10-answer
 #| echo: true
 #| fig-alt: "Jittered strip plot of population, on the y-axis, for every block, block group, and tract in Benton County, Oregon, on the x-axis. Tracts spread between about 3000 and 7000 people, block groups mostly between 1000 and 2000, and blocks are crushed into a dense band near zero."
 bind_rows(
@@ -472,14 +502,14 @@ bind_rows(
 
 The blocks are a smear along the bottom, because a block is small: half of them have 20 or fewer residents. A scale with equal steps cannot show units this different in size.
 
-### Exercise 10
+### Exercise 11
 
 Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: blocks-in-benton-county-10
+#| label: blocks-in-benton-county-11
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Put the population on a log scale, order the levels from tract down to block, and add a title, axis labels, and a caption naming the source. A log scale cannot show zero, so have the caption say how many empty blocks are left out. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -493,7 +523,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: blocks-in-benton-county-10-answer
+#| label: blocks-in-benton-county-11-answer
 #| echo: true
 #| fig-alt: "Jittered strip plot of population on a log scale, on the y-axis, for every tract, block group, and block in Benton County, Oregon, on the x-axis. A tract holds thousands of people, a block group about a thousand, and a block a few dozen, with blocks spread from 1 to about 1,000."
 bind_rows(
@@ -523,7 +553,7 @@ bind_rows(
 
 Tracts, block groups, and blocks nest, but not every Census geography fits inside a county, or even inside a state. A good example of this is the Zip Code Tabulation Area (ZCTA), which is used by the Census Bureau to represent postal code geographies in the US.
 
-### Exercise 11
+### Exercise 12
 
 Commit `analysis.qmd` and `.gitignore` with the message below, and push.
 
@@ -534,7 +564,7 @@ Plot the Census hierarchy in Benton County
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: blocks-in-benton-county-11
+#| label: blocks-in-benton-county-12
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd and .gitignore with the message below, and push. Plot the Census hierarchy in Benton County In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -692,7 +722,7 @@ The graphic above shows ACS table DP02 from the ACS Data Profile for Census trac
 
 ### Exercise 4
 
-Add a new chunk that joins the two tables by `GEOID` and shows, for each county, its name, its 2000 population, its 2010 population, and the change between them as a proportion of the 2000 population, with the fastest-growing county first. Render.
+Add a new chunk that shows the five California counties with the most residents in 2010. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -700,7 +730,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: california-counties-2000-and-2010-4
 #| echo: false
 learnr2::question(
-  "Add a new chunk that joins the two tables by GEOID and shows, for each county, its name, its 2000 population, its 2010 population, and the change between them as a proportion of the 2000 population, with the fastest-growing county first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk that shows the five California counties with the most residents in 2010. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -710,6 +740,138 @@ learnr2::question(
 
 ```{r}
 #| label: california-counties-2000-and-2010-4-answer
+#| echo: true
+ca_2010 |>
+  slice_max(value, n = 5)
+```
+
+###
+
+By convention, "Census day" is April 1 of the Census year. On April 1, 2010, Los Angeles County had 9,818,605 residents, more than San Diego and Orange counties put together.
+
+### Exercise 5
+
+Replace the code in that chunk so that it adds up the populations of California's counties, giving one total for 2000 and one for 2010. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: california-counties-2000-and-2010-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it adds up the populations of California's counties, giving one total for 2000 and one for 2010. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: california-counties-2000-and-2010-5-answer
+#| echo: true
+bind_rows(
+  ca_2000 |> mutate(year = 2000),
+  ca_2010 |> mutate(year = 2010)
+) |>
+  summarize(total = sum(value), .by = year)
+```
+
+###
+
+California grew by 10 percent, from 33,871,648 residents in 2000 to 37,253,956 in 2010. Counties nest within states, so these sums are California's own published totals.
+
+### Exercise 6
+
+Replace the code in that chunk so that it joins the two tables by `GEOID` and shows, for each county, its name, its 2000 population, and its 2010 population, with the largest county in 2010 first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: california-counties-2000-and-2010-6
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it joins the two tables by GEOID and shows, for each county, its name, its 2000 population, and its 2010 population, with the largest county in 2010 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: california-counties-2000-and-2010-6-answer
+#| echo: true
+ca_2000 |>
+  select(GEOID, NAME, pop_2000 = value) |>
+  inner_join(
+    ca_2010 |>
+      select(GEOID, pop_2010 = value),
+    by = "GEOID"
+  ) |>
+  arrange(desc(pop_2010))
+```
+
+###
+
+Every county has a `GEOID`, `06037` for Los Angeles County, which is 06 for California and 037 for the county, and all 58 found their match. A `GEOID` is safer to join on than a name, which can be spelled differently from one table to the next.
+
+### Exercise 7
+
+Add a column with the change in each county's population from 2000 to 2010, and put the county that gained the most people first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: california-counties-2000-and-2010-7
+#| echo: false
+learnr2::question(
+  "Add a column with the change in each county's population from 2000 to 2010, and put the county that gained the most people first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: california-counties-2000-and-2010-7-answer
+#| echo: true
+ca_2000 |>
+  select(GEOID, NAME, pop_2000 = value) |>
+  inner_join(
+    ca_2010 |>
+      select(GEOID, pop_2010 = value),
+    by = "GEOID"
+  ) |>
+  mutate(change = pop_2010 - pop_2000) |>
+  arrange(desc(change))
+```
+
+###
+
+Riverside County gained 644,254 people, more than twice the 299,267 that Los Angeles County gained. Counted in people, the big counties lead the list, because a county of millions adds many people even when it grows slowly.
+
+### Exercise 8
+
+Change the `change` column so that it is the change as a proportion of the 2000 population, and put the fastest-growing county first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: california-counties-2000-and-2010-8
+#| echo: false
+learnr2::question(
+  "Change the change column so that it is the change as a proportion of the 2000 population, and put the fastest-growing county first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: california-counties-2000-and-2010-8-answer
 #| echo: true
 ca_2000 |>
   select(GEOID, NAME, pop_2000 = value) |>
@@ -724,16 +886,16 @@ ca_2000 |>
 
 ###
 
-Riverside County grew by 0.417, which is 41.7 percent, and Placer County by 40.3 percent. Every county has a `GEOID`, `06065` for Riverside County, which is 06 for California and 065 for the county, and all 58 found their match.
+Riverside County grew by 0.417, which is 41.7 percent, and Placer County by 40.3 percent. Measured as a proportion, Placer County, with 248,399 residents in 2000, grew almost as fast as Riverside County, with six times as many.
 
-### Exercise 5
+### Exercise 9
 
 Replace the code in that chunk so that it puts the slowest-growing county first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: california-counties-2000-and-2010-5
+#| label: california-counties-2000-and-2010-9
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it puts the slowest-growing county first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -745,7 +907,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: california-counties-2000-and-2010-5-answer
+#| label: california-counties-2000-and-2010-9-answer
 #| echo: true
 ca_2000 |>
   select(GEOID, NAME, pop_2000 = value) |>
@@ -762,14 +924,51 @@ ca_2000 |>
 
 Three counties lost residents between the two Censuses: Sierra, Plumas, and Alpine, all in the mountains of the Sierra Nevada. Alpine County, with 1,175 residents in 2010, is the smallest county in California.
 
-### Exercise 6
+### Exercise 10
+
+Replace the code in that chunk so that it shows summary statistics for the proportional change. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: california-counties-2000-and-2010-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows summary statistics for the proportional change. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: california-counties-2000-and-2010-10-answer
+#| echo: true
+ca_2000 |>
+  select(GEOID, NAME, pop_2000 = value) |>
+  inner_join(
+    ca_2010 |>
+      select(GEOID, pop_2010 = value),
+    by = "GEOID"
+  ) |>
+  mutate(change = (pop_2010 - pop_2000) / pop_2000) |>
+  select(change) |>
+  summary()
+```
+
+###
+
+The median county grew by 0.084, or 8.4 percent, and half of the counties grew by between 3.7 and 15.9 percent. The mean, 10.3 percent, sits above the median because Riverside and Placer counties pull it up.
+
+### Exercise 11
 
 Replace the code in that chunk so that it makes a scatter plot of the 58 counties, with 2000 population on the x-axis and the change on the y-axis. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: california-counties-2000-and-2010-6
+#| label: california-counties-2000-and-2010-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it makes a scatter plot of the 58 counties, with 2000 population on the x-axis and the change on the y-axis. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -783,7 +982,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: california-counties-2000-and-2010-6-answer
+#| label: california-counties-2000-and-2010-11-answer
 #| echo: true
 #| fig-alt: "Scatterplot of the proportional change in population from 2000 to 2010, on the y-axis, against population in 2000, on the x-axis, for California's counties. Most points are squeezed against the left edge because one county is far larger than the rest, and nearly all changes fall between 0 and 0.3, with two near 0.4 and three below 0."
 ca_2000 |>
@@ -802,14 +1001,14 @@ ca_2000 |>
 
 Los Angeles County, alone at the far right with 9.5 million residents in 2000, squeezes most of the other counties into the left edge of the plot. A log scale on the x-axis would spread them out.
 
-### Exercise 7
+### Exercise 12
 
 Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: california-counties-2000-and-2010-7
+#| label: california-counties-2000-and-2010-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Put the 2000 population on a log scale with commas in its labels, show the changes as percentages, draw a line at zero, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -823,7 +1022,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: california-counties-2000-and-2010-7-answer
+#| label: california-counties-2000-and-2010-12-answer
 #| echo: true
 #| fig-alt: "Scatterplot of the percent change in population from 2000 to 2010, on the y-axis, against population in 2000 on a log scale from 1,000 to 10,000,000, on the x-axis, for California's 58 counties, with a line at zero. Two counties grew by 40 percent, and three small counties, all well under 100,000 people, fall below the line and lost residents."
 ca_2000 |>
@@ -851,7 +1050,7 @@ ca_2000 |>
 
 ###
 
-California as a whole grew by 10 percent, from 33,871,648 residents to 37,253,956. The examples in this book largely focus on the **tidycensus** and **tigris** packages created by the author, which interact with several Census API endpoints and return geographic data for mapping and spatial analysis.
+The three counties below the line had 1,208, 3,555, and 20,824 residents in 2000. The examples in this book largely focus on the **tidycensus** and **tigris** packages created by the author, which interact with several Census API endpoints and return geographic data for mapping and spatial analysis.
 
 ## Summary
 

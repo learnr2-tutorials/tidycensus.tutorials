@@ -696,12 +696,41 @@ The age groups overlap: a 30-year-old is counted in `All ages`, `18 to 64 years`
 
 ### Exercise 5
 
-Replace the code in that chunk so that it keeps only the five-year age bands, whose `AGEGROUP` begins with "Age", drops the rows for both sexes, and then shows the number of rows and the total of `value` for each sex, as before. Render.
+Replace the code in that chunk so that it shows the `Median age` row for each sex. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
 #| label: age-and-sex-in-utah-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the Median age row for each sex. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-sex-in-utah-5-answer
+#| echo: true
+utah |>
+  filter(AGEGROUP == "Median age")
+```
+
+###
+
+The median female in Utah, at 32, is 1.4 years older than the median male, at 30.6. A median summarizes the age bands rather than counting anyone, so these three rows have no place in a pyramid.
+
+### Exercise 6
+
+Replace the code in that chunk so that it keeps only the five-year age bands, whose `AGEGROUP` begins with "Age", drops the rows for both sexes, and then shows the number of rows and the total of `value` for each sex, as before. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-sex-in-utah-6
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it keeps only the five-year age bands, whose AGEGROUP begins with \"Age\", drops the rows for both sexes, and then shows the number of rows and the total of value for each sex, as before. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -713,7 +742,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-and-sex-in-utah-5-answer
+#| label: age-and-sex-in-utah-6-answer
 #| echo: true
 utah |>
   filter(str_detect(AGEGROUP, "^Age"),
@@ -726,17 +755,82 @@ utah |>
 
 In the dataset returned by `get_estimates()`, five-year age bands are identified in the `AGEGROUP` column beginning with the word `"Age"`. The 18 bands for each sex now add up to 1,591,041 females and 1,614,917 males, which together are the 3,205,958 of the `All ages` row.
 
-### Exercise 6
+### Exercise 7
 
-Replace the code in that chunk so that it keeps the same 36 rows, makes every value for males negative, and draws a horizontal bar chart: value on the x-axis, age group on the y-axis, and a fill color for each sex. Render.
+Replace the code in that chunk so that it keeps the same 36 rows and reshapes them so that each age band is one row, with a column for males and a column for females. Add a column for males minus females. Show all 18 rows. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-sex-in-utah-7
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it keeps the same 36 rows and reshapes them so that each age band is one row, with a column for males and a column for females. Add a column for males minus females. Show all 18 rows. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-sex-in-utah-7-answer
+#| echo: true
+utah |>
+  filter(str_detect(AGEGROUP, "^Age"),
+         SEX != "Both sexes") |>
+  pivot_wider(id_cols = AGEGROUP, names_from = SEX, values_from = value) |>
+  mutate(difference = Male - Female) |>
+  print(n = 18)
+```
+
+###
+
+Males outnumber females in every band up to 50 to 54, and females outnumber males in every band from 55 to 59 on. The largest gaps are 7,895 more males aged 10 to 14 and 6,760 more females aged 85 and older.
+
+### Exercise 8
+
+Replace the code in that chunk so that it keeps the same 36 rows, in their original long form, and adds a column, `prop`, with each row's share of Utah's population. Show the ten rows with the largest shares. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-sex-in-utah-8
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it keeps the same 36 rows, in their original long form, and adds a column, prop, with each row's share of Utah's population. Show the ten rows with the largest shares. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-sex-in-utah-8-answer
+#| echo: true
+utah |>
+  filter(str_detect(AGEGROUP, "^Age"),
+         SEX != "Both sexes") |>
+  mutate(prop = value / sum(value)) |>
+  slice_max(prop, n = 10)
+```
+
+###
+
+All ten of the largest shares, from 0.0430 for males aged 10 to 14 down to 0.0388 for females aged 15 to 19, belong to bands under 30. A share puts places of any size on the same scale, which is how the chapter compares the pyramids of every state.
+
+### Exercise 9
+
+Replace the code in that chunk so that it draws a horizontal bar chart of the same 36 rows: value on the x-axis, age group on the y-axis, and the bars for the two sexes side by side, in different colors. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: age-and-sex-in-utah-6
+#| label: age-and-sex-in-utah-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it keeps the same 36 rows, makes every value for males negative, and draws a horizontal bar chart: value on the x-axis, age group on the y-axis, and a fill color for each sex. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk so that it draws a horizontal bar chart of the same 36 rows: value on the x-axis, age group on the y-axis, and the bars for the two sexes side by side, in different colors. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -747,7 +841,73 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-and-sex-in-utah-6-answer
+#| label: age-and-sex-in-utah-9-answer
+#| echo: true
+#| fig-alt: "Horizontal bar chart of population, on the x-axis, for Utah's 18 five-year age groups, on the y-axis, with a female bar and a male bar side by side in each group. The bars are longest for the groups under 30 and shrink toward 85 and older, and the male bar is the longer one in every group up to 50 to 54."
+utah |>
+  filter(str_detect(AGEGROUP, "^Age"),
+         SEX != "Both sexes") |>
+  ggplot(aes(x = value, y = AGEGROUP, fill = SEX)) +
+  geom_col(position = "dodge")
+```
+
+###
+
+The 36 bars interleave, so the eye has to hop between colors to follow the shape of either sex. However, to achieve the desired visual effect, data for one sex must mirror another, split by a central vertical axis.
+
+### Exercise 10
+
+Replace the code in that chunk so that it keeps the same 36 rows, makes every value for males negative, and prints the result. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-sex-in-utah-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it keeps the same 36 rows, makes every value for males negative, and prints the result. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-sex-in-utah-10-answer
+#| echo: true
+utah |>
+  filter(str_detect(AGEGROUP, "^Age"),
+         SEX != "Both sexes") |>
+  mutate(value = ifelse(SEX == "Male", -value, value))
+```
+
+###
+
+The data are now ready for visualization. The first row, the 127,060 males aged 0 to 4, now reads -127060, so its bar will point left of zero.
+
+### Exercise 11
+
+Add to that code so that it draws a horizontal bar chart of the 36 rows: value on the x-axis, age group on the y-axis, and a fill color for each sex. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: age-and-sex-in-utah-11
+#| echo: false
+learnr2::question(
+  "Add to that code so that it draws a horizontal bar chart of the 36 rows: value on the x-axis, age group on the y-axis, and a fill color for each sex. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-sex-in-utah-11-answer
 #| echo: true
 #| fig-alt: "Population pyramid of Utah, a horizontal bar chart with five-year age groups on the y-axis and population on the x-axis, with male bars extending left as negative values and female bars extending right. The bars are widest for the age groups under 30, at well over 100000 on each side, and narrow steadily toward the oldest groups."
 utah |>
@@ -762,14 +922,14 @@ utah |>
 
 The visualization represents a functional population pyramid that is nonetheless in need of some cleanup. In particular, the axis labels are not informative; the y-axis tick labels have redundant information ("Age" and "years"); and the x-axis tick labels are difficult to parse.
 
-### Exercise 7
+### Exercise 12
 
 Improve the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop "Age" and "years" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: age-and-sex-in-utah-7
+#| label: age-and-sex-in-utah-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Label the x-axis in thousands of people, positive on both sides of zero, with the same range on each side. Drop \"Age\" and \"years\" from the age labels, choose your own two colors, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -783,7 +943,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-and-sex-in-utah-7-answer
+#| label: age-and-sex-in-utah-12-answer
 #| echo: true
 #| fig-alt: "Population pyramid of Utah in 2019, a horizontal bar chart with five-year age bands from 0 to 4 up to 85 and older on the y-axis and population in thousands on the x-axis, navy bars for males to the left and dark red bars for females to the right. Every five-year age band under 30 is larger than every band over 30."
 utah |>

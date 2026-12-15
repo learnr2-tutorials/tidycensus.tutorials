@@ -492,12 +492,44 @@ Riverside/San Bernardino and Sacramento are the least segregated of the large ur
 
 ### Exercise 8
 
+The index compares two groups, so it helps to know how large each group is. Replace the code in that chunk so that it shows each group's share of the total of the four groups in each county, as a proportion, with one row per county and one column per group. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: segregation-in-california-8
+#| echo: false
+learnr2::question(
+  "The index compares two groups, so it helps to know how large each group is. Replace the code in that chunk so that it shows each group's share of the total of the four groups in each county, as a proportion, with one row per county and one column per group. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: segregation-in-california-8-answer
+#| echo: true
+ca_race |>
+  summarize(estimate = sum(estimate), .by = c(county, variable)) |>
+  mutate(share = estimate / sum(estimate), .by = county) |>
+  select(-estimate) |>
+  pivot_wider(names_from = variable, values_from = share)
+```
+
+###
+
+Black residents are 0.110 of the four groups in Alameda County but only 0.0168 in Orange County. Asian residents are the largest group in Santa Clara County, at 0.379, so the index between white and Hispanic residents leaves out much of that county.
+
+### Exercise 9
+
 Hispanic residents are one of three groups to compare with white residents. Replace the code in that chunk so that it computes the index for each county three times, between the non-Hispanic white population and each of the Hispanic, Black, and Asian populations, with a column named `pair` which says which. Then plot the 24 values: the index on the x-axis, the county on the y-axis, and a point colored by `pair`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: segregation-in-california-8
+#| label: segregation-in-california-9
 #| echo: false
 learnr2::question(
   "Hispanic residents are one of three groups to compare with white residents. Replace the code in that chunk so that it computes the index for each county three times, between the non-Hispanic white population and each of the Hispanic, Black, and Asian populations, with a column named pair which says which. Then plot the 24 values: the index on the x-axis, the county on the y-axis, and a point colored by pair. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -511,7 +543,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: segregation-in-california-8-answer
+#| label: segregation-in-california-9-answer
 #| echo: true
 #| fig-alt: "Dot plot of the dissimilarity index, est on the x-axis, for eight California counties, on the y-axis in reverse alphabetical order, with one colored point each for the asian, black, and hispanic pairs with white residents. Los Angeles County has the highest black and hispanic points, above 0.6, and Sacramento County has the lowest point, its hispanic one, near 0.35."
 c("hispanic", "black", "asian") |>
@@ -533,14 +565,14 @@ c("hispanic", "black", "asian") |>
 
 One disadvantage of the dissimilarity index is that it only measures segregation between two groups. So a county has no single rank: Sacramento County is at the bottom for one pair and near the top for another.
 
-### Exercise 9
+### Exercise 10
 
 Improve the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word "County" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: segregation-in-california-9
+#| label: segregation-in-california-10
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Order the counties from most to least segregated, drop the word \"County\" from their names, join each county's three points with a light line, and capitalize the group names. Add a title, an x-axis label which says what the index compares, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -554,7 +586,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: segregation-in-california-9-answer
+#| label: segregation-in-california-10-answer
 #| echo: true
 #| fig-alt: "Dot plot of the dissimilarity index with the non-Hispanic white population, on the x-axis, for eight California counties, on the y-axis, ordered from Los Angeles down to Riverside, with green, orange, and purple points for Asian, Black, and Hispanic residents joined by a gray line in each county. Los Angeles County is the most segregated for every group, and Sacramento County is last for Hispanic residents but second for Asian residents."
 c("hispanic", "black", "asian") |>
@@ -592,7 +624,7 @@ c("hispanic", "black", "asian") |>
 
 For a state as diverse as California, we may be interested in measuring segregation and diversity between multiple groups at a time. The **segregation** package computes two indices which do so, the Mutual Information Index and Theil's Entropy Index, and on the second Los Angeles County is again the most segregated (0.30) and Sacramento County the least (0.13).
 
-### Exercise 10
+### Exercise 11
 
 Commit `analysis.qmd` and `.gitignore` with the message below, and push.
 
@@ -603,7 +635,7 @@ Compare segregation in eight California counties
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: segregation-in-california-10
+#| label: segregation-in-california-11
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd and .gitignore with the message below, and push. Compare segregation in eight California counties In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -963,12 +995,46 @@ The logged values are close to symmetric around 12.3, the logarithm of the media
 
 ### Exercise 7
 
+Replace the histogram with a map of the tracts in `dfw_model_data`, each filled by the natural logarithm of its median home value, with no tract borders, the viridis palette, and no grid or axes. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: home-values-in-dallas-fort-worth-7
+#| echo: false
+learnr2::question(
+  "Replace the histogram with a map of the tracts in dfw_model_data, each filled by the natural logarithm of its median home value, with no tract borders, the viridis palette, and no grid or axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: home-values-in-dallas-fort-worth-7-answer
+#| echo: true
+#| fig-alt: "Choropleth map of the Dallas-Fort Worth Census tracts, with no axes, filled on a viridis scale by the log of median home value, from dark purple below 11 to yellow above 14, with white gaps where tracts were dropped. The yellow and light green tracts, the most expensive, lie north of the center, and the dark blue tracts lie in the middle and south of the urban core."
+ggplot(dfw_model_data, aes(fill = log(median_value))) +
+  geom_sf(color = NA) +
+  scale_fill_viridis_c() +
+  theme_void()
+```
+
+###
+
+The expensive areas of north Dallas still stand out, but the log-transformation makes the distribution of values more normal and better shows geographic variation of home values on the map. A step of 1 on the legend multiplies home value by about 2.7, so the yellow tracts at 14 are worth about 20 times the dark blue tracts at 11.
+
+### Exercise 8
+
 Replace the code in that chunk so that it fits a linear model, saved as `model1`, of the logarithm of `median_value` on ten predictors from `dfw_model_data`: `median_rooms`, `median_income`, `pct_college`, `pct_foreign_born`, `pct_white`, `median_age`, `median_structure_age`, `percent_ooh`, `pop_density`, and `total_population`. Show the coefficients as a tibble, using **broom**. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-7
+#| label: home-values-in-dallas-fort-worth-8
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it fits a linear model, saved as model1, of the logarithm of median_value on ten predictors from dfw_model_data: median_rooms, median_income, pct_college, pct_foreign_born, pct_white, median_age, median_structure_age, percent_ooh, pop_density, and total_population. Show the coefficients as a tibble, using broom. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -980,7 +1046,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-7-answer
+#| label: home-values-in-dallas-fort-worth-8-answer
 #| echo: true
 model1 <- lm(
   log(median_value) ~ median_rooms + median_income + pct_college +
@@ -996,17 +1062,17 @@ tidy(model1)
 
 Somewhat surprisingly, `median_rooms` does not appear to have a significant relationship with median home value as per the model. Its *p*-value is 0.475 because tracts with more rooms are also tracts with higher incomes (a correlation of 0.78), and such *collinearity* between predictors is what the **[car](https://cran.r-project.org/package=car)** package's variance inflation factor measures.
 
-### Exercise 8
+### Exercise 9
 
-A linear model assumes that its errors are independent of one another. Add to that chunk, in place of the table of coefficients: neighbors for the tracts in `dfw_model_data`, by queen contiguity, spatial weights made from them, and a test of Moran's *I* for the residuals of `model1`. Render.
+In that chunk, replace the table of coefficients with the model's fit statistics, as a one-row tibble, using **broom**. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-8
+#| label: home-values-in-dallas-fort-worth-9
 #| echo: false
 learnr2::question(
-  "A linear model assumes that its errors are independent of one another. Add to that chunk, in place of the table of coefficients: neighbors for the tracts in dfw_model_data, by queen contiguity, spatial weights made from them, and a test of Moran's I for the residuals of model1. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In that chunk, replace the table of coefficients with the model's fit statistics, as a one-row tibble, using broom. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1015,7 +1081,42 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-8-answer
+#| label: home-values-in-dallas-fort-worth-9-answer
+#| echo: true
+model1 <- lm(
+  log(median_value) ~ median_rooms + median_income + pct_college +
+    pct_foreign_born + pct_white + median_age + median_structure_age +
+    percent_ooh + pop_density + total_population,
+  data = dfw_model_data
+)
+
+glance(model1)
+```
+
+###
+
+The R-squared value is 0.78, suggesting that our model explains around 78 percent of the variance in `median_value`. The typical miss, `sigma`, is 0.268 on the log scale, which multiplies or divides the predicted home value by about 1.3.
+
+### Exercise 10
+
+A linear model assumes that its errors are independent of one another. Add to that chunk, in place of the fit statistics: neighbors for the tracts in `dfw_model_data`, by queen contiguity, spatial weights made from them, and a test of Moran's *I* for the residuals of `model1`. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: home-values-in-dallas-fort-worth-10
+#| echo: false
+learnr2::question(
+  "A linear model assumes that its errors are independent of one another. Add to that chunk, in place of the fit statistics: neighbors for the tracts in dfw_model_data, by queen contiguity, spatial weights made from them, and a test of Moran's I for the residuals of model1. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: home-values-in-dallas-fort-worth-10-answer
 #| echo: true
 model1 <- lm(
   log(median_value) ~ median_rooms + median_income + pct_college +
@@ -1035,17 +1136,17 @@ moran.test(residuals(model1), wts)
 
 A core assumption of the linear model is that the errors are independent of one another and normally distributed. Moran's *I* for the residuals is 0.17, with a *p*-value below 0.001, so the model's errors in neighboring tracts resemble one another.
 
-### Exercise 9
+### Exercise 11
 
-Replace the weights and the test with a map of the residuals of `model1`, with each tract in `dfw_model_data` filled by its residual and no tract borders. Render.
+Replace the test with a scatterplot of the residuals of `model1`. Put each tract's residual on the x-axis and, on the y-axis, the average residual of its neighbors, computed with the spatial weights. Add a red straight line fitted to the points. Render.
 
-Take a screenshot of the map in your rendered page and paste it below.
+Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-9
+#| label: home-values-in-dallas-fort-worth-11
 #| echo: false
 learnr2::question(
-  "Replace the weights and the test with a map of the residuals of model1, with each tract in dfw_model_data filled by its residual and no tract borders. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Replace the test with a scatterplot of the residuals of model1. Put each tract's residual on the x-axis and, on the y-axis, the average residual of its neighbors, computed with the spatial weights. Add a red straight line fitted to the points. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1056,7 +1157,56 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-9-answer
+#| label: home-values-in-dallas-fort-worth-11-answer
+#| echo: true
+#| fig-alt: "Scatterplot of the average residual of each tract's neighbors, on the y-axis, against the tract's own residual, on the x-axis, with a red fitted line and a gray confidence band. The points form a dense cloud around zero, and the red line slopes gently upward, so tracts tend to miss in the same direction as their neighbors."
+model1 <- lm(
+  log(median_value) ~ median_rooms + median_income + pct_college +
+    pct_foreign_born + pct_white + median_age + median_structure_age +
+    percent_ooh + pop_density + total_population,
+  data = dfw_model_data
+)
+
+wts <- dfw_model_data |>
+  poly2nb() |>
+  nb2listw()
+
+dfw_model_data |>
+  mutate(
+    residual = residuals(model1),
+    lagged_residual = lag.listw(wts, residual)
+  ) |>
+  ggplot(aes(x = residual, y = lagged_residual)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", formula = y ~ x, color = "red")
+```
+
+###
+
+Points in the lower left and the upper right are tracts that miss in the same direction as their neighbors. The red line's slope is 0.17, the Moran's *I* of the last exercise, because with row-standardized weights the statistic is exactly that slope.
+
+### Exercise 12
+
+Replace the weights and the scatterplot with a map of the residuals of `model1`, with each tract in `dfw_model_data` filled by its residual and no tract borders. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: home-values-in-dallas-fort-worth-12
+#| echo: false
+learnr2::question(
+  "Replace the weights and the scatterplot with a map of the residuals of model1, with each tract in dfw_model_data filled by its residual and no tract borders. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: home-values-in-dallas-fort-worth-12-answer
 #| echo: true
 #| fig-alt: "Choropleth map of the Dallas-Fort Worth Census tracts in longitude and latitude, filled in shades of blue by the model residual, from about -2 to above 1. Almost every tract is a similar middle blue, so the pattern is hard to see, and a few tracts in the center are blank."
 model1 <- lm(
@@ -1076,14 +1226,14 @@ dfw_model_data |>
 
 The plot illustrates the positive spatial autocorrelation in the residuals, suggesting that the assumption of independence in the model error term is violated. The blank patches are the 145 tracts with a missing value, and the model predicts too much across Hunt County, in the northeast corner, where the average residual is -0.31.
 
-### Exercise 10
+### Exercise 13
 
 Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's *I*. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-10
+#| label: home-values-in-dallas-fort-worth-13
 #| echo: false
 learnr2::question(
   "Improve the map. Use a diverging palette centered on zero, limited to residuals between -1 and 1 so that a few extreme tracts do not wash out the rest. Remove the grid and the axes. Add a title, a legend title, and a caption which names the source and the model and says what a positive residual means. Add a subtitle which states the main thing you learn from the map and from Moran's I. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -1097,7 +1247,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: home-values-in-dallas-fort-worth-10-answer
+#| label: home-values-in-dallas-fort-worth-13-answer
 #| echo: true
 #| fig-alt: "Choropleth map of the Dallas-Fort Worth Census tracts, with no axes, filled on a diverging scale from blue at -1.0 through white at 0.0 to red at 1.0 by the residual of log home value, with red tracts worth more than the model predicts. Neighboring tracts miss in the same direction, as in the bluish northeast, and Moran's I of the residuals is 0.17."
 model1 <- lm(

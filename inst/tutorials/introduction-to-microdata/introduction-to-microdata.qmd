@@ -791,16 +791,18 @@ When only subsets of data are required for an analysis, the `variables_filter` a
 
 ### Exercise 6
 
-Add a new chunk that shows, for each PUMA, the number of rows, the number of people they stand for, and the percent of those people who are 65 or older. Render.
+Add a new chunk that maps `wy_pumas`, with each PUMA filled in its own color according to its `PUMACE10` code, and no grid or axes. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
 #| label: age-across-the-pumas-of-wyoming-6
 #| echo: false
 learnr2::question(
-  "Add a new chunk that shows, for each PUMA, the number of rows, the number of people they stand for, and the percent of those people who are 65 or older. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk that maps wy_pumas, with each PUMA filled in its own color according to its PUMACE10 code, and no grid or axes. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
   show_text = FALSE
 )
 ```
@@ -809,6 +811,102 @@ learnr2::question(
 
 ```{r}
 #| label: age-across-the-pumas-of-wyoming-6-answer
+#| echo: true
+#| fig-alt: "Map of Wyoming's five PUMAs, with no axes, each filled in its own color, with a legend of their codes, 00100 to 00500. 00100 runs along the northern and western borders, 00200 covers the northeast, 00500 the southwest, 00400 the middle of the south, and 00300, the smallest, the southeast corner."
+ggplot(wy_pumas, aes(fill = PUMACE10)) +
+  geom_sf() +
+  theme_void()
+```
+
+###
+
+PUMA geographies can be obtained and reviewed with the `pumas()` function in the **tigris** package. The legend lists the five codes, `00100` to `00500`, which are the values of the `PUMA` column in `wy_age_by_puma`.
+
+### Exercise 7
+
+Replace the map with a histogram of age, with one bar for each year of age, and with each row weighted by `PWGTP`, so that the bars count people and not rows. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-7
+#| echo: false
+learnr2::question(
+  "Replace the map with a histogram of age, with one bar for each year of age, and with each row weighted by PWGTP, so that the bars count people and not rows. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-7-answer
+#| echo: true
+#| fig-alt: "Histogram of the count of people, on the y-axis, by age, AGEP, on the x-axis from 0 to 94, with one bar per year. The bars stay between about 5,500 and 9,500 people up to age 70 and then fall away, except for a gap at 91 and 92 and a tall bar of about 3,500 people at 93."
+ggplot(wy_age_by_puma, aes(x = AGEP, weight = PWGTP)) +
+  geom_histogram(binwidth = 1)
+```
+
+###
+
+No one is 91 or 92, but the bar at 93 holds about 3,500 people. The PUMS gives its oldest people a top-coded age in place of their own, so that none of them can be identified by age.
+
+### Exercise 8
+
+Replace the histogram with three numbers for the whole state: the number of rows, the number of people they stand for, and the percent of those people who are 65 or older. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-8
+#| echo: false
+learnr2::question(
+  "Replace the histogram with three numbers for the whole state: the number of rows, the number of people they stand for, and the percent of those people who are 65 or older. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-8-answer
+#| echo: true
+wy_age_by_puma |>
+  summarize(
+    rows = n(),
+    people = sum(PWGTP),
+    pct_65_up = 100 * sum(PWGTP[AGEP >= 65]) / sum(PWGTP)
+  )
+```
+
+###
+
+Across Wyoming, 15.8% of the 581,024 people that the rows stand for are 65 or older. The weights of the 1-year file sum to 578,759, because the 5-year weights describe the average of 2015 through 2019, not 2019 alone.
+
+### Exercise 9
+
+Replace the code in that chunk so that it shows the same three numbers for each PUMA. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the same three numbers for each PUMA. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-9-answer
 #| echo: true
 wy_age_by_puma |>
   group_by(PUMA) |>
@@ -823,17 +921,55 @@ wy_age_by_puma |>
 
 In large cities, a PUMA will represent a collection of nearby neighborhoods; in rural areas, it might represent several counties across a large area of a state. Wyoming needs only five, each with between 102,593 and 136,718 people, and the share aged 65 and over runs from 14.3% in `00300` to 19.1% in `00100`.
 
-### Exercise 7
+### Exercise 10
 
-Replace the code in that chunk so that it joins the percent aged 65 and over for each PUMA to `wy_pumas`, and maps the PUMAs with that percent as the fill color. Render.
+The codes do not say where a PUMA is. Replace the code in that chunk so that it joins the percent aged 65 and over for each PUMA to `wy_pumas`, and shows the code, the name, and the percent of each PUMA, oldest first, without the geometry. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-10
+#| echo: false
+learnr2::question(
+  "The codes do not say where a PUMA is. Replace the code in that chunk so that it joins the percent aged 65 and over for each PUMA to wy_pumas, and shows the code, the name, and the percent of each PUMA, oldest first, without the geometry. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-across-the-pumas-of-wyoming-10-answer
+#| echo: true
+wy_pumas |>
+  left_join(
+    wy_age_by_puma |>
+      group_by(PUMA) |>
+      summarize(pct_65_up = 100 * sum(PWGTP[AGEP >= 65]) / sum(PWGTP)),
+    by = c("PUMACE10" = "PUMA")
+  ) |>
+  st_drop_geometry() |>
+  as_tibble() |>
+  select(PUMACE10, NAME10, pct_65_up) |>
+  arrange(desc(pct_65_up))
+```
+
+###
+
+PUMA `00100`, the oldest at 19.1%, is five counties, among them Park and Teton, which hold Yellowstone National Park. The other four PUMAs lie within 1.5 points of one another, from 14.3% to 15.8%.
+
+### Exercise 11
+
+Replace the table with a map of the PUMAs, with the percent aged 65 and over as the fill color. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: age-across-the-pumas-of-wyoming-7
+#| label: age-across-the-pumas-of-wyoming-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it joins the percent aged 65 and over for each PUMA to wy_pumas, and maps the PUMAs with that percent as the fill color. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Replace the table with a map of the PUMAs, with the percent aged 65 and over as the fill color. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -844,7 +980,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-across-the-pumas-of-wyoming-7-answer
+#| label: age-across-the-pumas-of-wyoming-11-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Wyoming's PUMAs in longitude and latitude, filled in shades of blue by pct_65_up, the percent of residents aged 65 and over, from about 15 to 19, with lighter blue for higher values. The area along the northern and western borders is by far the lightest, and the southeast corner is the darkest."
 wy_pumas |>
@@ -862,14 +998,14 @@ wy_pumas |>
 
 There are five PUMAs in Wyoming, largely covering large rural areas of the state, although the smallest PUMA by area covers the more urban southeast corner of the state. That corner is Laramie and Albany counties, home to Cheyenne and to the University of Wyoming, and it has the lowest share of residents aged 65 and over.
 
-### Exercise 8
+### Exercise 12
 
 Improve the map. Label each PUMA with its percent, remove the axes and the grey background, give the legend a plain-language title, and add a title and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Placing a label inside a shape whose coordinates are longitude and latitude sets off a harmless warning, so give the chunk `#| warning: false`. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: age-across-the-pumas-of-wyoming-8
+#| label: age-across-the-pumas-of-wyoming-12
 #| echo: false
 learnr2::question(
   "Improve the map. Label each PUMA with its percent, remove the axes and the grey background, give the legend a plain-language title, and add a title and a caption naming the source. Add a subtitle which states the main thing you learn from the map. Placing a label inside a shape whose coordinates are longitude and latitude sets off a harmless warning, so give the chunk #| warning: false. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -883,7 +1019,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-across-the-pumas-of-wyoming-8-answer
+#| label: age-across-the-pumas-of-wyoming-12-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Wyoming's five PUMAs, with no axes, filled from light to dark blue by the share of residents aged 65 and over and each labeled with its percent: 19.1%, 15.8%, 15.1%, 14.9%, and 14.3%. The PUMA along the northern and western borders is the oldest, at 19.1%, and the southeast corner the youngest, at 14.3%."
 #| warning: false

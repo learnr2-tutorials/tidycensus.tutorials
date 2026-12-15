@@ -43,7 +43,6 @@ Each chapter and its tutorial are listed, with links, in making-tutorials'
 
 - **Reference tutorial:** `inst/tutorials/an-introduction-to-tidycensus/`. Copy its
   patterns, including the API-key exercise.
-- **Length:** 20 to 25 exercises, at most two topics, about 40 minutes.
 - **Students arrive** having done `vscode.tutorials` through its Quarto tutorial and
   the R4DS tutorials in `misc.tutorials`, so they know the tidyverse and ggplot2. A
   plot in the Chapter 2 tutorial is fine even though the book's plotting chapter is

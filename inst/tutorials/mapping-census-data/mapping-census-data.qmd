@@ -547,7 +547,7 @@ Cartographers exporting maps made with **ggplot2** will likely want to use the `
 
 ## Race and ethnicity in Hennepin County
 
-Hennepin County, Minnesota, is Minneapolis and its western suburbs. This topic maps the county's five largest racial and ethnic groups, tract by tract, with **tmap**, and finds that the same numbers can make very different maps.
+Hennepin County, Minnesota, is Minneapolis and its western suburbs. This topic maps five of the county's racial and ethnic groups, tract by tract, with **tmap**, and finds that the same numbers can make very different maps.
 
 ### Exercise 1
 
@@ -694,15 +694,47 @@ For **ggplot2** users, `geom_sf()` offers a familiar interface for mapping data 
 
 ### Exercise 4
 
-Add a new chunk that keeps only the rows of `hennepin_race` for the Black population and, with **tmap**, maps those tracts, each filled with a color that depends on `percent`. Use the defaults. Render.
+Add a new chunk that shows, for each of the five groups, its total population in the county, the county's total population, and the group's percent of that total, largest group first. Render.
 
-Take a screenshot of the map in your rendered page and paste it below.
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
 #| label: race-and-ethnicity-in-hennepin-county-4
 #| echo: false
 learnr2::question(
-  "Add a new chunk that keeps only the rows of hennepin_race for the Black population and, with tmap, maps those tracts, each filled with a color that depends on percent. Use the defaults. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Add a new chunk that shows, for each of the five groups, its total population in the county, the county's total population, and the group's percent of that total, largest group first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-4-answer
+#| echo: true
+hennepin_race |>
+  st_drop_geometry() |>
+  summarize(total = sum(value), county = sum(summary_value), .by = variable) |>
+  mutate(percent = round(100 * total / county, 1)) |>
+  arrange(desc(total))
+```
+
+###
+
+White residents are 65.6 percent of the county's 1,281,565 people. The five groups add up to 94.7 percent, and the other 5.3 percent are not Hispanic and are of another race, or of two or more races.
+
+### Exercise 5
+
+Replace the code in that chunk so that it keeps only the rows of `hennepin_race` for the Black population and, with **tmap**, maps those tracts, each filled with a color that depends on `percent`. Use the defaults. Render.
+
+Take a screenshot of the map in your rendered page and paste it below.
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it keeps only the rows of hennepin_race for the Black population and, with tmap, maps those tracts, each filled with a color that depends on percent. Use the defaults. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -713,7 +745,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-4-answer
+#| label: race-and-ethnicity-in-hennepin-county-5-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Hennepin County's Census tracts, filled in five shades of blue by percent Black, in five bins from 0 - 19 to 80 - 100. Nearly every tract is in the lightest bin, and the few darker tracts cluster in the east of the county."
 hennepin_race |>
@@ -726,17 +758,51 @@ hennepin_race |>
 
 You'll notice that **tmap** uses a classed color scheme rather than the continuous palette used by **ggplot2**, by default. In this example, data classes change every 20 percent.
 
-### Exercise 5
+### Exercise 6
 
-Replace the code in that chunk so that it counts how many tracts fall in each of the map's five classes of percent Black: 0 up to 20, 20 up to 40, and so on. Render.
+Replace the code in that chunk so that, for the same tracts, it draws a histogram of percent Black, with bars 5 percentage points wide that start at 0. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-6
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that, for the same tracts, it draws a histogram of percent Black, with bars 5 percentage points wide that start at 0. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-6-answer
+#| echo: true
+#| fig-alt: "Histogram of percent Black, on the x-axis from 0 to about 90, for Hennepin County's Census tracts, with the count of tracts on the y-axis. The tallest bar, at 0 to 5 percent, holds about 110 tracts, the bars fall steadily to the right, and a few tracts lie alone beyond 55 percent."
+hennepin_race |>
+  filter(variable == "Black") |>
+  ggplot(aes(x = percent)) +
+  geom_histogram(binwidth = 5, boundary = 0)
+```
+
+###
+
+As the histogram illustrates, most Census tracts in Hennepin County have Black populations below 20 percent. The tallest bar, from 0 to 5 percent, holds 110 tracts, and only four tracts lie beyond 55 percent.
+
+### Exercise 7
+
+Replace the code in that chunk so that it counts how many tracts fall in each of the five classes of percent Black on your first **tmap** map: 0 up to 20, 20 up to 40, and so on. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-5
+#| label: race-and-ethnicity-in-hennepin-county-7
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it counts how many tracts fall in each of the map's five classes of percent Black: 0 up to 20, 20 up to 40, and so on. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it counts how many tracts fall in each of the five classes of percent Black on your first tmap map: 0 up to 20, 20 up to 40, and so on. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -745,7 +811,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-5-answer
+#| label: race-and-ethnicity-in-hennepin-county-7-answer
 #| echo: true
 hennepin_race |>
   st_drop_geometry() |>
@@ -757,14 +823,14 @@ hennepin_race |>
 
 The lowest class holds 257 of the 329 tracts. In turn, variation within this bucket is not visible on the map given that most tracts fall into one class.
 
-### Exercise 6
+### Exercise 8
 
 Replace the code in that chunk so that it draws the map again with different classes: quantiles, in which each of five classes holds the same number of tracts. Use a sequential palette of purples. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-6
+#| label: race-and-ethnicity-in-hennepin-county-8
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it draws the map again with different classes: quantiles, in which each of five classes holds the same number of tracts. Use a sequential palette of purples. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -778,7 +844,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-6-answer
+#| label: race-and-ethnicity-in-hennepin-county-8-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Hennepin County's Census tracts, filled in five shades of purple by percent Black, in five bins from 0.00 - 3.15 to 20.67 - 87.88, with the darker shades spread across many more tracts than before. The darkest tracts form a band in the east of the county, and the large tracts in the west are the lightest."
 hennepin_race |>
@@ -798,14 +864,14 @@ hennepin_race |>
 
 Switching from the default classification scheme to quantiles reveals additional neighborhood-level heterogeneity in Hennepin County's Black population in suburban areas. However, it does mask some heterogeneity in Minneapolis as the top class now includes values ranging from 21 percent to 88 percent.
 
-### Exercise 7
+### Exercise 9
 
 Jenks natural breaks is a third way to make classes: an algorithm chooses the breaks so that the values within each class are as alike as possible. Change the map so that its five classes are made that way. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-7
+#| label: race-and-ethnicity-in-hennepin-county-9
 #| echo: false
 learnr2::question(
   "Jenks natural breaks is a third way to make classes: an algorithm chooses the breaks so that the values within each class are as alike as possible. Change the map so that its five classes are made that way. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -819,7 +885,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-7-answer
+#| label: race-and-ethnicity-in-hennepin-county-9-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Hennepin County's Census tracts, filled in five shades of purple by percent Black, in five bins from 0.00 - 9.43 to 61.26 - 87.88. Most tracts are in the two lightest bins, and the darker tracts cluster in the east of the county, with only a couple in the darkest bin."
 hennepin_race |>
@@ -841,14 +907,76 @@ hennepin_race |>
 
 The breaks now fall near 9, 21, 37, and 61 percent, so the tracts which shared the top quantile class, from 21 to 88 percent, are now split among three classes. An example single-hue palette is the "Purples" ColorBrewer palette used in the map above.
 
-### Exercise 8
+### Exercise 10
+
+Replace the code in that chunk so that it shows, for each of the five groups, the median and the maximum of `percent` across the county's tracts. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows, for each of the five groups, the median and the maximum of percent across the county's tracts. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-10-answer
+#| echo: true
+hennepin_race |>
+  st_drop_geometry() |>
+  summarize(median = median(percent), max = max(percent), .by = variable)
+```
+
+###
+
+A single choropleth map cannot effectively visualize five demographic attributes simultaneously, and creating five separate maps can be tedious. The groups also differ in scale: the median tract is 71.7 percent White but 0.394 percent Native, and no tract is more than 15.1 percent Native.
+
+### Exercise 11
+
+Replace the code in that chunk so that it shows the five tracts with the highest percent Native: the name, the Native population, the total population, and the percent of each. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-11
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the five tracts with the highest percent Native: the name, the Native population, the total population, and the percent of each. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: race-and-ethnicity-in-hennepin-county-11-answer
+#| echo: true
+hennepin_race |>
+  st_drop_geometry() |>
+  filter(variable == "Native") |>
+  slice_max(percent, n = 5) |>
+  select(NAME, value, summary_value, percent)
+```
+
+###
+
+Tract 9800 has 8 residents, so its one Native resident makes it 12.5 percent Native, second only to Tract 1259, where 741 of 4,904 residents are Native. A percent built on a handful of people can swing on a single person, yet a choropleth map colors it as boldly as a percent built on thousands.
+
+### Exercise 12
 
 Replace the code in that chunk so that it maps all five groups at once: one small map per group, all sharing one set of six quantile classes and one sequential palette of blues. Leave out the tract borders, which crowd a small map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-8
+#| label: race-and-ethnicity-in-hennepin-county-12
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it maps all five groups at once: one small map per group, all sharing one set of six quantile classes and one sequential palette of blues. Leave out the tract borders, which crowd a small map. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -862,7 +990,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-8-answer
+#| label: race-and-ethnicity-in-hennepin-county-12-answer
 #| echo: true
 #| fig-alt: "Five small choropleth maps of Hennepin County's Census tracts, one panel each for Asian, Black, Hispanic, Native, and White, filled in six shades of blue by percent, from 0.00 - 0.84 to 49.85 - 93.07. The White panel is almost entirely the darkest blue, the Native panel almost entirely the lightest, and the Asian, Black, and Hispanic panels are darker in the east of the county."
 tm_shape(hennepin_race) +
@@ -882,14 +1010,14 @@ tm_shape(hennepin_race) +
 
 The faceted maps do a good job of showing variations in each group in comparative context. However, the common legend and classification scheme used means that within-group variation is suppressed relative to the need to show consistent comparisons between groups.
 
-### Exercise 9
+### Exercise 13
 
 Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-9
+#| label: race-and-ethnicity-in-hennepin-county-13
 #| echo: false
 learnr2::question(
   "Improve the maps. Add a title, a title for the legend, and, beside the legend, a credit which names the source. Add a subtitle, as a second and smaller title, which states the main thing you learn from the maps. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -903,7 +1031,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: race-and-ethnicity-in-hennepin-county-9-answer
+#| label: race-and-ethnicity-in-hennepin-county-13-answer
 #| echo: true
 #| fig-alt: "Five small choropleth maps of Hennepin County, Minnesota's Census tracts, one panel each for Asian, Black, Hispanic, Native, and White residents, filled in six shades of blue by percent of tract, from 0.00 - 0.84 to 49.85 - 93.07. The White panel is almost entirely the darkest blue, as White residents are more than half the population in 260 of 329 tracts."
 tm_shape(hennepin_race) +

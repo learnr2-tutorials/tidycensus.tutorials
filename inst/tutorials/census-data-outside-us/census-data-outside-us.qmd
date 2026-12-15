@@ -623,12 +623,42 @@ There are also rows returned as `NA` in the dataset; this is to fill in areas th
 
 ### Exercise 4
 
-Replace the code in that chunk so that it shows the five countries with the highest fertility rates, without their geometry. Render.
+Replace the code in that chunk so that it shows the countries of `world_lex`, the rows whose `name` has no semicolon, whose `code` does not appear in `fertility_data`, with the longest life expectancy first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
 #| label: fertility-around-the-world-4
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the countries of world_lex, the rows whose name has no semicolon, whose code does not appear in fertility_data, with the longest life expectancy first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-4-answer
+#| echo: true
+world_lex |>
+  filter(!str_detect(name, ";"), !code %in% fertility_data$code) |>
+  arrange(desc(e0))
+```
+
+###
+
+There are 61 countries and areas in `world_lex` with no shape in `fertility_data`. Monaco, Singapore, Macau, and San Marino, four of the ten longest life expectancies in the last topic, are among them, and Norway is here because the map gives it the code `-99`.
+
+### Exercise 5
+
+Replace the code in that chunk so that it shows the five countries with the highest fertility rates, without their geometry. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-5
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it shows the five countries with the highest fertility rates, without their geometry. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -640,7 +670,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: fertility-around-the-world-4-answer
+#| label: fertility-around-the-world-5-answer
 #| echo: true
 fertility_data |>
   st_drop_geometry() |>
@@ -649,16 +679,181 @@ fertility_data |>
 
 ###
 
-All five are in Africa. Niger's rate of 6.9 is more than eight times that of South Korea, which at 0.8 has the lowest on the map.
+All five are in Africa, led by Niger, where a woman would have 6.9 children at 2021's birth rates.
 
-### Exercise 5
+### Exercise 6
+
+Change the code in that chunk so that it shows the five countries with the lowest fertility rates instead. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-6
+#| echo: false
+learnr2::question(
+  "Change the code in that chunk so that it shows the five countries with the lowest fertility rates instead. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-6-answer
+#| echo: true
+fertility_data |>
+  st_drop_geometry() |>
+  slice_min(tfr, n = 5)
+```
+
+###
+
+Niger's rate of 6.9 is more than eight times that of South Korea, which at 0.8 has the lowest on the map. The other four lowest are China, in East Asia, and Bosnia and Herzegovina, Albania, and Italy, in southern Europe.
+
+### Exercise 7
+
+Replace the code in that chunk so that it counts the countries whose fertility rate is 2.1 or below, above 2.1 up to 5, and above 5. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-7
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it counts the countries whose fertility rate is 2.1 or below, above 2.1 up to 5, and above 5. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-7-answer
+#| echo: true
+fertility_data |>
+  st_drop_geometry() |>
+  count(band = case_when(
+    tfr <= 2.1 ~ "2.1 or below",
+    tfr <= 5 ~ "Above 2.1 to 5",
+    tfr > 5 ~ "Above 5"
+  ))
+```
+
+###
+
+A rate of about 2.1 is called *replacement level*, because at that rate each generation has just enough children to replace itself. Of the 165 countries with a rate, 80 are at or below it, and only 11 are above 5.
+
+### Exercise 8
+
+Replace the code in that chunk so that it shows the countries with a fertility rate above 5, without their geometry, with the highest first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: fertility-around-the-world-8
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the countries with a fertility rate above 5, without their geometry, with the highest first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-8-answer
+#| echo: true
+fertility_data |>
+  st_drop_geometry() |>
+  filter(tfr > 5) |>
+  arrange(desc(tfr))
+```
+
+###
+
+Ten of the 11 are in Africa, from Niger at 6.9 down to Mauritania at 5.1. The eleventh is Afghanistan, at 5.4.
+
+### Exercise 9
+
+Replace the code in that chunk so that it makes a histogram of the fertility rate, leaving out the areas with no rate, with bars half a birth wide. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: fertility-around-the-world-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it makes a histogram of the fertility rate, leaving out the areas with no rate, with bars half a birth wide. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-9-answer
+#| echo: true
+#| fig-alt: "Histogram of tfr, the total fertility rate, on the x-axis from about 1 to 7, with the count of countries on the y-axis. The tallest bar, at 1.5, holds 50 countries, and the bars to its right shrink into a long tail of a few countries each, out to 7."
+fertility_data |>
+  drop_na(tfr) |>
+  ggplot(aes(x = tfr)) +
+  geom_histogram(binwidth = 0.5)
+```
+
+###
+
+The tallest bar, from 1.25 to 1.75 births per woman, holds 50 countries, below replacement level. To its right, the bars fall away into a tail that reaches Niger, at 6.9.
+
+### Exercise 10
+
+Replace the code in that chunk so that it joins each country's life expectancy from `world_lex` to `fertility_data`, without the geometry, and plots life expectancy against fertility rate, one point per country, leaving out the countries missing either value. Render.
+
+Take a screenshot of the plot in your rendered page and paste it below.
+
+```{r}
+#| label: fertility-around-the-world-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it joins each country's life expectancy from world_lex to fertility_data, without the geometry, and plots life expectancy against fertility rate, one point per country, leaving out the countries missing either value. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  type = "reflection",
+  allow_image = TRUE,
+  allow_text = FALSE,
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: fertility-around-the-world-10-answer
+#| echo: true
+#| fig-alt: "Scatter plot of life expectancy at birth, e0, on the y-axis, against total fertility rate, tfr, on the x-axis, one point per country. The points fall from upper left to lower right: countries with low fertility live longest, and every country above 5 births per woman has a life expectancy below 70."
+fertility_data |>
+  st_drop_geometry() |>
+  inner_join(select(world_lex, code, e0), by = "code") |>
+  drop_na(tfr, e0) |>
+  ggplot(aes(x = tfr, y = e0)) +
+  geom_point()
+```
+
+###
+
+Each of the 80 countries at or below 2.1 births per woman has a life expectancy of at least 66.9 years, and none of the 11 above 5 reaches 70. Lesotho, the lowest point at 49.7 years, has a rate of only 2.7, so the pattern has exceptions.
+
+### Exercise 11
 
 Replace the code in that chunk so that it maps `fertility_data`, with each country filled by its fertility rate. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: fertility-around-the-world-5
+#| label: fertility-around-the-world-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it maps fertility_data, with each country filled by its fertility rate. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -672,7 +867,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: fertility-around-the-world-5-answer
+#| label: fertility-around-the-world-11-answer
 #| echo: true
 #| fig-alt: "Choropleth world map in longitude and latitude, with countries filled in shades of blue by total fertility rate, tfr, from 1 to about 7, and lighter blue for higher rates. The lightest countries are in Africa, most of the rest of the world is dark, and the United States, Antarctica, and a few other areas are gray with no rate."
 ggplot(fertility_data, aes(fill = tfr)) +
@@ -683,14 +878,14 @@ ggplot(fertility_data, aes(fill = tfr)) +
 
 The data returned can be mapped with `geom_sf()` from ggplot2 or any other mapping tool introduced in this book. The gray shapes are the 12 rows with no rate, and the United States, France, Norway, and Antarctica are the easiest to find.
 
-### Exercise 6
+### Exercise 12
 
 Specifying a suitable map projection with `coord_sf()` for the whole world - like the Robinson projection used below - is recommended. Change the map to the Robinson projection, whose code is `ESRI:54030`. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: fertility-around-the-world-6
+#| label: fertility-around-the-world-12
 #| echo: false
 learnr2::question(
   "Specifying a suitable map projection with coord_sf() for the whole world - like the Robinson projection used below - is recommended. Change the map to the Robinson projection, whose code is ESRI:54030. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -704,7 +899,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: fertility-around-the-world-6-answer
+#| label: fertility-around-the-world-12-answer
 #| echo: true
 #| fig-alt: "Choropleth world map in a curved projection with an oval outline, with countries filled in shades of blue by total fertility rate, tfr, from 1 to about 7, and lighter blue for higher rates. As before, the highest rates are in Africa, and the United States and Antarctica are gray with no rate."
 ggplot(fertility_data, aes(fill = tfr)) +
@@ -716,14 +911,14 @@ ggplot(fertility_data, aes(fill = tfr)) +
 
 While the same methods *can* be applied to the global data returned by `get_idb()`, the Web Mercator projection used by the Leaflet library is not ideal for world maps as it inflates the area of countries near the poles relative to countries near the Equator. In turn, it is preferable to turn to other interactive charting libraries such as **ggiraph**.
 
-### Exercise 7
+### Exercise 13
 
 Improve the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: fertility-around-the-world-7
+#| label: fertility-around-the-world-13
 #| echo: false
 learnr2::question(
   "Improve the map. Give it a minimal theme. Use a viridis palette with a light gray for the areas with no rate, draw thin white borders, and add a title, a legend title, and a caption that names the source and says what the gray areas are. Add a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -737,7 +932,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: fertility-around-the-world-7-answer
+#| label: fertility-around-the-world-13-answer
 #| echo: true
 #| fig-alt: "Choropleth world map in a curved projection, with countries filled on a viridis scale from dark purple at 1 to yellow near 7 births per woman, and gray for areas with no rate, including the United States, France, and Norway. Ten of the eleven countries above five births per woman are in Africa, where the green and yellow countries are concentrated."
 ggplot(fertility_data, aes(fill = tfr)) +

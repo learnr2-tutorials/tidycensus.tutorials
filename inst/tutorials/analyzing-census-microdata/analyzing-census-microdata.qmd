@@ -788,7 +788,7 @@ The Census Bureau recommends using the *Successive Difference Replication* metho
 
 ### Exercise 4
 
-Add a new chunk that uses **srvyr** to count the households that `ms_hh_svy` stands for, with the standard error of that count. Render.
+Add a new chunk that shows, for each household in `ms_hh_replicate`, its `SERIALNO`, its household weight, `WGTP`, and its first five replicate weights, `WGTP1` to `WGTP5`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -796,7 +796,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: margins-of-error-from-replicate-weights-4
 #| echo: false
 learnr2::question(
-  "Add a new chunk that uses srvyr to count the households that ms_hh_svy stands for, with the standard error of that count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk that shows, for each household in ms_hh_replicate, its SERIALNO, its household weight, WGTP, and its first five replicate weights, WGTP1 to WGTP5. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -807,6 +807,35 @@ learnr2::question(
 ```{r}
 #| label: margins-of-error-from-replicate-weights-4-answer
 #| echo: true
+ms_hh_replicate |>
+  select(SERIALNO, WGTP, WGTP1:WGTP5)
+```
+
+###
+
+All 80 household replicate weights are included in the dataset. The first household stands for 45 households under `WGTP`, but for 16, 39, 39, 49, and 39 under the first five replicate weights.
+
+### Exercise 5
+
+Replace the code in that chunk so that it uses **srvyr** to count the households that `ms_hh_svy` stands for, with the standard error of that count. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it uses srvyr to count the households that ms_hh_svy stands for, with the standard error of that count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-5-answer
+#| echo: true
 ms_hh_svy |>
   survey_count()
 ```
@@ -815,7 +844,7 @@ ms_hh_svy |>
 
 srvyr's `survey_*()` family of functions automatically calculates standard errors around tabulated estimates using tidyverse-equivalent functions. The count is the 303,644 you got by summing `WGTP`, and it now has a standard error of 6,689.
 
-### Exercise 5
+### Exercise 6
 
 To convert standard errors to *margins of error* around the derived PUMS estimates, analysts should multiply the standard errors by the following coefficients:
 
@@ -830,7 +859,7 @@ Add a column, `n_moe`, with the margin of error of the count at a 90 percent con
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-5
+#| label: margins-of-error-from-replicate-weights-6
 #| echo: false
 learnr2::question(
   "To convert standard errors to *margins of error* around the derived PUMS estimates, analysts should multiply the standard errors by the following coefficients: - 90 percent confidence level: 1.645 - 95 percent confidence level: 1.96 - 99 percent confidence level: 2.576 Add a column, n_moe, with the margin of error of the count at a 90 percent confidence level, the level the Census Bureau uses for its published margins. Below that table, print ms_acs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -842,7 +871,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-5-answer
+#| label: margins-of-error-from-replicate-weights-6-answer
 #| echo: true
 ms_hh_svy |>
   survey_count() |>
@@ -855,14 +884,43 @@ ms_acs
 
 Your estimate from the PUMS is 303,644, give or take 11,004, and the published estimate is 306,626, give or take 10,274. Each estimate lies inside the other's margin, and the PUMS margin is the wider one because the PUMS is a subset of the full ACS sample.
 
-### Exercise 6
+### Exercise 7
+
+Replace the code in that chunk so that it uses **srvyr** to count the households that `ms_hh_svy` stands for in each combination of PUMA and household type, using the recoded household type, `HHT_label`, with the standard error of each count. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-7
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it uses srvyr to count the households that ms_hh_svy stands for in each combination of PUMA and household type, using the recoded household type, HHT_label, with the standard error of each count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-7-answer
+#| echo: true
+ms_hh_svy |>
+  survey_count(PUMA, HHT_label)
+```
+
+###
+
+The `survey_count()` function returns tabulations for each household type by PUMA in Mississippi along with the estimate's standard error. The 6,972 female-headed family households in PUMA `00100` have a standard error of 1,338, which is 19 percent of the count, while the statewide count's standard error is 2 percent of it.
+
+### Exercise 8
 
 Replace the code in that chunk. Starting from `ms_hh_svy`, keep only the unmarried Black households, as you did for the map. For each PUMA, estimate the proportion of households whose gross rent is 40 percent or more of income, with its standard error, and add a column, `moe`, with the margin of error at a 90 percent confidence level. Show the highest proportion first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-6
+#| label: margins-of-error-from-replicate-weights-8
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk. Starting from ms_hh_svy, keep only the unmarried Black households, as you did for the map. For each PUMA, estimate the proportion of households whose gross rent is 40 percent or more of income, with its standard error, and add a column, moe, with the margin of error at a 90 percent confidence level. Show the highest proportion first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -874,7 +932,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-6-answer
+#| label: margins-of-error-from-replicate-weights-8-answer
 #| echo: true
 ms_hh_svy |>
   filter(HISP == "01", RAC1P == "2", HHT != "1") |>
@@ -888,14 +946,50 @@ ms_hh_svy |>
 
 PUMA `02001`, around Gulfport, is 68 percent give or take 19.5 points, and PUMA `01101`, the cities of Jackson and Clinton, is 45.5 percent give or take 9.5, so the data cannot say which is higher. For analysis of subpopulations, `srvyr::filter()` works like `survey::subset()` for appropriate standard error estimation.
 
-### Exercise 7
+### Exercise 9
+
+Add to that chunk a column, `rows`, with the number of rows in the microdata behind each PUMA's estimate, and show the widest margin of error first instead. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-9
+#| echo: false
+learnr2::question(
+  "Add to that chunk a column, rows, with the number of rows in the microdata behind each PUMA's estimate, and show the widest margin of error first instead. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-9-answer
+#| echo: true
+ms_hh_svy |>
+  filter(HISP == "01", RAC1P == "2", HHT != "1") |>
+  group_by(PUMA) |>
+  summarize(
+    rows = unweighted(n()),
+    prop_above_40 = survey_mean(GRPIP >= 40)
+  ) |>
+  mutate(moe = prop_above_40_se * 1.645) |>
+  arrange(desc(moe))
+```
+
+###
+
+PUMA `01900`, with 13 rows, has the widest margin, 26.2 points, and PUMA `00800`, with 120, has the narrowest, 8.2 points. The fewer the rows behind an estimate, the wider its margin tends to be, and every PUMA on your map rests on 145 rows or fewer.
+
+### Exercise 10
 
 Replace the code in that chunk. Starting from `ms_hh_svy`, make the `race_ethnicity` and `married` columns as you did in the last topic, and leave out the Other households. For each combination of the two, estimate the proportion of households whose gross rent is 40 percent or more of income, with its standard error, and add a column, `prop_above_40_moe`, with the margin of error at a 90 percent confidence level. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-7
+#| label: margins-of-error-from-replicate-weights-10
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk. Starting from ms_hh_svy, make the race_ethnicity and married columns as you did in the last topic, and leave out the Other households. For each combination of the two, estimate the proportion of households whose gross rent is 40 percent or more of income, with its standard error, and add a column, prop_above_40_moe, with the margin of error at a 90 percent confidence level. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -907,7 +1001,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-7-answer
+#| label: margins-of-error-from-replicate-weights-10-answer
 #| echo: true
 ms_hh_svy |>
   mutate(
@@ -929,14 +1023,61 @@ ms_hh_svy |>
 
 The derived estimates are the same as before, but the **srvyr** workflow also returns standard errors. The two Hispanic groups, with 38 and 68 rows, have standard errors of 6 and 7 percentage points, at least twice those of any other group.
 
-### Exercise 8
+### Exercise 11
+
+Add to that chunk two columns, `lower` and `upper`, which are the proportion minus and plus its margin of error. Show only the two group columns, the proportion, `lower`, and `upper`, with the highest proportion first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-11
+#| echo: false
+learnr2::question(
+  "Add to that chunk two columns, lower and upper, which are the proportion minus and plus its margin of error. Show only the two group columns, the proportion, lower, and upper, with the highest proportion first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-from-replicate-weights-11-answer
+#| echo: true
+ms_hh_svy |>
+  mutate(
+    race_ethnicity = case_when(
+      HISP != "01" ~ "Hispanic",
+      RAC1P == "1" ~ "White",
+      RAC1P == "2" ~ "Black",
+      .default = "Other"
+    ),
+    married = if_else(HHT == "1", "Married", "Not married")
+  ) |>
+  filter(race_ethnicity != "Other") |>
+  group_by(race_ethnicity, married) |>
+  summarize(prop_above_40 = survey_mean(GRPIP >= 40)) |>
+  mutate(
+    prop_above_40_moe = prop_above_40_se * 1.645,
+    lower = prop_above_40 - prop_above_40_moe,
+    upper = prop_above_40 + prop_above_40_moe
+  ) |>
+  select(race_ethnicity, married, prop_above_40, lower, upper) |>
+  arrange(desc(prop_above_40))
+```
+
+###
+
+The interval for unmarried Hispanic householders, 22.0 to 45.7 percent, holds the estimates of both other unmarried groups, so the data cannot say whether it is above or below either. The married Hispanic interval is the widest of all, from 3.5 to 23.9 percent.
+
+### Exercise 12
 
 Add to that chunk, so that it plots the six estimates instead of printing them: one point per group, labeled with its race/ethnicity and marital status, the highest proportion at the top, and an error bar that shows each margin of error. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-8
+#| label: margins-of-error-from-replicate-weights-12
 #| echo: false
 learnr2::question(
   "Add to that chunk, so that it plots the six estimates instead of printing them: one point per group, labeled with its race/ethnicity and marital status, the highest proportion at the top, and an error bar that shows each margin of error. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -950,7 +1091,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-8-answer
+#| label: margins-of-error-from-replicate-weights-12-answer
 #| echo: true
 #| fig-alt: "Dot plot with error bars of the proportion of renter households paying 40 percent or more of income in rent, on the x-axis, for six groups of race or ethnicity and marital status in Mississippi, on the y-axis. The three unmarried groups sit well to the right of the three married groups, and the two Hispanic groups have the widest error bars."
 ms_hh_svy |>
@@ -981,14 +1122,14 @@ ms_hh_svy |>
 
 The plot effectively represents the uncertainty associated with estimates for the relatively small Hispanic population in Mississippi. The bar for unmarried Hispanic householders runs from 22 percent to 46 percent.
 
-### Exercise 9
+### Exercise 13
 
 Improve the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-9
+#| label: margins-of-error-from-replicate-weights-13
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Show the proportions as percentages, and add a title, axis labels, and a caption which names the source and says what the bars are. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1002,7 +1143,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-from-replicate-weights-9-answer
+#| label: margins-of-error-from-replicate-weights-13-answer
 #| echo: true
 #| fig-alt: "Dot plot with error bars of the percent of renter households in Mississippi paying 40 percent or more of income in gross rent, on the x-axis, for six groups by race or ethnicity and marital status, on the y-axis, with bars showing 90 percent margins of error. Unmarried renters are burdened most, with Black unmarried renters highest at about 40%, and the Hispanic estimates are least certain, with the widest bars."
 ms_hh_svy |>

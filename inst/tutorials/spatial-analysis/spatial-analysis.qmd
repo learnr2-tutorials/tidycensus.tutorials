@@ -754,7 +754,7 @@ The cartographic boundary files which **tidycensus** returns are clipped to the 
 
 ### Exercise 5
 
-Add a new chunk that uses **spdep** to find the neighbors of every tract in `dallas_tracts`. Use queen's case contiguity, in which two polygons are neighbors if they share at least one point of their borders. Save the result as `neighbors`, and print a summary of it. Render.
+Add a new chunk that shows the five tracts of `dallas_tracts` with the highest median age, with each tract's name, estimate, and margin of error. Show only those three columns, not the geometry. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -762,7 +762,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: age-clusters-in-dallas-county-5
 #| echo: false
 learnr2::question(
-  "Add a new chunk that uses spdep to find the neighbors of every tract in dallas_tracts. Use queen's case contiguity, in which two polygons are neighbors if they share at least one point of their borders. Save the result as neighbors, and print a summary of it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk that shows the five tracts of dallas_tracts with the highest median age, with each tract's name, estimate, and margin of error. Show only those three columns, not the geometry. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -773,6 +773,37 @@ learnr2::question(
 ```{r}
 #| label: age-clusters-in-dallas-county-5-answer
 #| echo: true
+dallas_tracts |>
+  st_drop_geometry() |>
+  slice_max(estimate, n = 5) |>
+  select(NAME, estimate, moe)
+```
+
+###
+
+Given Tobler's first law of geography, we tend to expect that most geographic phenomena exhibit some degree of spatial clustering. The oldest tract, 78.01, has a median age of 61.2, and tracts 77.01 and 76.05 are also in the top five.
+
+### Exercise 6
+
+Replace the code in that chunk so that it uses **spdep** to find the neighbors of every tract in `dallas_tracts`. Use queen's case contiguity, in which two polygons are neighbors if they share at least one point of their borders. Save the result as `neighbors`, and print a summary of it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-clusters-in-dallas-county-6
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it uses spdep to find the neighbors of every tract in dallas_tracts. Use queen's case contiguity, in which two polygons are neighbors if they share at least one point of their borders. Save the result as neighbors, and print a summary of it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-clusters-in-dallas-county-6-answer
+#| echo: true
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
 
 summary(neighbors)
@@ -782,17 +813,78 @@ summary(neighbors)
 
 Exploratory spatial data analysis relies on the concept of a *neighborhood*, which is a representation of how a given geographic feature (e.g. a given point, line, or polygon) interrelates with other features nearby. Your tracts have 6.37 neighbors on average, but a tract on the county line has neighbors in the next county which this list leaves out, a problem known as an *edge effect*.
 
-### Exercise 6
+### Exercise 7
 
-In that chunk, turn `neighbors` into row-standardized spatial weights, in which the weights of the neighbors of each tract sum to 1. Save them as `weights`. Use them to compute the spatial lag of median age: for each tract, the average of the median ages of its neighbors. Replace the summary with a scatterplot of the median age of each tract against its spatial lag, with a red line where the two are equal. Render.
+In that chunk, replace the summary with the row numbers of the neighbors of the tract in the first row of `dallas_tracts`. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-clusters-in-dallas-county-7
+#| echo: false
+learnr2::question(
+  "In that chunk, replace the summary with the row numbers of the neighbors of the tract in the first row of dallas_tracts. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-clusters-in-dallas-county-7-answer
+#| echo: true
+neighbors <- poly2nb(dallas_tracts, queen = TRUE)
+
+neighbors[[1]]
+```
+
+###
+
+We use the argument `queen = TRUE` to request queen's case neighbors explicitly (though this is the function default). The tract in row 1 has seven neighbors, in rows 45, 85, 264, 299, 322, 357, and 416.
+
+### Exercise 8
+
+Turn `neighbors` into row-standardized spatial weights, in which the weights of the neighbors of each tract sum to 1. Save them as `weights`. Replace the row numbers with the weights of the neighbors of the tract in the first row. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-clusters-in-dallas-county-8
+#| echo: false
+learnr2::question(
+  "Turn neighbors into row-standardized spatial weights, in which the weights of the neighbors of each tract sum to 1. Save them as weights. Replace the row numbers with the weights of the neighbors of the tract in the first row. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-clusters-in-dallas-county-8-answer
+#| echo: true
+neighbors <- poly2nb(dallas_tracts, queen = TRUE)
+weights <- nb2listw(neighbors, style = "W")
+
+weights$weights[[1]]
+```
+
+###
+
+Spatial weights define how metrics associated with a feature's neighbors should be weighted. The tract in row 1 has seven neighbors, so each gets the weight 0.1428571, which is 1/7.
+
+### Exercise 9
+
+In that chunk, use `weights` to compute the spatial lag of median age: for each tract, the average of the median ages of its neighbors. Replace the weights with a scatterplot of the median age of each tract against its spatial lag, with a red line where the two are equal. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: age-clusters-in-dallas-county-6
+#| label: age-clusters-in-dallas-county-9
 #| echo: false
 learnr2::question(
-  "In that chunk, turn neighbors into row-standardized spatial weights, in which the weights of the neighbors of each tract sum to 1. Save them as weights. Use them to compute the spatial lag of median age: for each tract, the average of the median ages of its neighbors. Replace the summary with a scatterplot of the median age of each tract against its spatial lag, with a red line where the two are equal. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "In that chunk, use weights to compute the spatial lag of median age: for each tract, the average of the median ages of its neighbors. Replace the weights with a scatterplot of the median age of each tract against its spatial lag, with a red line where the two are equal. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -803,7 +895,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-clusters-in-dallas-county-6-answer
+#| label: age-clusters-in-dallas-county-9-answer
 #| echo: true
 #| fig-alt: "Scatterplot of the spatial lag of median age, the average of each tract's neighbors, on the y-axis, against the tract's own median age, on the x-axis, with a red line where the two are equal. The points slope upward, so tracts with older residents tend to have older neighbors, though the lags spread less widely than the tracts' own ages."
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
@@ -825,14 +917,14 @@ dallas_tracts |>
 
 The scatterplot suggests a positive correlation between the ACS estimate and its spatial lag, representative of spatial autocorrelation in the data. The correlation is 0.49: a tract of older residents tends to have neighbors with older residents.
 
-### Exercise 7
+### Exercise 10
 
 Replace the scatterplot with a test of global spatial autocorrelation: Moran's *I* for the median age of the tracts, computed with `weights`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: age-clusters-in-dallas-county-7
+#| label: age-clusters-in-dallas-county-10
 #| echo: false
 learnr2::question(
   "Replace the scatterplot with a test of global spatial autocorrelation: Moran's I for the median age of the tracts, computed with weights. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -844,7 +936,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-clusters-in-dallas-county-7-answer
+#| label: age-clusters-in-dallas-county-10-answer
 #| echo: true
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
 weights <- nb2listw(neighbors, style = "W")
@@ -856,17 +948,52 @@ moran.test(dallas_tracts$estimate, weights)
 
 The most common method used for spatial autocorrelation evaluation is Moran's $I$, which can be interpreted similar to a correlation coefficient but for the relationship between observations and their neighbors. As the statistic is positive, it suggests that our data are *spatially clustered*; a negative statistic would suggest spatial uniformity.
 
-### Exercise 8
+### Exercise 11
 
-Moran's *I* says that median age clusters, but not where. The local Gi\* statistic gives every tract a z-score, which compares the tract and its neighbors with the county as a whole. In that chunk, replace `weights` with `localg_weights`: row-standardized weights in which each tract also counts as its own neighbor. Replace the test with a map of the tracts filled by their Gi\* z-scores, using a palette that runs from blue for low values to red for high values. Render.
+Moran's *I* says that median age clusters, but not where. The local Gi\* statistic gives every tract a z-score, which compares the tract and its neighbors with the county as a whole. In that chunk, replace `weights` with `localg_weights`: row-standardized weights in which each tract also counts as its own neighbor. Replace the test with the five tracts with the highest Gi\* z-scores, with each tract's name, median age, and z-score. Show only those three columns, not the geometry. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-clusters-in-dallas-county-11
+#| echo: false
+learnr2::question(
+  "Moran's I says that median age clusters, but not where. The local Gi* statistic gives every tract a z-score, which compares the tract and its neighbors with the county as a whole. In that chunk, replace weights with localg_weights: row-standardized weights in which each tract also counts as its own neighbor. Replace the test with the five tracts with the highest Gi* z-scores, with each tract's name, median age, and z-score. Show only those three columns, not the geometry. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-clusters-in-dallas-county-11-answer
+#| echo: true
+neighbors <- poly2nb(dallas_tracts, queen = TRUE)
+localg_weights <- nb2listw(include.self(neighbors))
+
+dallas_tracts |>
+  st_drop_geometry() |>
+  mutate(localG = as.numeric(localG(estimate, localg_weights))) |>
+  slice_max(localG, n = 5) |>
+  select(NAME, estimate, localG)
+```
+
+###
+
+Results are returned as z-scores, and implemented in the `localG()` function in **spdep**. Tract 77.02 has the highest z-score, about 7.5, although its median age of 54.8 is not among the five oldest, because a tract scores high when it and its neighbors are old together.
+
+### Exercise 12
+
+Replace the table with a map of the tracts filled by their Gi\* z-scores, using a palette that runs from blue for low values to red for high values. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: age-clusters-in-dallas-county-8
+#| label: age-clusters-in-dallas-county-12
 #| echo: false
 learnr2::question(
-  "Moran's I says that median age clusters, but not where. The local Gi* statistic gives every tract a z-score, which compares the tract and its neighbors with the county as a whole. In that chunk, replace weights with localg_weights: row-standardized weights in which each tract also counts as its own neighbor. Replace the test with a map of the tracts filled by their Gi* z-scores, using a palette that runs from blue for low values to red for high values. Render. Take a screenshot of the map in your rendered page and paste it below.",
+  "Replace the table with a map of the tracts filled by their Gi* z-scores, using a palette that runs from blue for low values to red for high values. Render. Take a screenshot of the map in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -877,7 +1004,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-clusters-in-dallas-county-8-answer
+#| label: age-clusters-in-dallas-county-12-answer
 #| echo: true
 #| fig-alt: "Choropleth map of Census tracts, with no axes, filled on a diverging scale by the local Gi* statistic for median age, from blue below -2.5 through pale yellow near 0 to red at 7.5. A tight cluster of red and orange tracts sits in the upper middle of the map, and the darkest blue tracts form patches to the west and southeast of the center."
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)
@@ -896,14 +1023,14 @@ dallas_tracts |>
 
 Local measures of spatial autocorrelation disaggregate global results to identify "hot spots" of similar values within a given spatial dataset. The z-scores run from -3.8 to 7.5, and the deepest red is north of downtown Dallas.
 
-### Exercise 9
+### Exercise 13
 
 Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render.
 
 Take a screenshot of the map in your rendered page and paste it below.
 
 ```{r}
-#| label: age-clusters-in-dallas-county-9
+#| label: age-clusters-in-dallas-county-13
 #| echo: false
 learnr2::question(
   "Improve the map. A z-score beyond 2.576 in either direction is significant at the 1% level. Sort the tracts into three groups: a high cluster at 2.576 or above, a low cluster at -2.576 or below, and the rest, which are not significant. Fill the three groups with red, blue, and grey, and give the tracts thin, pale borders. Add a title, a caption which names the source and the method, and a subtitle which states the main thing you learn from the map. Render. Take a screenshot of the map in your rendered page and paste it below.",
@@ -917,7 +1044,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-clusters-in-dallas-county-9-answer
+#| label: age-clusters-in-dallas-county-13-answer
 #| echo: true
 #| fig-alt: "Map of Dallas County, Texas's Census tracts, with no axes, filled red for high clusters of median age, blue for low clusters, and gray for tracts that are not significant at the 1% level. Tracts with older residents cluster north of downtown Dallas, and tracts with younger residents to its west and southeast."
 neighbors <- poly2nb(dallas_tracts, queen = TRUE)

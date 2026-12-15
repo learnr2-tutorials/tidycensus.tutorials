@@ -711,7 +711,7 @@ In many cases, the margins of error exceed their corresponding estimates. Variab
 
 ### Exercise 4
 
-Replace the code in that chunk so that it counts, across every tract in `salt_lake`, the rows in which the margin of error is larger than the estimate. Render.
+Add two columns to that table: `lower`, the estimate minus its margin of error, and `upper`, the estimate plus its margin of error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -719,7 +719,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: margins-of-error-in-salt-lake-county-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it counts, across every tract in salt_lake, the rows in which the margin of error is larger than the estimate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add two columns to that table: lower, the estimate minus its margin of error, and upper, the estimate plus its margin of error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -731,6 +731,37 @@ learnr2::question(
 #| label: margins-of-error-in-salt-lake-county-4-answer
 #| echo: true
 salt_lake |>
+  filter(GEOID == "49035100100") |>
+  select(-NAME) |>
+  mutate(lower = estimate - moe, upper = estimate + moe)
+```
+
+###
+
+Ten of the twelve lower bounds fall below zero, which no count of people can do. Women age 75 to 79, `B01001_047`, run from -45 to 291, a range of 336 people around an estimate of 123.
+
+### Exercise 5
+
+Replace the code in that chunk so that it counts, across every tract in `salt_lake`, the rows in which the margin of error is larger than the estimate. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it counts, across every tract in salt_lake, the rows in which the margin of error is larger than the estimate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-5-answer
+#| echo: true
+salt_lake |>
   count(moe > estimate)
 ```
 
@@ -738,7 +769,66 @@ salt_lake |>
 
 The margin of error is larger than the estimate in 1,576 of the 3,012 rows, more than half. This can make ACS data for small geographies problematic for planning and analysis purposes.
 
-### Exercise 5
+### Exercise 6
+
+Replace the code in that chunk so that it keeps only the rows of `salt_lake` whose estimate is zero, and counts how often each margin of error appears among them. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-6
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it keeps only the rows of salt_lake whose estimate is zero, and counts how often each margin of error appears among them. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-6-answer
+#| echo: true
+salt_lake |>
+  filter(estimate == 0) |>
+  count(moe)
+```
+
+###
+
+Of the 3,012 rows, 523 have an estimate of zero, and each still has a margin of error, 12 or 17. These zeros make up a third of the 1,576 rows whose margin of error is larger than the estimate.
+
+### Exercise 7
+
+Replace the code in that chunk so that it shows, for each of the 12 variables, the proportion of tracts in which the margin of error is larger than the estimate. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-7
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows, for each of the 12 variables, the proportion of tracts in which the margin of error is larger than the estimate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-7-answer
+#| echo: true
+salt_lake |>
+  summarize(prop = mean(moe > estimate), .by = variable)
+```
+
+###
+
+In many cases, the split-apply-combine model of data analysis will be useful to analysts as they make sense of patterns and trends found in Census data. Split by variable, the oldest age bands fare worst: the margin of error is larger than the estimate in 80.1 percent of tracts for men age 85 and up, `B01001_025`, but in 31.5 percent for men age 70 to 74, `B01001_022`.
+
+### Exercise 8
 
 A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which **tidycensus** can calculate.
 
@@ -747,7 +837,7 @@ Replace the code in that chunk so that it aggregates `salt_lake`. Label each var
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-5
+#| label: margins-of-error-in-salt-lake-county-8
 #| echo: false
 learnr2::question(
   "A potential solution to large margins of error for small estimates in the ACS is to aggregate data upwards until a satisfactory margin of error to estimate ratio is reached. A sum of estimates needs a margin of error of its own, which tidycensus can calculate. Replace the code in that chunk so that it aggregates salt_lake. Label each variable Male (B01001_020 through B01001_025) or Female in a column named sex. Then, for each tract and sex, add up the estimates as sum_est and calculate the margin of error around that sum as sum_moe. The calculation needs the estimates as well as their margins of error, so give it both. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -759,7 +849,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-5-answer
+#| label: margins-of-error-in-salt-lake-county-8-answer
 #| echo: true
 salt_lake |>
   mutate(sex = case_when(
@@ -775,14 +865,14 @@ salt_lake |>
 
 The margins of error relative to their estimates are now much more reasonable than in the disaggregated data. The men of tract `49035100100` have become one estimate of 64 with a margin of error of about 34, though the women of that tract, at 165 give or take 171, show that a single noisy row can still spoil a sum.
 
-### Exercise 6
+### Exercise 9
 
 Replace the code in that chunk so that, after aggregating, it counts the rows in which the new margin of error is larger than the new estimate. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-6
+#| label: margins-of-error-in-salt-lake-county-9
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that, after aggregating, it counts the rows in which the new margin of error is larger than the new estimate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -794,7 +884,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-6-answer
+#| label: margins-of-error-in-salt-lake-county-9-answer
 #| echo: true
 salt_lake |>
   mutate(sex = case_when(
@@ -811,14 +901,87 @@ salt_lake |>
 
 The margin of error is larger than the estimate in 41 of the 502 groups, or 8 percent, down from 52 percent of the rows you started with. **tidycensus** has matching functions for a derived product, a derived ratio, and a derived proportion, each using a formula the Census Bureau publishes.
 
-### Exercise 7
+### Exercise 10
+
+Replace the code in that chunk so that, after aggregating, it shows only the groups whose margin of error is still larger than the estimate, with the smallest estimate first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that, after aggregating, it shows only the groups whose margin of error is still larger than the estimate, with the smallest estimate first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-10-answer
+#| echo: true
+salt_lake |>
+  mutate(sex = case_when(
+    str_sub(variable, start = -2) < "26" ~ "Male",
+    TRUE ~ "Female"
+  )) |>
+  summarize(sum_est = sum(estimate),
+            sum_moe = moe_sum(moe, estimate),
+            .by = c(GEOID, sex)) |>
+  filter(sum_moe > sum_est) |>
+  arrange(sum_est)
+```
+
+###
+
+For small geographies or small populations, margins of error can get quite large, in some cases exceeding their corresponding estimates. None of these 41 groups has an estimate above 268, and 8 are zero, among them both sexes in tracts `49035980000` and `49035980100`, which the Census Bureau numbers in the 9800s to mark special land-use areas.
+
+### Exercise 11
+
+Replace the code in that chunk so that, after aggregating, it shows the five groups with the largest estimates. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-11
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that, after aggregating, it shows the five groups with the largest estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: margins-of-error-in-salt-lake-county-11-answer
+#| echo: true
+salt_lake |>
+  mutate(sex = case_when(
+    str_sub(variable, start = -2) < "26" ~ "Male",
+    TRUE ~ "Female"
+  )) |>
+  summarize(sum_est = sum(estimate),
+            sum_moe = moe_sum(moe, estimate),
+            .by = c(GEOID, sex)) |>
+  slice_max(sum_est, n = 5)
+```
+
+###
+
+The largest group, 1,002 women age 65 and up in tract `49035113010`, has a margin of error of 244, about a quarter of its estimate. A bigger sum carries a bigger margin of error, but a smaller one relative to its size.
+
+### Exercise 12
 
 Replace the code in that chunk so that it plots the aggregated data: one point for each combination of tract and sex, with the summed estimate on the x-axis and its margin of error on the y-axis. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-7
+#| label: margins-of-error-in-salt-lake-county-12
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it plots the aggregated data: one point for each combination of tract and sex, with the summed estimate on the x-axis and its margin of error on the y-axis. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -832,7 +995,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-7-answer
+#| label: margins-of-error-in-salt-lake-county-12-answer
 #| echo: true
 #| fig-alt: "Scatterplot of the summed margin of error, sum_moe on the y-axis, against the summed estimate, sum_est on the x-axis, for each tract and sex group. The margin of error rises with the estimate but stays well below it for most points, which fan out from the origin up to estimates near 1000."
 salt_lake |>
@@ -851,14 +1014,14 @@ salt_lake |>
 
 Each of the 502 points is the men, or the women, age 65 and up in one tract, drawn with the default 90 percent margin of error. A stricter margin of error will increase the size of the MOE relative to its estimate.
 
-### Exercise 8
+### Exercise 13
 
 Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-8
+#| label: margins-of-error-in-salt-lake-county-13
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Add a dashed line along which the margin of error equals the estimate, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -872,7 +1035,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: margins-of-error-in-salt-lake-county-8-answer
+#| label: margins-of-error-in-salt-lake-county-13-answer
 #| echo: true
 #| fig-alt: "Scatterplot of the margin of error, on the y-axis, against the estimate, on the x-axis, for residents age 65 and up by sex in Salt Lake County's Census tracts, with a dashed line where the two are equal. With the age bands summed, the margin of error exceeds the estimate, above the dashed line, for 41 of 502 groups, down from 1,576 of 3,012 rows before."
 salt_lake |>

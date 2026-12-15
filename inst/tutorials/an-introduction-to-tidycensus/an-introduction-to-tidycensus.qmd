@@ -408,12 +408,73 @@ For states with larger Mexican-born populations like Arizona, California, and Co
 
 ### Exercise 8
 
+Replace the code in that chunk so that it shows the five states with the fewest residents born in Mexico, using the 5-year estimates, with each state's name, estimate, and margin of error. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: mexican-born-residents-by-state-8
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the five states with the fewest residents born in Mexico, using the 5-year estimates, with each state's name, estimate, and margin of error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: mexican-born-residents-by-state-8-answer
+#| echo: true
+born_in_mexico |>
+  slice_min(estimate, n = 5) |>
+  select(NAME, estimate, moe)
+```
+
+###
+
+Maine has the fewest, 705, with a margin of error of 191. All five of these states are missing from the 1-year ACS, so only the 5-year ACS can rank them against California.
+
+### Exercise 9
+
+Replace the code in that chunk so that it shows each state's share of all the residents born in Mexico, using the 5-year estimates, with the largest share first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: mexican-born-residents-by-state-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows each state's share of all the residents born in Mexico, using the 5-year estimates, with the largest share first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: mexican-born-residents-by-state-9-answer
+#| echo: true
+born_in_mexico |>
+  mutate(share = estimate / sum(estimate, na.rm = TRUE)) |>
+  select(NAME, estimate, share) |>
+  arrange(desc(share))
+```
+
+###
+
+Census or ACS *variables*, which are specific series of data available by enumeration unit, are interpreted in tidycensus as *characteristics* of those enumeration units. Each share divides a state's estimate by the 10,924,662 summed across the 51 states that have one, and California's share is 0.363.
+
+### Exercise 10
+
 Replace the code in that chunk so that it plots the ten states with the most residents born in Mexico, using the 5-year estimates: one bar per state, with the largest at the top. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mexican-born-residents-by-state-8
+#| label: mexican-born-residents-by-state-10
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it plots the ten states with the most residents born in Mexico, using the 5-year estimates: one bar per state, with the largest at the top. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -427,7 +488,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mexican-born-residents-by-state-8-answer
+#| label: mexican-born-residents-by-state-10-answer
 #| echo: true
 #| fig-alt: "Horizontal bar chart of the estimated number of residents born in Mexico, on the x-axis, for the ten states with the most, on the y-axis. California and Texas have by far the longest bars, followed by Illinois and Arizona, while the other six states have short bars of similar length."
 born_in_mexico |>
@@ -440,14 +501,14 @@ born_in_mexico |>
 
 California's bar, at 3,962,910, is longer than the bars of the eight states below Texas put together. The axis labels are in scientific notation, which no reader wants.
 
-### Exercise 9
+### Exercise 11
 
 Improve the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mexican-born-residents-by-state-9
+#| label: mexican-born-residents-by-state-11
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Show the axis numbers with commas, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -461,7 +522,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mexican-born-residents-by-state-9-answer
+#| label: mexican-born-residents-by-state-11-answer
 #| echo: true
 #| fig-alt: "Horizontal bar chart of residents born in Mexico, on the x-axis from 0 to 4,000,000, for the ten states with the most, from California down to Colorado on the y-axis. California and Texas are home to 59% of the country's 10.9 million, with bars far longer than those of the other eight states."
 born_in_mexico |>
@@ -481,9 +542,9 @@ born_in_mexico |>
 
 ###
 
-The 51 states with an estimate sum to 10,924,662, and California and Texas hold 59% of that. Puerto Rico is the one row with no 5-year estimate.
+The ten states in the plot hold 82% of the 10,924,662 residents born in Mexico, and California and Texas alone hold 59%. Puerto Rico is the one row with no 5-year estimate.
 
-### Exercise 10
+### Exercise 12
 
 Commit `analysis.qmd` and `.gitignore` with the message below, and push.
 
@@ -494,7 +555,7 @@ Plot Mexican-born residents by state
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: mexican-born-residents-by-state-10
+#| label: mexican-born-residents-by-state-12
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd and .gitignore with the message below, and push. Plot Mexican-born residents by state In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -517,7 +578,7 @@ The `geography` parameter in `get_acs()` and `get_decennial()` allows users to r
 
 ## Age and income in Georgia
 
-The last topic handed you the variable ID. This one finds the ID for median age, and then uses it, with median household income, to compare Georgia's 159 counties.
+The last topic handed you the variable ID. This one looks up the IDs for median age and median household income, and then uses them to compare Georgia's 159 counties.
 
 ### Exercise 1
 
@@ -552,7 +613,7 @@ v16
 
 ###
 
-Each of the 22,816 rows is one variable of the 2012-2016 5-year ACS: `name` is the variable ID, `label` describes the variable, and `concept` is the topic of the table it belongs to. The fourth column, `geography`, names the smallest geography for which the variable is published.
+There are thousands of variables available across the different datasets and summary files. Each of the 22,816 rows is one variable of the 2012-2016 5-year ACS: `name` is the variable ID, `label` describes the variable, and `concept` is the topic of the table it belongs to.
 
 ### Exercise 2
 
@@ -593,12 +654,49 @@ v16 |>
 
 ### Exercise 3
 
-Replace the code in that chunk so that it gets median household income, `B19013_001`, and median age, `B01002_001`, for every county in Georgia from the 2016-2020 5-year ACS. In the request itself, name the two variables `medinc` and `medage`. Save the result as `ga`, and print it. Render.
+In that chunk, print only the rows of `v16` whose `name` starts with `B19013`, the table of median household income. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
 #| label: age-and-income-in-georgia-3
+#| echo: false
+learnr2::question(
+  "In that chunk, print only the rows of v16 whose name starts with B19013, the table of median household income. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+#| message: false
+v16 <- load_variables(2016, "acs5")
+
+v16 |>
+  filter(str_starts(name, "B19013"))
+```
+
+```{r}
+#| label: age-and-income-in-georgia-3-answer
+#| echo: false
+v16 |>
+  filter(str_starts(name, "B19013"))
+```
+
+###
+
+For the 5-year ACS detailed tables, the returned data frame also includes a fourth column, `geography`, which specifies the smallest geography at which a given variable is available from the Census API. `B19013_001`, the median income of all households, goes down to the block group, while the nine versions for households of a single race or ethnicity, `B19013A_001` to `B19013I_001`, stop at the tract or the county.
+
+### Exercise 4
+
+Replace the code in that chunk so that it gets median household income, `B19013_001`, and median age, `B01002_001`, for every county in Georgia from the 2016-2020 5-year ACS. In the request itself, name the two variables `medinc` and `medage`. Save the result as `ga`, and print it. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-income-in-georgia-4
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it gets median household income, B19013_001, and median age, B01002_001, for every county in Georgia from the 2016-2020 5-year ACS. In the request itself, name the two variables medinc and medage. Save the result as ga, and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -623,7 +721,7 @@ ga
 ```
 
 ```{r}
-#| label: age-and-income-in-georgia-3-answer
+#| label: age-and-income-in-georgia-4-answer
 #| echo: false
 ga_tidy
 ```
@@ -632,14 +730,14 @@ ga_tidy
 
 By passing a *named* vector to the `variables` parameter in `get_acs()` or `get_decennial()`, the functions will return the desired names rather than the Census variable IDs. Each county has two rows, one per variable, so Georgia's 159 counties give 318 rows.
 
-### Exercise 4
+### Exercise 5
 
 Change the request so that it returns the data in wide form, with one row per county. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: age-and-income-in-georgia-4
+#| label: age-and-income-in-georgia-5
 #| echo: false
 learnr2::question(
   "Change the request so that it returns the data in wide form, with one row per county. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -665,7 +763,7 @@ ga
 ```
 
 ```{r}
-#| label: age-and-income-in-georgia-4-answer
+#| label: age-and-income-in-georgia-5-answer
 #| echo: false
 ga
 ```
@@ -674,14 +772,14 @@ ga
 
 Median household income for each county is represented by `medincE`, for the estimate, and `medincM`, for the margin of error. With one row per county and one column per variable, this table is ready for a scatter plot.
 
-### Exercise 5
+### Exercise 6
 
 Delete the line that prints `ga`, and add `#| cache: true` to the chunk. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: age-and-income-in-georgia-5
+#| label: age-and-income-in-georgia-6
 #| echo: false
 learnr2::question(
   "Delete the line that prints ga, and add #| cache: true to the chunk. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -709,17 +807,17 @@ ga <- get_acs(
 
 The `GEOID` column returned by default in **tidycensus** can be used to uniquely identify geographic units in a given dataset. Every one of these starts with 13, the code for Georgia, followed by three digits for the county.
 
-### Exercise 6
+### Exercise 7
 
-Add a new chunk that shows the five Georgia counties with the lowest median age, with each county's name, median age, and median household income. Render.
+Add a new chunk that shows summary statistics for median age and median household income across Georgia's counties. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: age-and-income-in-georgia-6
+#| label: age-and-income-in-georgia-7
 #| echo: false
 learnr2::question(
-  "Add a new chunk that shows the five Georgia counties with the lowest median age, with each county's name, median age, and median household income. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a new chunk that shows summary statistics for median age and median household income across Georgia's counties. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -728,7 +826,37 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-and-income-in-georgia-6-answer
+#| label: age-and-income-in-georgia-7-answer
+#| echo: true
+ga |>
+  select(medageE, medincE) |>
+  summary()
+```
+
+###
+
+Median age runs from 24.0 to 56.9, and median household income from \$25,712 to \$112,834. The mean income, \$49,230, is above the median, \$46,601, because a few high-income counties pull the mean up.
+
+### Exercise 8
+
+Replace the code in that chunk so that it shows the five Georgia counties with the lowest median age, with each county's name, median age, and median household income. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-income-in-georgia-8
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the five Georgia counties with the lowest median age, with each county's name, median age, and median household income. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-income-in-georgia-8-answer
 #| echo: true
 ga |>
   slice_min(medageE, n = 5) |>
@@ -739,14 +867,75 @@ ga |>
 
 The median resident of Chattahoochee County is 24. Chattahoochee and Liberty counties hold Army posts, and Clarke and Bulloch counties hold large universities.
 
-### Exercise 7
+### Exercise 9
+
+Replace the code in that chunk so that it shows the five Georgia counties with the highest median age, with the same three columns. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-income-in-georgia-9
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows the five Georgia counties with the highest median age, with the same three columns. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-income-in-georgia-9-answer
+#| echo: true
+ga |>
+  slice_max(medageE, n = 5) |>
+  select(NAME, medageE, medincE)
+```
+
+###
+
+Quitman County's median age, 56.9, is more than twice Chattahoochee County's. The median of all 159 counties' median ages is 39.6, so each of these five is more than 12 years older than the typical county.
+
+### Exercise 10
+
+Replace the code in that chunk so that it shows every Georgia county with a median household income above \$70,000, with its median age, highest income first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: age-and-income-in-georgia-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it shows every Georgia county with a median household income above $70,000, with its median age, highest income first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: age-and-income-in-georgia-10-answer
+#| echo: true
+ga |>
+  filter(medincE > 70000) |>
+  select(NAME, medincE, medageE) |>
+  arrange(desc(medincE))
+```
+
+###
+
+Only 14 of Georgia's 159 counties have a median household income above \$70,000. Every one of them but Bryan County, at 34.1, has a median age between 35 and 45.
+
+### Exercise 11
 
 Replace the code in that chunk so that it makes a scatter plot of Georgia's counties, with median age on the x-axis and median household income on the y-axis. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: age-and-income-in-georgia-7
+#| label: age-and-income-in-georgia-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it makes a scatter plot of Georgia's counties, with median age on the x-axis and median household income on the y-axis. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -760,7 +949,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-and-income-in-georgia-7-answer
+#| label: age-and-income-in-georgia-11-answer
 #| echo: true
 #| fig-alt: "Scatterplot of median household income, on the y-axis, against median age, on the x-axis, for Georgia's counties. Most counties cluster near a median age of 40 and incomes below 6e+04, and the few counties with the highest incomes all have median ages close to 40."
 ga |>
@@ -772,14 +961,14 @@ ga |>
 
 The point at the far left is Chattahoochee County. The point at the top is Forsyth County, north of Atlanta, at \$112,834.
 
-### Exercise 8
+### Exercise 12
 
 Improve the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: age-and-income-in-georgia-8
+#| label: age-and-income-in-georgia-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Give it a minimal theme. Show the incomes as dollars, make the points partly transparent, and add a title, axis labels, and a caption naming the source. Add a subtitle which states the main thing you learn from the plot. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -793,7 +982,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: age-and-income-in-georgia-8-answer
+#| label: age-and-income-in-georgia-12-answer
 #| echo: true
 #| fig-alt: "Scatterplot of median household income, on the y-axis, against median age, on the x-axis, for Georgia's counties, drawn as partly transparent dots. Almost every county above $70,000 has a median age between 35 and 45."
 ga |>
