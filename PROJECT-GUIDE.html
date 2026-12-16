@@ -61,7 +61,7 @@
 <h2 id="census-data">Census data<a class="anchor" aria-label="anchor" href="#census-data"></a></h2>
 <p>The guide’s <em>Data from an API</em> rules apply (§6). Census specifics:</p>
 <ul><li>
-<strong>The key</strong> is installed with <code>tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)</code>, after signing up at the <a href="https://api.census.gov/data/key_signup.html" class="external-link">Census API key signup page</a>, and checked with <code>nzchar(Sys.getenv("CENSUS_API_KEY"))</code>.</li>
+<strong>The key</strong> is installed once, in the first tutorial, <em>The United States Census and the R Programming Language</em>, with <code>tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)</code>, after signing up at the <a href="https://api.census.gov/data/key_signup.html" class="external-link">Census API key signup page</a>, and checked with <code>nzchar(Sys.getenv("CENSUS_API_KEY"))</code>. Every later tutorial that makes a request ends its Introduction with that check, naming that tutorial as the place the key is installed (guide §6, <em>The key</em>).</li>
 <li>
 <strong>Saved requests</strong> are checked with <code>Rscript tools/check_saved_data.R inst/tutorials/&lt;slug&gt;</code>, which reports <code>same</code> or <code>DIFFERS</code> for each; add <code>--write</code> to save fresh results.</li>
 <li>

@@ -2,6 +2,15 @@
 
 ## walker.census (development version)
 
+- learnr2 now comes from CRAN: the `Remotes:` entry for its development
+  version is gone from DESCRIPTION, and the README says so.
+
+- Only the first tutorial, *The United States Census and the R
+  Programming Language*, walks students through installing a Census API
+  key. Each later tutorial that makes a request assumes the key: its
+  Introduction names that tutorial and asks only for the check that the
+  key is installed.
+
 - The package is renamed from `tidycensus.tutorials` to `walker.census`,
   under the making-tutorials guide’s naming rules: the author’s surname
   and the book’s subject, with no `tutorials`. The repository moves to
