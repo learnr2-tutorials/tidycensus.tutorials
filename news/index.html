@@ -34,7 +34,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="walkercensus-development-version">walker.census (development version)<a class="anchor" aria-label="anchor" href="#walkercensus-development-version"></a></h2>
-<ul><li><p>learnr2 now comes from CRAN: the <code>Remotes:</code> entry for its development version is gone from DESCRIPTION, and the README says so.</p></li>
+<ul><li><p>The README has a new section, Suggested paths, for instructors. It says that every student should complete the Chapter 1 tutorial, which installs the Census API key, and restates the starting points that the book’s preface suggests for different readers, as tutorials.</p></li>
+<li><p>learnr2 now comes from CRAN: the <code>Remotes:</code> entry for its development version is gone from DESCRIPTION, and the README says so.</p></li>
 <li><p>Only the first tutorial, <em>The United States Census and the R Programming Language</em>, walks students through installing a Census API key. Each later tutorial that makes a request assumes the key: its Introduction names that tutorial and asks only for the check that the key is installed.</p></li>
 <li><p>The package is renamed from <code>tidycensus.tutorials</code> to <code>walker.census</code>, under the making-tutorials guide’s naming rules: the author’s surname and the book’s subject, with no <code>tutorials</code>. The repository moves to learnr2-tutorials/walker.census and the website to <a href="https://learnr2-tutorials.github.io/walker.census/" class="uri">https://learnr2-tutorials.github.io/walker.census/</a>.</p></li>
 <li><p>Every tutorial now has 28 to 30 exercises, in two topics of roughly equal length, the making-tutorials guide’s new standard (25 to 35). The new exercises, mostly in each second topic, explore the data the tutorial already requests before its final plot: counts, tables, extremes, margins of error, and rough plots. No new Census request was needed.</p></li>

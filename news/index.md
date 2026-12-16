@@ -2,6 +2,11 @@
 
 ## walker.census (development version)
 
+- The README has a new section, Suggested paths, for instructors. It
+  says that every student should complete the Chapter 1 tutorial, which
+  installs the Census API key, and restates the starting points that the
+  book’s preface suggests for different readers, as tutorials.
+
 - learnr2 now comes from CRAN: the `Remotes:` entry for its development
   version is gone from DESCRIPTION, and the README says so.
 
