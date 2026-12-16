@@ -121,15 +121,7 @@ The **tidyverse** includes **[ggplot2](https://ggplot2.tidyverse.org/)**, which 
 
 ### Exercise 3
 
-**tidycensus** gets its data from the Census API, which requires a key. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html). After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly.
-
-In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
-
-```r
-tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)
-```
-
-A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one.
+This tutorial requests data from the Census API with the key you installed in the first tutorial, *The United States Census and the R Programming Language*. If you have not, the Introduction of that tutorial shows how.
 
 In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 
@@ -137,7 +129,7 @@ In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "tidycensus gets its data from the Census API, which requires a key. Sign up for a free one at the Census API key signup page. After you've signed up for an API key, be sure to activate the key from the email you receive from the Census Bureau so it works correctly. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  "This tutorial requests data from the Census API with the key you installed in the first tutorial, The United States Census and the R Programming Language. If you have not, the Introduction of that tutorial shows how. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

@@ -115,15 +115,7 @@ The International Data Base has its own package, by the author of **tidycensus**
 
 ### Exercise 3
 
-**idbr** gets its data from the Census API, which requires a key. It is the same key that **[tidycensus](https://walker-data.com/tidycensus/)** uses. Sign up for a free one at the [Census API key signup page](https://api.census.gov/data/key_signup.html), and activate it from the email that the Census Bureau sends you.
-
-In the R Terminal, run this command, with your own key in place of `YOUR-KEY-HERE`:
-
-```r
-tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)
-```
-
-A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one.
+**idbr** requests data from the Census API with the same key as **tidycensus**, which you installed in the first tutorial, *The United States Census and the R Programming Language*. If you have not, the Introduction of that tutorial shows how.
 
 In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 
@@ -131,7 +123,7 @@ In the R Terminal, run `nzchar(Sys.getenv("CENSUS_API_KEY"))`. CP/CR.
 #| label: introduction-3
 #| echo: false
 learnr2::question(
-  "idbr gets its data from the Census API, which requires a key. It is the same key that tidycensus uses. Sign up for a free one at the Census API key signup page, and activate it from the email that the Census Bureau sends you. In the R Terminal, run this command, with your own key in place of YOUR-KEY-HERE: tidycensus::census_api_key(\"YOUR-KEY-HERE\", install = TRUE) A running R session does not see the key until it restarts. Close the R Terminal (the trash icon on its tab) and open a new one. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
+  "idbr requests data from the Census API with the same key as tidycensus, which you installed in the first tutorial, The United States Census and the R Programming Language. If you have not, the Introduction of that tutorial shows how. In the R Terminal, run nzchar(Sys.getenv(\"CENSUS_API_KEY\")). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

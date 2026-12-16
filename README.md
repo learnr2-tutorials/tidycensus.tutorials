@@ -35,12 +35,13 @@ Install the development version from [GitHub](https://github.com/) with:
 remotes::install_github("learnr2-tutorials/walker.census", dependencies = TRUE)
 ```
 
-This also installs the development version of **learnr2** and every
-package the tutorials use. Rendering a tutorial requires the [Quarto
+This also installs **learnr2** from CRAN and every package the tutorials
+use. Rendering a tutorial requires the [Quarto
 CLI](https://quarto.org/docs/get-started/). Most of the tutorials
 require a free [Census API
-key](https://api.census.gov/data/key_signup.html), and each one that
-does walks you through installing it.
+key](https://api.census.gov/data/key_signup.html). The first tutorial,
+*The United States Census and the R Programming Language*, walks you
+through installing it.
 
 ## Tutorials
 

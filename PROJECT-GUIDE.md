@@ -57,10 +57,13 @@ Each chapter and its tutorial are listed, with links, in making-tutorials'
 
 The guide's *Data from an API* rules apply (§6). Census specifics:
 
-- **The key** is installed with
-  `tidycensus::census_api_key("YOUR-KEY-HERE", install = TRUE)`, after signing up at
-  the [Census API key signup page](https://api.census.gov/data/key_signup.html), and
-  checked with `nzchar(Sys.getenv("CENSUS_API_KEY"))`.
+- **The key** is installed once, in the first tutorial, *The United States Census and
+  the R Programming Language*, with `tidycensus::census_api_key("YOUR-KEY-HERE",
+  install = TRUE)`, after signing up at the [Census API key signup
+  page](https://api.census.gov/data/key_signup.html), and checked with
+  `nzchar(Sys.getenv("CENSUS_API_KEY"))`. Every later tutorial that makes a request
+  ends its Introduction with that check, naming that tutorial as the place the key is
+  installed (guide §6, *The key*).
 - **Saved requests** are checked with
   `Rscript tools/check_saved_data.R inst/tutorials/<slug>`, which reports `same` or
   `DIFFERS` for each; add `--write` to save fresh results.
