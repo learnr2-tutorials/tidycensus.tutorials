@@ -43,6 +43,33 @@ key](https://api.census.gov/data/key_signup.html). The first tutorial,
 *The United States Census and the R Programming Language*, walks you
 through installing it.
 
+## Suggested paths
+
+Every student should first complete the tutorial for Chapter 1, *The
+United States Census and the R Programming Language*, whatever path a
+course takes. It installs the Census API key that every later tutorial
+except Chapter 5's relies on, and later tutorials only check that the
+key is there.
+
+The [book's
+preface](https://walker-data.com/census-r/index.html#who-this-book-is-for)
+suggests that readers new to R and Census data read the chapters in
+order, since each builds on examples from the ones before it. For other
+readers, it suggests where to start. There is one tutorial per chapter,
+so each of these, after Chapter 1, is also a path through the tutorials.
+
+- **Students and analysts new to R:** Chapters 2 to 4, the basics of
+  **tidycensus** and tidyverse workflows.
+- **Analysts from a GIS background:** Chapters 5 to 7, on handling and
+  mapping spatial data.
+- **Social science researchers, and analysts coming from Stata or SAS:**
+  Chapters 9 to 11, on ACS microdata and R's tools for modeling survey
+  data.
+- **Data scientists adding spatial analysis to their work:** Chapters 7
+  and 8.
+- **Journalists:** Chapters 2, 5, 6, 9, and 12, on retrieving US and
+  international Census data quickly.
+
 ## Tutorials
 
 The recommended way to launch tutorials is with the [R Tutorials
